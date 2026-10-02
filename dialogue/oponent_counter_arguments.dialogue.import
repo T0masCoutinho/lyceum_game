@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://2q7b28o30hhc"
+path="res://.godot/imported/oponent_counter_arguments.dialogue-a4375605d05754d161b6bf17d06e1ffd.tres"
+
+[deps]
+
+source_file="res://dialogue/oponent_counter_arguments.dialogue"
+dest_files=["res://.godot/imported/oponent_counter_arguments.dialogue-a4375605d05754d161b6bf17d06e1ffd.tres"]
+
+[params]
+
+defaults=true

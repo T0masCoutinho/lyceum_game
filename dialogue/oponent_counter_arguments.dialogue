@@ -1,0 +1,5 @@
+~ start
+if GameState.first_counter
+	This is my counter argument
+elif GameState.
+=> END

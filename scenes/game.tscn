@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://b8st0yhjnhb82"]
+
+[ext_resource type="Script" uid="uid://b1xg4ndq3yx7d" path="res://scenes/game_menu.gd" id="1_yqjtg"]
+
+[node name="game_menu" type="Control" unique_id=1642858130]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -161.0
+offset_top = -258.99997
+offset_right = 109.3916
+offset_bottom = 244.83716
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.0004043129
+script = ExtResource("1_yqjtg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=56047109]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.27173
+offset_top = -219.8504
+offset_right = 220.27173
+offset_bottom = 219.8504
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="start_button" type="Button" parent="VBoxContainer" unique_id=907748086]
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Start"
+
+[node name="load_button" type="Button" parent="VBoxContainer" unique_id=1808498490]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Load"
+
+[node name="credits_button" type="Button" parent="VBoxContainer" unique_id=503793983]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Credits"
+
+[node name="quit_button" type="Button" parent="VBoxContainer" unique_id=95129451]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Quit"
+
+[connection signal="pressed" from="VBoxContainer/start_button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/load_button" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/credits_button" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]

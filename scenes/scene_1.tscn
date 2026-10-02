@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://blxbs3uu4adtm"]
+
+[ext_resource type="Script" uid="uid://cpjnvoeowe8ha" path="res://scenes/scene_1.gd" id="1_ta4h7"]
+[ext_resource type="Texture2D" uid="uid://5r5ykfnwct6" path="res://DebateBackground.jpg" id="2_ka884"]
+[ext_resource type="Texture2D" uid="uid://ct38rfne7ftfo" path="res://characters/player.jpg" id="3_sj5te"]
+[ext_resource type="Texture2D" uid="uid://cy0ywwldiexax" path="res://characters/oponent.jpg" id="4_lki8s"]
+[ext_resource type="PackedScene" uid="uid://bjio08q8k0tn3" path="res://scenes/HUDlayer.tscn" id="5_lki8s"]
+
+[node name="scene_1" type="Node2D" unique_id=1252368204]
+script = ExtResource("1_ta4h7")
+
+[node name="DebateBackground" type="Sprite2D" parent="." unique_id=1052488138]
+position = Vector2(-2.0000916, 1.4999847)
+scale = Vector2(1.1979165, 1.1972224)
+texture = ExtResource("2_ka884")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=665698852]
+zoom = Vector2(0.5, 0.5)
+
+[node name="player" type="Sprite2D" parent="." unique_id=1370058360]
+position = Vector2(708, 246)
+scale = Vector2(1.5423728, 1.5846906)
+texture = ExtResource("3_sj5te")
+
+[node name="oponent" type="Sprite2D" parent="." unique_id=1197030953]
+position = Vector2(-781, 245)
+scale = Vector2(1.6520737, 1.5882353)
+texture = ExtResource("4_lki8s")
+
+[node name="argument_1" type="Panel" parent="." unique_id=1810087478]
+offset_left = 307.0
+offset_top = -70.0
+offset_right = 485.0
+offset_bottom = -24.0
+
+[node name="Label" type="Label" parent="argument_1" unique_id=1201534881]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+text = "argument 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="argument_2" type="Panel" parent="." unique_id=1961825170]
+offset_left = 764.0
+offset_top = -115.0
+offset_right = 935.0
+offset_bottom = -65.0
+
+[node name="Label" type="Label" parent="argument_2" unique_id=1065954682]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+text = "argument 2"
+
+[node name="argument_3" type="Panel" parent="." unique_id=1796180692]
+visible = false
+offset_left = 527.0
+offset_top = -122.0
+offset_right = 694.0
+offset_bottom = -69.0
+
+[node name="Label" type="Label" parent="argument_3" unique_id=2119840471]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+text = "argument 3"
+
+[node name="counterArgument" type="Panel" parent="." unique_id=868487868]
+offset_left = -568.0
+offset_top = -71.0
+offset_right = -323.0
+offset_bottom = 21.0
+
+[node name="Label" type="Label" parent="counterArgument" unique_id=313229525]
+layout_mode = 0
+offset_right = 238.0
+offset_bottom = 77.0
+theme_override_font_sizes/font_size = 28
+text = "counter 
+argument"
+
+[node name="HUDlayer" parent="." unique_id=1282093035 instance=ExtResource("5_lki8s")]
+
+[node name="HUDcontainer" parent="HUDlayer" index="0" unique_id=390183714]
+offset_top = 41.0
+offset_right = -54.0
+mouse_filter = 2
+
+[node name="ChartOverlay" parent="HUDlayer/HUDcontainer/ChartButton" parent_id_path=PackedInt32Array(1282093035, 1564456288) index="0" unique_id=1527995739]
+visible = false
+
+[connection signal="gui_input" from="argument_1" to="." method="_on_argument_gui_input" binds= [1]]
+[connection signal="gui_input" from="argument_2" to="." method="_on_argument_gui_input" binds= [2]]
+[connection signal="gui_input" from="argument_3" to="." method="_on_argument_gui_input" binds= [3]]
+[connection signal="pressed" from="HUDlayer/HUDcontainer/SubmitButton" to="." method="_on_submit_button_pressed"]
+[connection signal="pressed" from="HUDlayer/HUDcontainer/ChartButton" to="." method="_on_chart_button_pressed"]
+[connection signal="pressed" from="HUDlayer/HUDcontainer/ChartButton/ChartOverlay/ChartExit" to="." method="_on_chart_exit_pressed"]
+
+[editable path="HUDlayer"]

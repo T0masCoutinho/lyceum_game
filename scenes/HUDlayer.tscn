@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bjio08q8k0tn3"]
+
+[ext_resource type="Texture2D" uid="uid://cq1lqfbj3atsl" path="res://scenes/G3R2QDMaoAAOOFS.png" id="1_xph4m"]
+
+[node name="HUDlayer" type="CanvasLayer" unique_id=1282093035]
+
+[node name="HUDcontainer" type="Control" parent="." unique_id=390183714]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubmitButton" type="Button" parent="HUDcontainer" unique_id=42675033]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -8.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "SUBMIT"
+
+[node name="ChartButton" type="Button" parent="HUDcontainer" unique_id=1564456288]
+layout_mode = 1
+offset_right = 59.0
+offset_bottom = 44.0
+text = "CHART"
+
+[node name="ChartOverlay" type="Label" parent="HUDcontainer/ChartButton" unique_id=1527995739]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 69.0
+offset_right = 909.0
+offset_bottom = 549.0
+text = "IMAGE GOES HERE"
+
+[node name="TextureRect" type="TextureRect" parent="HUDcontainer/ChartButton/ChartOverlay" unique_id=1862591018]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xph4m")
+expand_mode = 1
+
+[node name="ChartExit" type="Button" parent="HUDcontainer/ChartButton/ChartOverlay" unique_id=622465909]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -41.0
+offset_bottom = 31.0
+grow_horizontal = 0
