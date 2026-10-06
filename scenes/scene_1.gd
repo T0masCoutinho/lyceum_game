@@ -4,6 +4,7 @@ var tutorial_step: int = 0
 var is_player_turn: bool = false
 var dialogue_resource = preload("res://dialogue/scene_1.dialogue")
 var selected_argument: int = -1
+var state_flag: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -49,7 +50,7 @@ func _on_submit_button_pressed() -> void:
 	$HUDlayer/HUDcontainer/SubmitButton.visible = true
 	DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
 	$counterArgument.visible = true
-	$HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible = false
+	$HUDlayer/HUDcontainer/ChartButton.visible = true
 	tutorial_step += 1
 
 func _on_chart_button_pressed() -> void:
@@ -57,6 +58,16 @@ func _on_chart_button_pressed() -> void:
 	if tutorial_step == 3:
 		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
 		tutorial_step += 1
+		$counterArgument.visible = false
+		state_flag = true
+		if state_flag == true:
+			DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
 
 func _on_chart_exit_pressed() -> void:
-	$HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible = false
+	$HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible = false	
+
+func _on_opponent_click_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	$HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop.visible  = not $HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop.visible
+	if tutorial_step == 4:
+		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+		tutorial_step += 1

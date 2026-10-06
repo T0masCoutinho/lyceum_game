@@ -34,6 +34,7 @@ offset_bottom = 44.0
 text = "CHART"
 
 [node name="ChartOverlay" type="Label" parent="HUDcontainer/ChartButton" unique_id=1527995739]
+visible = false
 layout_mode = 0
 offset_left = 227.0
 offset_top = 69.0
@@ -63,3 +64,38 @@ anchor_right = 1.0
 offset_left = -41.0
 offset_bottom = 31.0
 grow_horizontal = 0
+
+[node name="OpponentInfoOverlay" type="Control" parent="HUDcontainer" unique_id=1022733292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="backdrop" type="Panel" parent="HUDcontainer/OpponentInfoOverlay" unique_id=2038341887]
+layout_mode = 0
+offset_left = 381.0
+offset_top = 196.0
+offset_right = 620.0
+offset_bottom = 438.0
+
+[node name="InfoLabel" type="Label" parent="HUDcontainer/OpponentInfoOverlay/backdrop" unique_id=2037049243]
+layout_mode = 0
+offset_right = 237.0
+offset_bottom = 241.0
+text = "
+
+Weak to:
+Logic
+
+
+Strong to:
+Ethics"
+
+[node name="ExitInfo" type="Button" parent="HUDcontainer/OpponentInfoOverlay/backdrop" unique_id=156143889]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 1.0
+offset_right = 239.0
+offset_bottom = 30.0

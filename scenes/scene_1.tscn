@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://blxbs3uu4adtm"]
 
 [ext_resource type="Script" uid="uid://cpjnvoeowe8ha" path="res://scenes/scene_1.gd" id="1_ta4h7"]
-[ext_resource type="Texture2D" uid="uid://5r5ykfnwct6" path="res://DebateBackground.jpg" id="2_ka884"]
-[ext_resource type="Texture2D" uid="uid://ct38rfne7ftfo" path="res://characters/player.jpg" id="3_sj5te"]
-[ext_resource type="Texture2D" uid="uid://cy0ywwldiexax" path="res://characters/oponent.jpg" id="4_lki8s"]
+[ext_resource type="Texture2D" uid="uid://dtfpvljcjx2mu" path="res://backgrounds/DebateBackground.jpg" id="2_sj5te"]
+[ext_resource type="Texture2D" uid="uid://esu7qbyex6av" path="res://backgrounds/debater.jpg" id="3_lki8s"]
 [ext_resource type="PackedScene" uid="uid://bjio08q8k0tn3" path="res://scenes/HUDlayer.tscn" id="5_lki8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5cm7"]
+size = Vector2(233.64581, 307.25928)
 
 [node name="scene_1" type="Node2D" unique_id=1252368204]
 script = ExtResource("1_ta4h7")
 
 [node name="DebateBackground" type="Sprite2D" parent="." unique_id=1052488138]
-position = Vector2(-2.0000916, 1.4999847)
-scale = Vector2(1.1979165, 1.1972224)
-texture = ExtResource("2_ka884")
+position = Vector2(2.000032, -2.4999785)
+scale = Vector2(3.5738728, 3.5805557)
+texture = ExtResource("2_sj5te")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=665698852]
 zoom = Vector2(0.5, 0.5)
@@ -20,12 +22,19 @@ zoom = Vector2(0.5, 0.5)
 [node name="player" type="Sprite2D" parent="." unique_id=1370058360]
 position = Vector2(708, 246)
 scale = Vector2(1.5423728, 1.5846906)
-texture = ExtResource("3_sj5te")
+texture = ExtResource("3_lki8s")
 
 [node name="oponent" type="Sprite2D" parent="." unique_id=1197030953]
 position = Vector2(-781, 245)
 scale = Vector2(1.6520737, 1.5882353)
-texture = ExtResource("4_lki8s")
+texture = ExtResource("3_lki8s")
+
+[node name="opponentClickArea" type="Area2D" parent="oponent" unique_id=2036270039]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="oponent/opponentClickArea" unique_id=1574574399]
+position = Vector2(-1.2106018, 0.62960815)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_o5cm7")
 
 [node name="argument_1" type="Panel" parent="." unique_id=1810087478]
 offset_left = 307.0
@@ -90,9 +99,16 @@ offset_top = 41.0
 offset_right = -54.0
 mouse_filter = 2
 
-[node name="ChartOverlay" parent="HUDlayer/HUDcontainer/ChartButton" parent_id_path=PackedInt32Array(1282093035, 1564456288) index="0" unique_id=1527995739]
+[node name="SubmitButton" parent="HUDlayer/HUDcontainer" index="0" unique_id=42675033]
 visible = false
 
+[node name="ChartButton" parent="HUDlayer/HUDcontainer" index="1" unique_id=1564456288]
+visible = false
+
+[node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="2" unique_id=1022733292]
+visible = false
+
+[connection signal="input_event" from="oponent/opponentClickArea" to="." method="_on_opponent_click_area_input_event"]
 [connection signal="gui_input" from="argument_1" to="." method="_on_argument_gui_input" binds= [1]]
 [connection signal="gui_input" from="argument_2" to="." method="_on_argument_gui_input" binds= [2]]
 [connection signal="gui_input" from="argument_3" to="." method="_on_argument_gui_input" binds= [3]]
