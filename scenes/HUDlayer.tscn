@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjio08q8k0tn3"]
 
-[ext_resource type="Texture2D" uid="uid://cq1lqfbj3atsl" path="res://scenes/G3R2QDMaoAAOOFS.png" id="1_xph4m"]
+[ext_resource type="Texture2D" uid="uid://bdusy0qqtw0th" path="res://demo/assets/smoke.png" id="1_xph4m"]
 
 [node name="HUDlayer" type="CanvasLayer" unique_id=1282093035]
 

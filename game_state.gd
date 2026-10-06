@@ -4,6 +4,7 @@ var first_time: bool = true
 var introduction: bool = false
 var counter_argument: bool = false 
 var chart_show: bool = false
+var info_weak: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.

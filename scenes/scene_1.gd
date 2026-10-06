@@ -8,6 +8,8 @@ var state_flag: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# Debug prints
+	# print(TypeChart.matchup(TypeChart.Type.LOGIC, TypeChart.Type.RELIGION))
 	
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
@@ -67,7 +69,13 @@ func _on_chart_exit_pressed() -> void:
 	$HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible = false	
 
 func _on_opponent_click_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	$HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop.visible  = not $HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop.visible
-	if tutorial_step == 4:
-		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
-		tutorial_step += 1
+	if event is InputEventMouseButton:
+		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			$HUDlayer/HUDcontainer/OpponentInfoOverlay.visible  = not $HUDlayer/HUDcontainer/OpponentInfoOverlay.visible
+			if tutorial_step == 4:
+				DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+				tutorial_step += 1
+
+func _on_exit_info_pressed() -> void:
+	$HUDlayer/HUDcontainer/OpponentInfoOverlay.visible = false
+	

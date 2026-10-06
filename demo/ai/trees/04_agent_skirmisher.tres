@@ -30,8 +30,8 @@ script = ExtResource("1_2883n")
 group = &"player"
 
 [sub_resource type="BBNode" id="BBNode_nrd4b"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_qiw21"]
 animation_player = SubResource("BBNode_nrd4b")
@@ -54,8 +54,8 @@ script = ExtResource("5_p5dih")
 distance_max = 300.0
 
 [sub_resource type="BBNode" id="BBNode_7c0g0"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_sty80"]
 animation_player = SubResource("BBNode_7c0g0")
@@ -77,8 +77,8 @@ script = ExtResource("4_57x51")
 duration = 0.2
 
 [sub_resource type="BBNode" id="BBNode_kcqly"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_hngi6"]
 await_completion = 2.0
@@ -101,8 +101,8 @@ script = ExtResource("5_p5dih")
 distance_max = 300.0
 
 [sub_resource type="BBNode" id="BBNode_3iqcf"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_ee0ff"]
 animation_player = SubResource("BBNode_3iqcf")
@@ -122,8 +122,8 @@ children = [SubResource("BTAction_4ye2y")]
 children = [SubResource("BTTimeLimit_cns1i")]
 
 [sub_resource type="BBNode" id="BBNode_81x7t"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_e61er"]
 animation_player = SubResource("BBNode_81x7t")
@@ -137,8 +137,8 @@ custom_name = "Disengage"
 children = [SubResource("BTCondition_fpufi"), SubResource("BTPlayAnimation_ee0ff"), SubResource("BTAlwaysSucceed_nw4ep"), SubResource("BTPlayAnimation_e61er"), SubResource("BTRandomWait_jw0cm")]
 
 [sub_resource type="BBNode" id="BBNode_wpj6d"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_olf37"]
 animation_player = SubResource("BBNode_wpj6d")

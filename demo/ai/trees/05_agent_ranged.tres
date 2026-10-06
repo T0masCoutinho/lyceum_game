@@ -19,8 +19,8 @@ var/run_speed/hint = 1
 var/run_speed/hint_string = "10,1000,10"
 
 [sub_resource type="BBNode" id="BBNode_nrd4b"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_qiw21"]
 animation_player = SubResource("BBNode_nrd4b")
@@ -40,8 +40,8 @@ custom_name = "Take a break"
 children = [SubResource("BTPlayAnimation_qiw21"), SubResource("BTRandomWait_xlud8"), SubResource("BTAction_c4cxo")]
 
 [sub_resource type="BBNode" id="BBNode_ok0r5"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_unftu"]
 animation_player = SubResource("BBNode_ok0r5")
@@ -86,8 +86,8 @@ range_max = 1000
 position_var = &"shoot_pos"
 
 [sub_resource type="BBNode" id="BBNode_kc64r"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_panch"]
 animation_player = SubResource("BBNode_kc64r")
@@ -109,8 +109,8 @@ script = ExtResource("2_a8qex")
 tolerance = 150.0
 
 [sub_resource type="BBNode" id="BBNode_s6vt4"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_qa8jy"]
 animation_player = SubResource("BBNode_s6vt4")
@@ -120,8 +120,8 @@ blend = 0.1
 [sub_resource type="BTWait" id="BTWait_gbcyb"]
 
 [sub_resource type="BBNode" id="BBNode_qkfqt"]
-resource_name = "AnimationPlayer"
 saved_value = NodePath("AnimationPlayer")
+resource_name = "AnimationPlayer"
 
 [sub_resource type="BTPlayAnimation" id="BTPlayAnimation_0ktds"]
 await_completion = 1.0
@@ -130,8 +130,8 @@ animation_name = &"throw"
 blend = 0.05
 
 [sub_resource type="BBNode" id="BBNode_1yxc5"]
-resource_name = "."
 saved_value = NodePath(".")
+resource_name = "."
 
 [sub_resource type="BTCallMethod" id="BTCallMethod_yx4fk"]
 node = SubResource("BBNode_1yxc5")

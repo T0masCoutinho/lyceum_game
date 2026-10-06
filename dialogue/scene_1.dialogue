@@ -20,9 +20,9 @@ elif GameState.counter_argument
 elif GameState.chart_show
 	All arguments have a type associated with it.
 	Some types are powerful, weak, or completely neutral when pitted against each other.
-	GameState.chart_show = false
-	GameState.late_tutorial = true
-elif GameState.weak
+	$> GameState.chart_show = false
+	$> GameState.info_weak = true
+elif GameState.info_weak
 	Every oponnent has their own weaknesses and strengths. 
 	Use an argument type your oponent is proficient in, and you're bound to lose that round.
 	That's how you lose your combo necessary to win the point.

@@ -630,3 +630,124 @@
 2026-10-06T09:08:23.923858Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
 2026-10-06T09:09:03.209603Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
 2026-10-06T09:09:03.209810Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-10-06T10:06:37.939341Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T10:06:37.939441Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T10:06:38.012131Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T10:06:46.684334Z DEBUG backstitch_rust_core::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-10-06T10:06:56.551094Z DEBUG backstitch_rust_core::auth::handshake: 80: Building HTTP client...
+2026-10-06T10:06:56.594860Z DEBUG backstitch_rust_core::auth::handshake: 87: Waiting for handshake response...
+2026-10-06T10:06:56.716039Z  INFO backstitch_rust_core::project::project_starter: 27: Starting a project...
+2026-10-06T10:06:56.720354Z  INFO backstitch_rust_core::project::project_starter: 94: Creating with mode: AutoLoaded
+2026-10-06T10:06:56.721010Z  INFO backstitch_rust_core::project::project_starter: 119: Starting GodotProject with metadata doc id: Some(47LSrMEG4umTNUMjU2qrbv9iyNa7)
+2026-10-06T10:06:56.721125Z DEBUG backstitch_rust_core::project::project_starter: 124: Attempting to create driver...
+2026-10-06T10:06:56.733184Z  INFO fjall::db: 567: Recovering database at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin
+2026-10-06T10:06:56.740032Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/0
+2026-10-06T10:06:56.740773Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/0/v3
+2026-10-06T10:06:56.747339Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/1
+2026-10-06T10:06:56.747642Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/1/v0
+2026-10-06T10:06:56.749494Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/2
+2026-10-06T10:06:56.749825Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/2/v0
+2026-10-06T10:06:56.765117Z DEBUG backstitch_rust_core::project::project_starter: 149: Created driver. Loading project...
+2026-10-06T10:06:56.766138Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:06:56.781147Z  INFO backstitch_rust_core::project::driver: 192: Starting server connection with url https://alpha.backstitch.dev/
+2026-10-06T10:06:56.781281Z DEBUG backstitch_rust_core::project::driver: 213: Handshaking with server...
+2026-10-06T10:06:56.915489Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Starting
+2026-10-06T10:06:58.056497Z DEBUG backstitch_rust_core::auth::handshake: 100: Response successfully received.
+2026-10-06T10:06:58.056747Z DEBUG backstitch_rust_core::project::driver: 215: Authenticating user...
+2026-10-06T10:06:58.056797Z DEBUG backstitch_rust_core::project::driver: 195: Starting connection...
+2026-10-06T10:06:58.057435Z DEBUG backstitch_rust_core::project::connection: 225: Handshaking with server...
+2026-10-06T10:06:58.057492Z DEBUG backstitch_rust_core::project::connection: 227: Authenticating user...
+2026-10-06T10:06:58.057544Z DEBUG backstitch_rust_core::project::connection: 243: Starting connection...
+2026-10-06T10:06:59.446770Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:06:59.607882Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:06:59.610024Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-6804943668198060304"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T10:06:59.611229Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:06:59.853944Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:06:59.854170Z  INFO handle_event{local_peer_id=peer-2776576358006763738}: samod_core::actors::hub::state: 407: stopping hub event loop
+2026-10-06T10:06:59.854856Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:06:59.855305Z ERROR backstitch_rust_core::project::project_starter: 62: error starting project: we couldn't find a document of the given ID on your computer or on the provided server
+2026-10-06T10:06:59.855385Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T10:06:59.855719Z DEBUG backstitch_rust_core::project::connection: 270: Closing handle...
+2026-10-06T10:06:59.862345Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Failed("we couldn't find a document of the given ID on your computer or on the provided server")
+2026-10-06T10:13:09.717288Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T10:13:09.717370Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T10:13:09.768993Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T10:15:17.950358Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-10-06T10:15:17.951637Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-10-06T10:20:34.924122Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T10:20:34.924201Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T10:20:34.982873Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T10:21:30.510744Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T10:21:30.510813Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T10:21:30.560845Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T10:21:58.963932Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-10-06T10:21:58.965147Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-10-06T10:23:03.226020Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T10:23:03.226134Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T10:23:03.282623Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T10:23:30.547621Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-10-06T10:23:30.548965Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-10-06T10:27:21.939317Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T10:27:21.939393Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T10:27:21.992658Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T10:28:06.915452Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-10-06T10:28:06.916508Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-10-06T10:41:11.008934Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T10:41:11.008984Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T10:41:11.065539Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T10:41:15.302640Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-10-06T10:41:15.303680Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-10-06T10:41:22.291113Z DEBUG backstitch_rust_core::interop::godot_project: 1025: ** GodotProjectPlugin: exit_tree
+2026-10-06T10:41:25.330825Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-10-06T10:41:25.332383Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-10-06T10:41:35.783715Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T10:41:35.783788Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T10:41:35.834382Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T10:41:42.328862Z DEBUG backstitch_rust_core::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-10-06T10:41:48.909105Z DEBUG backstitch_rust_core::auth::handshake: 80: Building HTTP client...
+2026-10-06T10:41:48.934198Z DEBUG backstitch_rust_core::auth::handshake: 87: Waiting for handshake response...
+2026-10-06T10:41:49.104050Z  INFO backstitch_rust_core::project::project_starter: 27: Starting a project...
+2026-10-06T10:41:49.107141Z  INFO backstitch_rust_core::project::project_starter: 94: Creating with mode: AutoLoaded
+2026-10-06T10:41:49.107541Z  INFO backstitch_rust_core::project::project_starter: 119: Starting GodotProject with metadata doc id: Some(47LSrMEG4umTNUMjU2qrbv9iyNa7)
+2026-10-06T10:41:49.107619Z DEBUG backstitch_rust_core::project::project_starter: 124: Attempting to create driver...
+2026-10-06T10:41:49.110653Z  INFO fjall::db: 567: Recovering database at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin
+2026-10-06T10:41:49.111146Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/0
+2026-10-06T10:41:49.111206Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/0/v3
+2026-10-06T10:41:49.112312Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/1
+2026-10-06T10:41:49.112353Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/1/v0
+2026-10-06T10:41:49.112776Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/2
+2026-10-06T10:41:49.112812Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/2/v0
+2026-10-06T10:41:49.116158Z DEBUG backstitch_rust_core::project::project_starter: 149: Created driver. Loading project...
+2026-10-06T10:41:49.116248Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:41:49.116317Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:41:49.117684Z  INFO backstitch_rust_core::project::driver: 192: Starting server connection with url https://alpha.backstitch.dev/
+2026-10-06T10:41:49.117752Z DEBUG backstitch_rust_core::project::driver: 213: Handshaking with server...
+2026-10-06T10:41:49.299535Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Starting
+2026-10-06T10:41:50.183653Z DEBUG backstitch_rust_core::auth::handshake: 100: Response successfully received.
+2026-10-06T10:41:50.183865Z DEBUG backstitch_rust_core::project::driver: 215: Authenticating user...
+2026-10-06T10:41:50.183947Z DEBUG backstitch_rust_core::project::driver: 195: Starting connection...
+2026-10-06T10:41:50.184205Z DEBUG backstitch_rust_core::project::connection: 225: Handshaking with server...
+2026-10-06T10:41:50.184265Z DEBUG backstitch_rust_core::project::connection: 227: Authenticating user...
+2026-10-06T10:41:50.184294Z DEBUG backstitch_rust_core::project::connection: 243: Starting connection...
+2026-10-06T10:41:51.396332Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:41:51.603380Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-6804943668198060304"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T10:41:51.603453Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:41:51.603968Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:41:51.805485Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:41:51.805628Z  INFO handle_event{local_peer_id=peer-2111000977307716624}: samod_core::actors::hub::state: 407: stopping hub event loop
+2026-10-06T10:41:51.806004Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T10:41:51.806047Z ERROR backstitch_rust_core::project::project_starter: 62: error starting project: we couldn't find a document of the given ID on your computer or on the provided server
+2026-10-06T10:41:51.806179Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T10:41:51.806227Z DEBUG backstitch_rust_core::project::connection: 270: Closing handle...
+2026-10-06T10:41:51.807594Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Failed("we couldn't find a document of the given ID on your computer or on the provided server")
+2026-10-06T10:55:21.634548Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T10:55:21.634638Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T10:55:21.699665Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T11:14:23.549059Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T11:14:23.549179Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T11:14:23.606383Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T11:14:29.851623Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-10-06T11:14:29.852670Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-10-06T11:15:33.357113Z DEBUG backstitch_rust_core::interop::godot_project: 1025: ** GodotProjectPlugin: exit_tree
+2026-10-06T11:15:36.304214Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-10-06T11:15:36.305676Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene

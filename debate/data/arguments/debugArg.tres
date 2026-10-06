@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DebateArgument" format=3 uid="uid://0dcrqsvhhtps"]
+
+[ext_resource type="Script" uid="uid://1orvcnj67038" path="res://debate/argument.gd" id="1_7hgwi"]
+
+[resource]
+script = ExtResource("1_7hgwi")
+metadata/_custom_type_script = "uid://1orvcnj67038"

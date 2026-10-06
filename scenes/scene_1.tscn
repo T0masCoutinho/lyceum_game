@@ -37,6 +37,7 @@ scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_o5cm7")
 
 [node name="argument_1" type="Panel" parent="." unique_id=1810087478]
+visible = false
 offset_left = 307.0
 offset_top = -70.0
 offset_right = 485.0
@@ -52,6 +53,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="argument_2" type="Panel" parent="." unique_id=1961825170]
+visible = false
 offset_left = 764.0
 offset_top = -115.0
 offset_right = 935.0
@@ -79,6 +81,7 @@ theme_override_font_sizes/font_size = 28
 text = "argument 3"
 
 [node name="counterArgument" type="Panel" parent="." unique_id=868487868]
+visible = false
 offset_left = -568.0
 offset_top = -71.0
 offset_right = -323.0
@@ -105,6 +108,9 @@ visible = false
 [node name="ChartButton" parent="HUDlayer/HUDcontainer" index="1" unique_id=1564456288]
 visible = false
 
+[node name="TextureRect" parent="HUDlayer/HUDcontainer/ChartButton/ChartOverlay" parent_id_path=PackedInt32Array(1282093035, 1527995739) index="0" unique_id=1862591018]
+texture = null
+
 [node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="2" unique_id=1022733292]
 visible = false
 
@@ -115,5 +121,6 @@ visible = false
 [connection signal="pressed" from="HUDlayer/HUDcontainer/SubmitButton" to="." method="_on_submit_button_pressed"]
 [connection signal="pressed" from="HUDlayer/HUDcontainer/ChartButton" to="." method="_on_chart_button_pressed"]
 [connection signal="pressed" from="HUDlayer/HUDcontainer/ChartButton/ChartOverlay/ChartExit" to="." method="_on_chart_exit_pressed"]
+[connection signal="pressed" from="HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop/ExitInfo" to="." method="_on_exit_info_pressed"]
 
 [editable path="HUDlayer"]
