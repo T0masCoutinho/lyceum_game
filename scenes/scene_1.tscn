@@ -22,12 +22,12 @@ zoom = Vector2(0.5, 0.5)
 
 [node name="player" type="Sprite2D" parent="." unique_id=1370058360]
 position = Vector2(708, 246)
-scale = Vector2(0.262, 0.27)
+scale = Vector2(0.3, 0.309)
 texture = ExtResource("3_t6bmd")
 
 [node name="oponent" type="Sprite2D" parent="." unique_id=1197030953]
 position = Vector2(-781, 245)
-scale = Vector2(0.27, 0.26)
+scale = Vector2(0.3, 0.289)
 texture = ExtResource("4_d7a6c")
 
 [node name="opponentClickArea" type="Area2D" parent="oponent" unique_id=2036270039]

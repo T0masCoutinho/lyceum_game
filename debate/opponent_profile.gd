@@ -1,11 +1,10 @@
-extends Node
+class_name Debater
 
+extends Resource
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+enum DebateStrat {PATTERN, RANDOM, REACTIVE}
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+@export var display_name: String
+@export var strategy: DebateStrat = DebateStrat.RANDOM
+@export_range(2, 4) var break_threshold: int = 2
+@export var pool: Array[DebateArgument] = []
