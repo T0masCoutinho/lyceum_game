@@ -38,11 +38,10 @@ scale = Vector2(0.99999976, 0.99999946)
 shape = SubResource("RectangleShape2D_o5cm7")
 
 [node name="argument_1" type="Panel" parent="." unique_id=1810087478]
-visible = false
-offset_left = 307.0
-offset_top = -70.0
-offset_right = 485.0
-offset_bottom = -24.0
+offset_left = -791.0
+offset_top = -139.0
+offset_right = -602.0
+offset_bottom = -83.0
 
 [node name="Label" type="Label" parent="argument_1" unique_id=1201534881]
 layout_mode = 0
@@ -54,11 +53,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="argument_2" type="Panel" parent="." unique_id=1961825170]
-visible = false
-offset_left = 764.0
-offset_top = -115.0
-offset_right = 935.0
-offset_bottom = -65.0
+offset_left = -1079.0
+offset_top = -134.0
+offset_right = -890.0
+offset_bottom = -73.0
 
 [node name="Label" type="Label" parent="argument_2" unique_id=1065954682]
 layout_mode = 0
@@ -68,11 +66,10 @@ theme_override_font_sizes/font_size = 28
 text = "argument 2"
 
 [node name="argument_3" type="Panel" parent="." unique_id=1796180692]
-visible = false
-offset_left = 527.0
-offset_top = -122.0
-offset_right = 694.0
-offset_bottom = -69.0
+offset_left = -521.0
+offset_top = -124.0
+offset_right = -348.0
+offset_bottom = -60.0
 
 [node name="Label" type="Label" parent="argument_3" unique_id=2119840471]
 layout_mode = 0
@@ -82,11 +79,10 @@ theme_override_font_sizes/font_size = 28
 text = "argument 3"
 
 [node name="counterArgument" type="Panel" parent="." unique_id=868487868]
-visible = false
-offset_left = -568.0
-offset_top = -71.0
-offset_right = -323.0
-offset_bottom = 21.0
+offset_left = 205.0
+offset_top = -100.0
+offset_right = 458.0
+offset_bottom = 5.0
 
 [node name="Label" type="Label" parent="counterArgument" unique_id=313229525]
 layout_mode = 0
@@ -102,15 +98,6 @@ argument"
 offset_top = 41.0
 offset_right = -54.0
 mouse_filter = 2
-
-[node name="SubmitButton" parent="HUDlayer/HUDcontainer" index="0" unique_id=42675033]
-visible = false
-
-[node name="ChartButton" parent="HUDlayer/HUDcontainer" index="1" unique_id=1564456288]
-visible = false
-
-[node name="TextureRect" parent="HUDlayer/HUDcontainer/ChartButton/ChartOverlay" parent_id_path=PackedInt32Array(1282093035, 1527995739) index="0" unique_id=1862591018]
-texture = null
 
 [node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="2" unique_id=1022733292]
 visible = false
