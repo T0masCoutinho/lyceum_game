@@ -751,3 +751,392 @@
 2026-10-06T11:15:33.357113Z DEBUG backstitch_rust_core::interop::godot_project: 1025: ** GodotProjectPlugin: exit_tree
 2026-10-06T11:15:36.304214Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
 2026-10-06T11:15:36.305676Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-10-06T12:32:43.422544Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-06T12:32:43.422567Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-06T12:32:43.435107Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-06T12:32:44.931563Z DEBUG backstitch_rust_core::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-10-06T12:32:48.229167Z DEBUG backstitch_rust_core::auth::handshake: 80: Building HTTP client...
+2026-10-06T12:32:48.229384Z DEBUG backstitch_rust_core::auth::handshake: 87: Waiting for handshake response...
+2026-10-06T12:32:48.295444Z  INFO backstitch_rust_core::project::project_starter: 27: Starting a project...
+2026-10-06T12:32:48.298787Z  INFO backstitch_rust_core::project::project_starter: 94: Creating with mode: AutoLoaded
+2026-10-06T12:32:48.298862Z  INFO backstitch_rust_core::project::project_starter: 119: Starting GodotProject with metadata doc id: Some(47LSrMEG4umTNUMjU2qrbv9iyNa7)
+2026-10-06T12:32:48.298867Z DEBUG backstitch_rust_core::project::project_starter: 124: Attempting to create driver...
+2026-10-06T12:32:48.299746Z  INFO fjall::db: 567: Recovering database at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin
+2026-10-06T12:32:48.301773Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\0
+2026-10-06T12:32:48.301863Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\0\v3
+2026-10-06T12:32:48.303485Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\1
+2026-10-06T12:32:48.303546Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\1\v0
+2026-10-06T12:32:48.303925Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\2
+2026-10-06T12:32:48.303993Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\2\v0
+2026-10-06T12:32:48.308900Z DEBUG backstitch_rust_core::project::project_starter: 149: Created driver. Loading project...
+2026-10-06T12:32:48.308982Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T12:32:48.309038Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T12:32:48.338669Z DEBUG backstitch_rust_core::project::driver: 325: Waiting for branch to ingest...
+2026-10-06T12:32:48.461385Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Starting
+2026-10-06T12:32:49.024285Z DEBUG backstitch_rust_core::auth::handshake: 100: Response successfully received.
+2026-10-06T12:32:49.511899Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document Jm6p5GuFxjYJhnTchAH3U1T5EiD
+2026-10-06T12:32:49.520658Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 202: Updating branch sync state...
+2026-10-06T12:32:49.520692Z DEBUG backstitch_rust_core::project::driver: 345: Waiting for shadow to finish...
+2026-10-06T12:32:49.520937Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T12:32:49.549594Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 25ybo3s926Fkbj8ryyF7xihy1k28
+2026-10-06T12:32:49.549605Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 25ybo3s926Fkbj8ryyF7xihy1k28...
+2026-10-06T12:32:49.549626Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 25ybo3s926Fkbj8ryyF7xihy1k28 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.549650Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document Me61HWppJmvTMLDW7mfb7Zjqne5
+2026-10-06T12:32:49.549656Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc Me61HWppJmvTMLDW7mfb7Zjqne5...
+2026-10-06T12:32:49.549669Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2T1m2r72MmmmCYpCErmqxonBegfR
+2026-10-06T12:32:49.549679Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2T1m2r72MmmmCYpCErmqxonBegfR...
+2026-10-06T12:32:49.550554Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.550611Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc Me61HWppJmvTMLDW7mfb7Zjqne5 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.550827Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.550852Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2T1m2r72MmmmCYpCErmqxonBegfR for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.550873Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.565488Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 24KCAk3VjTCajz2ibo4TbqxcZEjH
+2026-10-06T12:32:49.565493Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3SyUWzWWoEKdKAxHYjUB2maiSget
+2026-10-06T12:32:49.565500Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3SyUWzWWoEKdKAxHYjUB2maiSget...
+2026-10-06T12:32:49.565507Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 24KCAk3VjTCajz2ibo4TbqxcZEjH...
+2026-10-06T12:32:49.565510Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3SyUWzWWoEKdKAxHYjUB2maiSget for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.565577Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document VgWWCComnCy8V5xRcCySgc3UQjE
+2026-10-06T12:32:49.565581Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc VgWWCComnCy8V5xRcCySgc3UQjE...
+2026-10-06T12:32:49.567125Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.569173Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 24KCAk3VjTCajz2ibo4TbqxcZEjH for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.569198Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3KggWWEgUUCpj31uwqDcuq6aBG79
+2026-10-06T12:32:49.569200Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2YvFxC73DqNpshveMMJKiNJmhR7q
+2026-10-06T12:32:49.569205Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3KggWWEgUUCpj31uwqDcuq6aBG79...
+2026-10-06T12:32:49.569207Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2YvFxC73DqNpshveMMJKiNJmhR7q...
+2026-10-06T12:32:49.569220Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document MvAhuzBR4ir3WiSg1m3p3H8TA8G
+2026-10-06T12:32:49.569230Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc MvAhuzBR4ir3WiSg1m3p3H8TA8G...
+2026-10-06T12:32:49.569240Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document o9m8ZmnuSFayVGZGZ6fY5Mr24WT
+2026-10-06T12:32:49.569247Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc o9m8ZmnuSFayVGZGZ6fY5Mr24WT...
+2026-10-06T12:32:49.569260Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3LZn59ZjRQ3rW5Zjyzm7imTBZjgo
+2026-10-06T12:32:49.569267Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3LZn59ZjRQ3rW5Zjyzm7imTBZjgo...
+2026-10-06T12:32:49.571339Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.571368Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc VgWWCComnCy8V5xRcCySgc3UQjE for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.571385Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.571398Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3KggWWEgUUCpj31uwqDcuq6aBG79 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.571408Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.571424Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2YvFxC73DqNpshveMMJKiNJmhR7q for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.571434Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.571446Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc MvAhuzBR4ir3WiSg1m3p3H8TA8G for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.571605Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.571623Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc o9m8ZmnuSFayVGZGZ6fY5Mr24WT for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.571642Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.571676Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3LZn59ZjRQ3rW5Zjyzm7imTBZjgo for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.571729Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.574484Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document cbAqDEdPwmy5XbDWYSFV74C2qMc
+2026-10-06T12:32:49.574504Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc cbAqDEdPwmy5XbDWYSFV74C2qMc...
+2026-10-06T12:32:49.574518Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc cbAqDEdPwmy5XbDWYSFV74C2qMc for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.574537Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3okaLvJfJPgQ51ZemTtGYcuAMFQR
+2026-10-06T12:32:49.574548Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3okaLvJfJPgQ51ZemTtGYcuAMFQR...
+2026-10-06T12:32:49.574558Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3XzbTXwPb5EVHffkSGdq1hvHwf8T
+2026-10-06T12:32:49.574562Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 42hoSQv75dmpq9cKLf5JQQ1P4snr
+2026-10-06T12:32:49.574564Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.574565Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3XzbTXwPb5EVHffkSGdq1hvHwf8T...
+2026-10-06T12:32:49.574570Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document DECv7u3A7o4mFYyxrR3SJVaJuA6
+2026-10-06T12:32:49.574572Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 42hoSQv75dmpq9cKLf5JQQ1P4snr...
+2026-10-06T12:32:49.574577Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc DECv7u3A7o4mFYyxrR3SJVaJuA6...
+2026-10-06T12:32:49.574581Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3ybU9gUzi2HFnBB92wCunJ24hBx4
+2026-10-06T12:32:49.574584Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3okaLvJfJPgQ51ZemTtGYcuAMFQR for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.574592Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3ybU9gUzi2HFnBB92wCunJ24hBx4...
+2026-10-06T12:32:49.574602Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 48AvpUVRXYtbhhjMwidrDKnkQSP
+2026-10-06T12:32:49.574602Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 456ksAdztHt4wLZHDeo8H7qV13wK
+2026-10-06T12:32:49.574607Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 48AvpUVRXYtbhhjMwidrDKnkQSP...
+2026-10-06T12:32:49.574609Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 456ksAdztHt4wLZHDeo8H7qV13wK...
+2026-10-06T12:32:49.574981Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.575231Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3XzbTXwPb5EVHffkSGdq1hvHwf8T for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.575271Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.575294Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 42hoSQv75dmpq9cKLf5JQQ1P4snr for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.575339Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.575354Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc DECv7u3A7o4mFYyxrR3SJVaJuA6 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.575371Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.575385Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3ybU9gUzi2HFnBB92wCunJ24hBx4 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.575401Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.575414Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 48AvpUVRXYtbhhjMwidrDKnkQSP for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.575447Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.575478Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 456ksAdztHt4wLZHDeo8H7qV13wK for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.575504Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.578765Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document prvHdYyrYaJb3N3MLFNDtdHzGMf
+2026-10-06T12:32:49.578778Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc prvHdYyrYaJb3N3MLFNDtdHzGMf...
+2026-10-06T12:32:49.578791Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc prvHdYyrYaJb3N3MLFNDtdHzGMf for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.579667Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.582208Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 35ENH9cStqNqdxxxFkQHdWgtCVNw
+2026-10-06T12:32:49.582219Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 35ENH9cStqNqdxxxFkQHdWgtCVNw...
+2026-10-06T12:32:49.582227Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 35ENH9cStqNqdxxxFkQHdWgtCVNw for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.582264Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.583095Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 1PoinQxMSY6dgyNtANyJ2dHwJbA
+2026-10-06T12:32:49.583104Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 1PoinQxMSY6dgyNtANyJ2dHwJbA...
+2026-10-06T12:32:49.583104Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document zaMUnczUgY4P4sNB3nmo6aaBu9R
+2026-10-06T12:32:49.583110Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 1PoinQxMSY6dgyNtANyJ2dHwJbA for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.583113Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc zaMUnczUgY4P4sNB3nmo6aaBu9R...
+2026-10-06T12:32:49.583183Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.583199Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc zaMUnczUgY4P4sNB3nmo6aaBu9R for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.583216Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.585149Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2nB8tqzH31457nsSKcNKRizCF8Sy
+2026-10-06T12:32:49.585166Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2nB8tqzH31457nsSKcNKRizCF8Sy...
+2026-10-06T12:32:49.585179Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2nB8tqzH31457nsSKcNKRizCF8Sy for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.585268Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.585526Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2miEaFR128ig3TwAeSLGj5stUKhX
+2026-10-06T12:32:49.585536Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2miEaFR128ig3TwAeSLGj5stUKhX...
+2026-10-06T12:32:49.585547Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2miEaFR128ig3TwAeSLGj5stUKhX for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.585612Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.585928Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 8kDJdnT92nz344Y4u1voxgew5cL
+2026-10-06T12:32:49.585938Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 8kDJdnT92nz344Y4u1voxgew5cL...
+2026-10-06T12:32:49.585948Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 8kDJdnT92nz344Y4u1voxgew5cL for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.586220Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.587534Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 41E6yRh9A4JvtEzned39H4Yp7yaz
+2026-10-06T12:32:49.587544Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 41E6yRh9A4JvtEzned39H4Yp7yaz...
+2026-10-06T12:32:49.587552Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 41E6yRh9A4JvtEzned39H4Yp7yaz for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.588937Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.591290Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4GKptPeHsdUXPug61UrkY9veswHL
+2026-10-06T12:32:49.591439Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4GKptPeHsdUXPug61UrkY9veswHL...
+2026-10-06T12:32:49.591450Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4GKptPeHsdUXPug61UrkY9veswHL for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.591663Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.594675Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3scHpk4sgoHXvAJ3x6bTiYgPeugj
+2026-10-06T12:32:49.594685Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3scHpk4sgoHXvAJ3x6bTiYgPeugj...
+2026-10-06T12:32:49.594699Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3scHpk4sgoHXvAJ3x6bTiYgPeugj for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.594743Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.596222Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3bFDCaummEYz5geDMrAw33HFmSEo
+2026-10-06T12:32:49.596232Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3bFDCaummEYz5geDMrAw33HFmSEo...
+2026-10-06T12:32:49.596241Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3bFDCaummEYz5geDMrAw33HFmSEo for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.596383Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.606988Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2h4DHY8a6N4n8fbVhEQvpBmbuQ4u
+2026-10-06T12:32:49.606999Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2h4DHY8a6N4n8fbVhEQvpBmbuQ4u...
+2026-10-06T12:32:49.607008Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2h4DHY8a6N4n8fbVhEQvpBmbuQ4u for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.607075Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.608874Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3tveMCDPdoGC3yL7rgiAMeSwtu1f
+2026-10-06T12:32:49.608883Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3tveMCDPdoGC3yL7rgiAMeSwtu1f...
+2026-10-06T12:32:49.608890Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3tveMCDPdoGC3yL7rgiAMeSwtu1f for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.608947Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.616332Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2pcN9WEFe1q47cSeC85vbbP6PfZs
+2026-10-06T12:32:49.616344Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2pcN9WEFe1q47cSeC85vbbP6PfZs...
+2026-10-06T12:32:49.616352Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2pcN9WEFe1q47cSeC85vbbP6PfZs for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.616400Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.617564Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2VmdEYagZA8tyqkWaSkKxKKdZd4U
+2026-10-06T12:32:49.617571Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2VmdEYagZA8tyqkWaSkKxKKdZd4U...
+2026-10-06T12:32:49.617576Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2VmdEYagZA8tyqkWaSkKxKKdZd4U for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.617611Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.617617Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 434L72aXqfWUfZqgkMWZBU4ea4h5
+2026-10-06T12:32:49.617628Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 434L72aXqfWUfZqgkMWZBU4ea4h5...
+2026-10-06T12:32:49.617639Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 434L72aXqfWUfZqgkMWZBU4ea4h5 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.617670Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.623473Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4vWpjVVpwK2qMpgLLFn56Didhej
+2026-10-06T12:32:49.623484Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4vWpjVVpwK2qMpgLLFn56Didhej...
+2026-10-06T12:32:49.623492Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4vWpjVVpwK2qMpgLLFn56Didhej for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.623523Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.631370Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4VooxxqJu9GVGgnabPL2PDVjDdsk
+2026-10-06T12:32:49.631380Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4VooxxqJu9GVGgnabPL2PDVjDdsk...
+2026-10-06T12:32:49.631388Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4VooxxqJu9GVGgnabPL2PDVjDdsk for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.631411Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.632895Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3TWvuVMbsm9uZeBcb7Wu4dHnroTG
+2026-10-06T12:32:49.632903Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3TWvuVMbsm9uZeBcb7Wu4dHnroTG...
+2026-10-06T12:32:49.632911Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3TWvuVMbsm9uZeBcb7Wu4dHnroTG for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.632940Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.640376Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2vbaXdu7YMKViyd9BK3mzpPHdFho
+2026-10-06T12:32:49.640386Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2vbaXdu7YMKViyd9BK3mzpPHdFho...
+2026-10-06T12:32:49.640395Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2vbaXdu7YMKViyd9BK3mzpPHdFho for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.640420Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.641822Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2NduHVF2CdtgcDQDD3Ba2D6xVcV9
+2026-10-06T12:32:49.641831Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2NduHVF2CdtgcDQDD3Ba2D6xVcV9...
+2026-10-06T12:32:49.641838Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2NduHVF2CdtgcDQDD3Ba2D6xVcV9 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.641857Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.652446Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document vGbTCGcWZiUxbUfA1zkVbkViG66
+2026-10-06T12:32:49.652456Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc vGbTCGcWZiUxbUfA1zkVbkViG66...
+2026-10-06T12:32:49.652464Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc vGbTCGcWZiUxbUfA1zkVbkViG66 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.652505Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.653714Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document ZrFNZEVZrw1BH473AW2bLXEBUEC
+2026-10-06T12:32:49.653721Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc ZrFNZEVZrw1BH473AW2bLXEBUEC...
+2026-10-06T12:32:49.653727Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc ZrFNZEVZrw1BH473AW2bLXEBUEC for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.653792Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.657345Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document rMNJHWADkKBhQwuyczMPLVLWKTg
+2026-10-06T12:32:49.657355Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc rMNJHWADkKBhQwuyczMPLVLWKTg...
+2026-10-06T12:32:49.657363Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc rMNJHWADkKBhQwuyczMPLVLWKTg for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.657407Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.657544Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document Jamck5vKDv7FSWAkfzmN73AZxv7
+2026-10-06T12:32:49.657548Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc Jamck5vKDv7FSWAkfzmN73AZxv7...
+2026-10-06T12:32:49.657552Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc Jamck5vKDv7FSWAkfzmN73AZxv7 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.657602Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.660517Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 8a9XYAPZwzeGRf9LhDyoccCNx1n
+2026-10-06T12:32:49.660530Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 8a9XYAPZwzeGRf9LhDyoccCNx1n...
+2026-10-06T12:32:49.660539Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 8a9XYAPZwzeGRf9LhDyoccCNx1n for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.660588Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.661599Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3f1XHMTeVq2WXbHLjDR5CYdQq6XB
+2026-10-06T12:32:49.661608Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3f1XHMTeVq2WXbHLjDR5CYdQq6XB...
+2026-10-06T12:32:49.661617Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3f1XHMTeVq2WXbHLjDR5CYdQq6XB for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.661640Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.673882Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2ypUQA9bjpfxiMEmHL7EBfSExuuq
+2026-10-06T12:32:49.673889Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2ypUQA9bjpfxiMEmHL7EBfSExuuq...
+2026-10-06T12:32:49.673897Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2ypUQA9bjpfxiMEmHL7EBfSExuuq for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.673928Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.677333Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3jFyMPsKQ8yELyPP1Ga2h2sMrGtM
+2026-10-06T12:32:49.677344Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3jFyMPsKQ8yELyPP1Ga2h2sMrGtM...
+2026-10-06T12:32:49.677357Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3jFyMPsKQ8yELyPP1Ga2h2sMrGtM for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.677435Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.678344Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4X9zPyHr8KtV1pNc4GcezsazQG53
+2026-10-06T12:32:49.678354Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4X9zPyHr8KtV1pNc4GcezsazQG53...
+2026-10-06T12:32:49.678364Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4X9zPyHr8KtV1pNc4GcezsazQG53 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.678400Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.696433Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4G2R9P2LuP9ieVUTytEGL9PfPBZ7
+2026-10-06T12:32:49.696444Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4G2R9P2LuP9ieVUTytEGL9PfPBZ7...
+2026-10-06T12:32:49.696453Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4G2R9P2LuP9ieVUTytEGL9PfPBZ7 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.696555Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.707066Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3CXi7Krpj6uwNT5cNg1ptPTyDaUm
+2026-10-06T12:32:49.707074Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3CXi7Krpj6uwNT5cNg1ptPTyDaUm...
+2026-10-06T12:32:49.707081Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3CXi7Krpj6uwNT5cNg1ptPTyDaUm for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.707113Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.715294Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4Yt9cP8yXKZZjKFjFAXnqmmPR5h8
+2026-10-06T12:32:49.715304Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4Yt9cP8yXKZZjKFjFAXnqmmPR5h8...
+2026-10-06T12:32:49.715312Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4Yt9cP8yXKZZjKFjFAXnqmmPR5h8 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.715339Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.715494Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document Q6dLd1WqFBkfwLpsjNMA6PaUjb8
+2026-10-06T12:32:49.715501Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc Q6dLd1WqFBkfwLpsjNMA6PaUjb8...
+2026-10-06T12:32:49.715507Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc Q6dLd1WqFBkfwLpsjNMA6PaUjb8 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.715525Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.728323Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document i8U6VKMfCWcY7kzgbQiFCF3BHtc
+2026-10-06T12:32:49.728340Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc i8U6VKMfCWcY7kzgbQiFCF3BHtc...
+2026-10-06T12:32:49.728352Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc i8U6VKMfCWcY7kzgbQiFCF3BHtc for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.728455Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.729218Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2LWX2rtgeCVKKXADKySChiGtBixZ
+2026-10-06T12:32:49.729229Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2LWX2rtgeCVKKXADKySChiGtBixZ...
+2026-10-06T12:32:49.729239Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2LWX2rtgeCVKKXADKySChiGtBixZ for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.729292Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.741208Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2ffrUyAKp4e4ciAqgvKDai7jayZK
+2026-10-06T12:32:49.741220Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2ffrUyAKp4e4ciAqgvKDai7jayZK...
+2026-10-06T12:32:49.741229Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2ffrUyAKp4e4ciAqgvKDai7jayZK for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.741314Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.745559Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4X1iR3QmvWnRtrrpBRrMMGNj2Atw
+2026-10-06T12:32:49.745568Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4X1iR3QmvWnRtrrpBRrMMGNj2Atw...
+2026-10-06T12:32:49.745578Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4X1iR3QmvWnRtrrpBRrMMGNj2Atw for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.745604Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-10-06T12:32:49.746891Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4Z5gTcCRZby9tDXPiJMgzowhwJkQ
+2026-10-06T12:32:49.746898Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4Z5gTcCRZby9tDXPiJMgzowhwJkQ...
+2026-10-06T12:32:49.746905Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4Z5gTcCRZby9tDXPiJMgzowhwJkQ for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-10-06T12:32:49.746939Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 283: Reconcile starting...
+2026-10-06T12:32:49.747713Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 319: Reconcile completed.
+2026-10-06T12:32:49.747734Z DEBUG backstitch_rust_core::project::driver: 354: Getting status...
+2026-10-06T12:32:49.747735Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-06T12:32:49.747751Z DEBUG backstitch_rust_core::project::driver: 361: Done loading project.
+2026-10-06T12:32:49.747759Z  INFO backstitch_rust_core::project::project_starter: 243: Successfully found project locally!
+2026-10-06T12:32:49.747762Z  INFO backstitch_rust_core::project::driver: 409: Getting local changes...
+2026-10-06T12:32:49.747840Z DEBUG backstitch_rust_core::project::driver: 412: Getting canonical files...
+2026-10-06T12:32:49.751045Z DEBUG backstitch_rust_core::project::driver: 421: Getting current files...
+2026-10-06T12:32:50.151811Z DEBUG backstitch_rust_core::project::driver: 432: Canonical file fetch complete.
+2026-10-06T12:32:50.152023Z DEBUG backstitch_rust_core::project::project_starter: 162: Successfully set up project. Checking for local changes...
+2026-10-06T12:32:50.152028Z DEBUG backstitch_rust_core::project::project_starter: 179: Local changes detected; automatically committing.
+2026-10-06T12:32:50.152031Z DEBUG backstitch_rust_core::project::driver: 445: Getting ref for local changes commit...
+2026-10-06T12:32:50.152115Z DEBUG backstitch_rust_core::project::driver: 447: Committing local changes...
+2026-10-06T12:32:50.152126Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 0 watched changes, attempting to commit...
+2026-10-06T12:32:50.161831Z DEBUG backstitch_rust_core::project::fs::sync_fs_to_automerge: 161: Current changes: {"C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/dialogue\\scene_1.dialogue": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.gd": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/demo\\ai\\trees\\08_agent_demon.tres": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\argument.gd.uid": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/demo\\ai\\trees\\05_agent_ranged.tres": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\opponent_ai.gd.uid": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\type_chart.gd": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/demo\\ai\\trees\\06_agent_melee_combo.tres": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\HUDlayer.tscn": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/demo\\ai\\trees\\03_agent_imp.tres": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/dialogue\\oponent_counter_arguments.dialogue": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\type_chart.gd.uid": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\argument.gd": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/demo\\ai\\trees\\02_agent_charger.tres": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/demo\\ai\\trees\\07_agent_melee_nuanced.tres": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\opponent_profile.gd.uid": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\opponent_ai.gd": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/demo\\ai\\trees\\01_agent_melee_simple.tres": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/game_state.gd": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\data\\arguments\\debugArg.tres": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\opponent_profile.gd": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/demo\\ai\\trees\\04_agent_skirmisher.tres": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/demo\\ai\\trees\\09_agent_summoner.tres": Modified}
+2026-10-06T12:32:50.169975Z ERROR backstitch_rust_core::fs::file_utils: 82: Error parsing scene: "Can't find node \"HUDlayer/HUDcontainer/ChartButton/ChartOverlay/ChartExit\", {\"player\": 1370058360, \"DebateBackground\": 1052488138, \"oponent/opponentClickArea/CollisionShape2D\": 1574574399, \"argument_2/Label\": 1065954682, \"counterArgument\": 868487868, \"HUDlayer\": 1282093035, \"Camera2D\": 665698852, \"oponent\": 1197030953, \"argument_1\": 1810087478, \".\": 1252368204, \"HUDlayer/HUDcontainer\": 390183714-1282093035, \"HUDlayer/HUDcontainer/ChartButton/ChartOverlay/TextureRect\": 1862591018-1282093035-1527995739, \"oponent/opponentClickArea\": 2036270039, \"argument_2\": 1961825170, \"HUDlayer/HUDcontainer/ChartButton\": 1564456288-1282093035-390183714, \"HUDlayer/HUDcontainer/OpponentInfoOverlay\": 1022733292-1282093035-390183714, \"counterArgument/Label\": 313229525, \"argument_3/Label\": 2119840471, \"argument_3\": 1796180692, \"HUDlayer/HUDcontainer/SubmitButton\": 42675033-1282093035-390183714, \"argument_1/Label\": 1201534881}" Path: C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\scene_1.tscn
+2026-10-06T12:32:50.170098Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 150: Attempting to commit 24 changes...
+2026-10-06T12:32:50.343606Z DEBUG commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 269: Attempting reconcile...
+2026-10-06T12:32:50.343641Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 283: Reconcile starting...
+2026-10-06T12:32:50.419535Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 319: Reconcile completed.
+2026-10-06T12:32:50.419565Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 275: Committed 24 files.
+2026-10-06T12:32:50.419595Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 173: Successfully made a commit! HistoryRef { branch: Jm6p5GuFxjYJhnTchAH3U1T5EiD, heads: [ChangeHash("f8abe08c5a511ec4b4ff6b082e4d7d042482717e8bb77b8bfd0d8d6511a3337d")] }
+2026-10-06T12:32:50.419696Z DEBUG backstitch_rust_core::project::project_starter: 203: Starting connection, if it isn't started already....
+2026-10-06T12:32:50.419703Z  INFO backstitch_rust_core::project::driver: 192: Starting server connection with url https://alpha.backstitch.dev/
+2026-10-06T12:32:50.419706Z DEBUG backstitch_rust_core::project::driver: 213: Handshaking with server...
+2026-10-06T12:32:50.419711Z DEBUG backstitch_rust_core::project::driver: 215: Authenticating user...
+2026-10-06T12:32:50.419718Z DEBUG backstitch_rust_core::project::driver: 195: Starting connection...
+2026-10-06T12:32:50.419735Z DEBUG backstitch_rust_core::project::connection: 225: Handshaking with server...
+2026-10-06T12:32:50.419738Z DEBUG backstitch_rust_core::project::connection: 227: Authenticating user...
+2026-10-06T12:32:50.419744Z DEBUG backstitch_rust_core::project::connection: 243: Starting connection...
+2026-10-06T12:32:50.427791Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 202: Updating branch sync state...
+2026-10-06T12:32:50.428954Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 278: Could not reconcile because we're already up-to-date.
+2026-10-06T12:32:51.256173Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-2603728015555612313"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T12:32:51.256194Z DEBUG backstitch_rust_core::project::project_starter: 208: Connection started.
+2026-10-06T12:32:51.256202Z DEBUG backstitch_rust_core::project::project_starter: 212: Starting sync...
+2026-10-06T12:32:51.294216Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Done
+2026-10-06T12:32:51.294594Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T12:33:01.998997Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T13:00:01.597778Z DEBUG io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 149: websocket closing
+2026-10-06T13:00:01.598297Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T13:00:01.611048Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T13:00:01.699988Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-06T13:00:03.936434Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-2603728015555612313"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T13:00:04.511685Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T13:00:11.655251Z  INFO io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 106: Err1
+2026-10-06T13:00:11.655282Z ERROR io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: samod::io_loop: 245: error receiving, closing connection err=Network("websocket receive error: network: error receiving websocket message: WebSocket protocol error: Connection reset without closing handshake")
+2026-10-06T13:00:11.655596Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T13:00:11.711578Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T13:00:11.774708Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-06T13:00:12.593605Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-764214668190121398"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T13:00:18.990099Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T14:00:00.962170Z DEBUG io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 149: websocket closing
+2026-10-06T14:00:00.962750Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T14:00:00.989642Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T14:00:01.148193Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-06T14:00:04.101069Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-764214668190121398"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T14:00:04.690356Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T14:00:11.112637Z  INFO io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 106: Err1
+2026-10-06T14:00:11.112650Z ERROR io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: samod::io_loop: 245: error receiving, closing connection err=Network("websocket receive error: network: error receiving websocket message: WebSocket protocol error: Connection reset without closing handshake")
+2026-10-06T14:00:11.112976Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T14:00:11.190618Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T14:00:11.232261Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-06T14:00:11.890063Z ERROR io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 89: error while dialing HTTP error: 502 Bad Gateway
+2026-10-06T14:00:11.890072Z ERROR io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 96: HTTP error 502 Bad Gateway
+2026-10-06T14:00:11.890083Z  WARN io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: samod::io_loop: 353: dial failed dialer_id=DialerId(0) url=wss://alpha.backstitch.dev/sync error=HTTP error: 502 Bad Gateway
+2026-10-06T14:00:11.890095Z  WARN io_loop{local_peer_id=PeerId("peer-2016726759067415699")}:handle_event{local_peer_id=peer-2016726759067415699}: samod_core::actors::hub::state: 1161: dial failed dialer_id=DialerId(0) url=wss://alpha.backstitch.dev/sync error=HTTP error: 502 Bad Gateway
+2026-10-06T14:00:12.151055Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 2 })
+2026-10-06T14:00:12.981636Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-15920895086233348237"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T14:00:23.982344Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T15:00:00.657173Z DEBUG io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 149: websocket closing
+2026-10-06T15:00:00.658062Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T15:00:00.682933Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T15:00:00.843198Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-06T15:00:03.772779Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-15920895086233348237"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T15:00:04.383184Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T15:00:10.759060Z  INFO io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 106: Err1
+2026-10-06T15:00:10.759073Z ERROR io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: samod::io_loop: 245: error receiving, closing connection err=Network("websocket receive error: network: error receiving websocket message: WebSocket protocol error: Connection reset without closing handshake")
+2026-10-06T15:00:10.759518Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T15:00:10.783127Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T15:00:10.938879Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-06T15:00:11.770196Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-4967137041745070911"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T15:00:23.083571Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T15:59:59.985405Z DEBUG io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 149: websocket closing
+2026-10-06T15:59:59.987732Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T15:59:59.995183Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T16:00:00.139212Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-06T16:00:03.100129Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-4967137041745070911"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T16:00:03.707106Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T16:00:10.066528Z  INFO io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 106: Err1
+2026-10-06T16:00:10.066542Z ERROR io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: samod::io_loop: 245: error receiving, closing connection err=Network("websocket receive error: network: error receiving websocket message: WebSocket protocol error: Connection reset without closing handshake")
+2026-10-06T16:00:10.067000Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T16:00:10.075453Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T16:00:10.184893Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-06T16:00:11.016369Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-15222369027077749941"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T16:00:20.983258Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T17:00:00.544236Z DEBUG io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 149: websocket closing
+2026-10-06T17:00:00.545347Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T17:00:00.572848Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T17:00:00.647419Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-06T17:00:03.727161Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-15222369027077749941"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T17:00:04.272347Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T17:00:10.734169Z  INFO io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: backstitch_rust_core::project::connection::dialer: 106: Err1
+2026-10-06T17:00:10.734182Z ERROR io_loop{local_peer_id=PeerId("peer-2016726759067415699")}: samod::io_loop: 245: error receiving, closing connection err=Network("websocket receive error: network: error receiving websocket message: WebSocket protocol error: Connection reset without closing handshake")
+2026-10-06T17:00:10.734557Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-06T17:00:10.772066Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-06T17:00:10.928723Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-06T17:00:11.787664Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-11762357618443193209"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-06T17:00:21.808550Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-07T12:27:14.637697Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-10-07T12:27:14.637722Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-10-07T12:27:14.650810Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-10-07T12:27:16.638607Z DEBUG backstitch_rust_core::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-10-07T12:27:20.656721Z DEBUG backstitch_rust_core::auth::handshake: 80: Building HTTP client...
+2026-10-07T12:27:20.656943Z DEBUG backstitch_rust_core::auth::handshake: 87: Waiting for handshake response...
+2026-10-07T12:27:20.735138Z  INFO backstitch_rust_core::project::project_starter: 27: Starting a project...
+2026-10-07T12:27:20.742714Z  INFO backstitch_rust_core::project::project_starter: 94: Creating with mode: AutoLoaded
+2026-10-07T12:27:20.742849Z  INFO backstitch_rust_core::project::project_starter: 119: Starting GodotProject with metadata doc id: Some(47LSrMEG4umTNUMjU2qrbv9iyNa7)
+2026-10-07T12:27:20.742856Z DEBUG backstitch_rust_core::project::project_starter: 124: Attempting to create driver...
+2026-10-07T12:27:20.747569Z  INFO fjall::db: 567: Recovering database at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin
+2026-10-07T12:27:20.751825Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\0
+2026-10-07T12:27:20.756651Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\0\v3
+2026-10-07T12:27:20.770241Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\1
+2026-10-07T12:27:20.774491Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\1\v0
+2026-10-07T12:27:20.779038Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\2
+2026-10-07T12:27:20.780230Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\2\v0
+2026-10-07T12:27:20.793022Z DEBUG backstitch_rust_core::project::project_starter: 149: Created driver. Loading project...
+2026-10-07T12:27:20.793144Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-10-07T12:27:20.824440Z DEBUG backstitch_rust_core::project::driver: 325: Waiting for branch to ingest...
+2026-10-07T12:27:21.010268Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Starting
+2026-10-07T12:27:21.600148Z DEBUG backstitch_rust_core::auth::handshake: 100: Response successfully received.
