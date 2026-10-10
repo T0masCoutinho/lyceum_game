@@ -3,6 +3,39 @@
 [ext_resource type="Script" uid="uid://1orvcnj67038" path="res://debate/argument.gd" id="1_nct73"]
 [ext_resource type="Script" uid="uid://bvngaoflmn4hl" path="res://debate/opponent_profile.gd" id="2_rkm4o"]
 
+[sub_resource type="Resource" id="Resource_t6bmd"]
+resource_name = "a1"
+script = ExtResource("1_nct73")
+arg_name = "Logic"
+content = "LOGIC"
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_d7a6c"]
+resource_name = "a2"
+script = ExtResource("1_nct73")
+arg_name = "Religion"
+arg_type = 1
+content = "RELIGION"
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_g2j0d"]
+resource_name = "a3"
+script = ExtResource("1_nct73")
+arg_name = "Society"
+arg_type = 2
+content = "SOCIETY"
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_p837x"]
+resource_name = "a4"
+script = ExtResource("1_nct73")
+arg_name = "Ethics"
+arg_type = 3
+content = "ETHICS"
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
 [resource]
 script = ExtResource("2_rkm4o")
+display_name = "Test"
+pool = Array[ExtResource("1_nct73")]([SubResource("Resource_t6bmd"), SubResource("Resource_d7a6c"), SubResource("Resource_g2j0d"), SubResource("Resource_p837x")])
 metadata/_custom_type_script = "uid://bvngaoflmn4hl"

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ArgumentLibrary" format=3 uid="uid://bqp4vamn5tlsv"]
+
+[ext_resource type="Script" uid="uid://1orvcnj67038" path="res://debate/argument.gd" id="1_g8rf5"]
+[ext_resource type="Resource" uid="uid://0dcrqsvhhtps" path="res://debate/data/arguments/debugArg.tres" id="2_ols58"]
+[ext_resource type="Script" uid="uid://bd458hv4aondl" path="res://argumentLibrary.gd" id="2_y5b0e"]
+
+[sub_resource type="Resource" id="Resource_ols58"]
+resource_name = "religion"
+script = ExtResource("1_g8rf5")
+arg_name = "Religion"
+arg_type = 1
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_dbhi8"]
+resource_name = "society"
+script = ExtResource("1_g8rf5")
+arg_name = "Society"
+arg_type = 2
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_ar1od"]
+resource_name = "ethics"
+script = ExtResource("1_g8rf5")
+arg_name = "Ethics"
+arg_type = 3
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[resource]
+script = ExtResource("2_y5b0e")
+arguments = Array[ExtResource("1_g8rf5")]([ExtResource("2_ols58"), SubResource("Resource_ols58"), SubResource("Resource_dbhi8"), SubResource("Resource_ar1od")])
+metadata/_custom_type_script = "uid://bd458hv4aondl"

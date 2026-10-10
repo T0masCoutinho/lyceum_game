@@ -27,4 +27,18 @@ elif GameState.info_weak
 	Use an argument type your oponent is proficient in, and you're bound to lose that round.
 	That's how you lose your combo necessary to win the point.
 	Click your oponent to open your notes on him.
+	$> GameState.info_weak = false
+	$> GameState.combo = true
+elif GameState.combo
+	Every time you win a round (aka you succesfully counter or your opponent can't counter) you get a combo.
+	Combos are how you score points.
+	Reach a certain combo number in a combo and you gain a point.
+	Have enough points and you win the debate.
+	$> GameState.combo = false
+	$> GameState.start_fight = true
+elif GameState.start_fight
+	Now that you know the basics of how a debate work, try deating this opponent by yourself.
+	For this one you only need to have a combo of 2 to score. Score 3 times and you win.
+	Good luck! 
+	$> GameState.start_fight = false
 => END
