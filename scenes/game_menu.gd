@@ -8,7 +8,7 @@ extends Control
 @onready var menu_video: VideoStreamPlayer = $MainMenu/VideoStreamPlayer
 @onready var button_container: VBoxContainer = $MainMenu/VBoxContainer
 
-const TEXTURE_PATH = "res://UI/TitleMenu/"
+const TEXTURE_PATH = "res://UI/Menu2/"
 
 const BUTTON_SIZE = Vector2(420, 72)
 const BUTTON_SPACING = 0

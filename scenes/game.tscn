@@ -38,33 +38,61 @@ autoplay = true
 expand = true
 loop = true
 
+[node name="New_Game" type="TextureButton" parent="MainMenu" unique_id=1577855981]
+layout_mode = 0
+offset_left = 549.99994
+offset_top = 65.0
+offset_right = 949.99994
+offset_bottom = 65.0
+
+[node name="Continue" type="TextureButton" parent="MainMenu" unique_id=142383332]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 69.0
+offset_right = 950.0
+offset_bottom = 69.0
+
+[node name="Load" type="TextureButton" parent="MainMenu" unique_id=1102797750]
+layout_mode = 0
+offset_left = 549.99994
+offset_top = 73.0
+offset_right = 949.99994
+offset_bottom = 73.0
+
+[node name="Options" type="TextureButton" parent="MainMenu" unique_id=1391751407]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 77.0
+offset_right = 950.0
+offset_bottom = 77.0
+
+[node name="Album" type="TextureButton" parent="MainMenu" unique_id=1148667492]
+layout_mode = 0
+offset_left = 549.99994
+offset_top = 81.0
+offset_right = 949.99994
+offset_bottom = 81.0
+
+[node name="Credits" type="TextureButton" parent="MainMenu" unique_id=88060954]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 85.0
+offset_right = 950.0
+offset_bottom = 85.0
+
+[node name="Exit" type="TextureButton" parent="MainMenu" unique_id=820608108]
+layout_mode = 0
+offset_left = 549.99994
+offset_top = 89.0
+offset_right = 949.99994
+offset_bottom = 89.0
+
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenu" unique_id=56047109]
 layout_mode = 1
 offset_left = 550.0
 offset_top = 65.0
 offset_right = 950.0
 offset_bottom = 615.0
-
-[node name="New_Game" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=1577855981]
-layout_mode = 2
-
-[node name="Continue" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=142383332]
-layout_mode = 2
-
-[node name="Load" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=1102797750]
-layout_mode = 2
-
-[node name="Options" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=1391751407]
-layout_mode = 2
-
-[node name="Album" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=1148667492]
-layout_mode = 2
-
-[node name="Credits" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=88060954]
-layout_mode = 2
-
-[node name="Exit" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=820608108]
-layout_mode = 2
 
 [node name="FirstScreen" type="Control" parent="." unique_id=468080990]
 layout_mode = 1
