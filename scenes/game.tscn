@@ -40,38 +40,31 @@ loop = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenu" unique_id=56047109]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 44.0
-offset_top = -199.0
-offset_right = 514.0
-offset_bottom = 251.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 550.0
+offset_top = 65.0
+offset_right = 950.0
+offset_bottom = 615.0
 
-[node name="start_button" type="Button" parent="MainMenu/VBoxContainer" unique_id=907748086]
-propagate_maximum_size = true
+[node name="New_Game" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=1577855981]
 layout_mode = 2
-size_flags_vertical = 3
-text = "Start"
 
-[node name="load_button" type="Button" parent="MainMenu/VBoxContainer" unique_id=1808498490]
+[node name="Continue" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=142383332]
 layout_mode = 2
-size_flags_vertical = 3
-text = "Load"
 
-[node name="credits_button" type="Button" parent="MainMenu/VBoxContainer" unique_id=503793983]
+[node name="Load" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=1102797750]
 layout_mode = 2
-size_flags_vertical = 3
-text = "Credits"
 
-[node name="quit_button" type="Button" parent="MainMenu/VBoxContainer" unique_id=95129451]
+[node name="Options" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=1391751407]
 layout_mode = 2
-size_flags_vertical = 3
-text = "Quit"
+
+[node name="Album" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=1148667492]
+layout_mode = 2
+
+[node name="Credits" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=88060954]
+layout_mode = 2
+
+[node name="Exit" type="TextureButton" parent="MainMenu/VBoxContainer" unique_id=820608108]
+layout_mode = 2
 
 [node name="FirstScreen" type="Control" parent="." unique_id=468080990]
 layout_mode = 1
@@ -92,8 +85,3 @@ stream = ExtResource("2_yqjtg")
 autoplay = true
 expand = true
 loop = true
-
-[connection signal="pressed" from="MainMenu/VBoxContainer/start_button" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="MainMenu/VBoxContainer/load_button" to="." method="_on_load_button_pressed"]
-[connection signal="pressed" from="MainMenu/VBoxContainer/credits_button" to="." method="_on_credits_button_pressed"]
-[connection signal="pressed" from="MainMenu/VBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]
