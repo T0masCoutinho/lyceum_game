@@ -6,15 +6,14 @@ extends Control
 
 @onready var main_menu: Control = $MainMenu
 @onready var menu_video: VideoStreamPlayer = $MainMenu/VideoStreamPlayer
-@onready var button_container: VBoxContainer = $MainMenu/VBoxContainer
 
 const TEXTURE_PATH = "res://UI/Menu2/"
 
-const BUTTON_SIZE = Vector2(420, 72)
+const BUTTON_SIZE = Vector2(560, 96)
 const BUTTON_SPACING = 0
 
 const OPTIONS = [
-	{"node": "New_Game", "file": "NewGame"},
+	{"node": "New_Game", "file": "New_Game"},
 	{"node": "Continue", "file": "Continue"},
 	{"node": "Load", "file": "Load"},
 	{"node": "Options", "file": "Options"},
@@ -36,11 +35,10 @@ func _ready() -> void:
 	first_screen.show()
 	title_video.play()
 
-	button_container.add_theme_constant_override("separation", BUTTON_SPACING)
 
 	for i in range(OPTIONS.size()):
 		var option = OPTIONS[i]
-		var button := button_container.get_node_or_null(
+		var button := main_menu.get_node_or_null(
 			option["node"]
 		) as TextureButton
 
@@ -94,34 +92,21 @@ func _ready() -> void:
 	update_button_textures()
 
 
+
+
+const DIAGONAL_STEP := Vector2(0, 72)     # straight down, no gap (72 = BUTTON_SIZE.y)
+
 func configure_menu_layout() -> void:
-	var total_height : float = (
-		BUTTON_SIZE.y * menu_buttons.size()
-		+ BUTTON_SPACING * max(menu_buttons.size() - 1, 0)
+	var count := menu_buttons.size()
+	var total := DIAGONAL_STEP * maxf(count - 1, 0.0) + BUTTON_SIZE
+	var origin := Vector2(
+		max(0.0, main_menu.size.x - total.x - 80.0),
+		max(0.0, (main_menu.size.y - total.y) / 2.0)
 	)
-
-	button_container.set_anchors_and_offsets_preset(
-		Control.PRESET_TOP_LEFT
-	)
-
-	button_container.custom_minimum_size = Vector2(
-		BUTTON_SIZE.x,
-		total_height
-	)
-
-	button_container.size = Vector2(
-		BUTTON_SIZE.x,
-		total_height
-	)
-
-	button_container.position = Vector2(
-		max(0.0, main_menu.size.x - BUTTON_SIZE.x - 80.0),
-		max(0.0, (main_menu.size.y - total_height) / 2.0)
-	)
-
-	button_container.scale = Vector2.ONE
-	button_container.clip_contents = false
-	button_container.queue_sort()
+	for i in count:
+		var button := menu_buttons[i]
+		button.size = BUTTON_SIZE
+		button.position = origin + DIAGONAL_STEP * i
 
 
 func _input(event: InputEvent) -> void:
