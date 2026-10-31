@@ -41,7 +41,6 @@ scale = Vector2(0.99999976, 0.99999946)
 shape = SubResource("RectangleShape2D_o5cm7")
 
 [node name="argument_1" type="Panel" parent="." unique_id=1810087478]
-visible = false
 offset_left = -791.0
 offset_top = -139.0
 offset_right = -602.0
@@ -57,7 +56,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="argument_2" type="Panel" parent="." unique_id=1961825170]
-visible = false
 offset_left = -1079.0
 offset_top = -134.0
 offset_right = -890.0
@@ -71,7 +69,6 @@ theme_override_font_sizes/font_size = 28
 text = "argument 2"
 
 [node name="argument_3" type="Panel" parent="." unique_id=1796180692]
-visible = false
 offset_left = -521.0
 offset_top = -124.0
 offset_right = -348.0
@@ -112,7 +109,7 @@ visible = false
 [node name="TextureRect" parent="HUDlayer/HUDcontainer/ChartButton/ChartOverlay" parent_id_path=PackedInt32Array(1282093035, 1527995739) index="0" unique_id=1862591018]
 texture = ExtResource("7_d7a6c")
 
-[node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="2" unique_id=1022733292]
+[node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="3" unique_id=1022733292]
 visible = false
 
 [connection signal="input_event" from="oponent/opponentClickArea" to="." method="_on_opponent_click_area_input_event"]

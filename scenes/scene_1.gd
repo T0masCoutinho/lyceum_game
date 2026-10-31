@@ -1,23 +1,40 @@
+
 extends Node2D
 
 var tutorial_step: int = 0
 var is_player_turn: bool = false
 var dialogue_resource = preload("res://dialogue/scene_1.dialogue")
+
 @onready var combo_ui = $HUDlayer/HUDcontainer/ComboUI
+
 var selected_argument: int = -1
 var state_flag: bool = false
+
 enum Phase { TUTORIAL, PLAYER_ARGUES, PLAYER_COUNTERS }
+
 var phase: Phase = Phase.TUTORIAL
 var opponent_card: DebateArgument = null
 
-#Debate variables
+# Debate variables
 var state: DebateState
 var opponent_log := OpponentLog.new()
-@export var library: ArgumentLibrary          # assign in the inspector
-@onready var card_panels: Array[Panel] = [$argument_1, $argument_2, $argument_3]
+
+@export var library: ArgumentLibrary
+
+@onready var card_panels: Array[ArgumentCard] = [
+	$HUDlayer/argument_1,
+	$HUDlayer/argument_2,
+	$HUDlayer/argument_3
+]
+
 var hand: Array[DebateArgument] = []
 var selected_index: int = -1
+var submitting: bool = false
 
+
+# =========================
+# COMBO
+# =========================
 
 func _on_combo_changed(
 	player_combo: int,
@@ -25,7 +42,8 @@ func _on_combo_changed(
 ) -> void:
 	combo_ui.update_combo(player_combo)
 
-# so para testar o combo
+
+# Apenas para testar o combo
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
@@ -39,139 +57,329 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				combo_ui.update_combo(1)
 			KEY_0:
 				combo_ui.update_combo(0)
-			
-# Called when the node enters the scene tree for the first time.
+
+
+# =========================
+# ARGUMENT CARDS
+# =========================
+
+# Clicar no painel expandido submete o argumento.
+func _on_argument_card_submitted(index: int) -> void:
+	if submitting:
+		return
+
+	if index < 0 or index >= hand.size():
+		return
+
+	if index >= card_panels.size():
+		return
+
+	if not card_panels[index].is_visible_in_tree():
+		return
+
+	selected_index = index
+	_on_submit_button_pressed()
+
+
+# =========================
+# READY
+# =========================
+
 func _ready() -> void:
-	# Debug prints
-	# print(TypeChart.matchup(TypeChart.Type.LOGIC, TypeChart.Type.RELIGION))
-	assert(library != null, "Assign the library in the inspector")
-	state = DebateState.new(preload("res://debate/data/opponents/testDebater.tres"))
-	assert(not state.opponent.pool.is_empty(), "testDebater.tres has an empty pool")
-	state.point_won.connect(_on_point_won)
+	print("=== TESTE ARGUMENT CARDS ===")
+	print("HUDlayer existe: ", has_node("HUDlayer"))
+	print("Argument 1: ", get_node_or_null("HUDlayer/argument_1"))
+	print("Argument 2: ", get_node_or_null("HUDlayer/argument_2"))
+	print("Argument 3: ", get_node_or_null("HUDlayer/argument_3"))
 	
-	#To see the combo in the output terminal
+	assert(
+		library != null,
+		"Assign the library in the inspector"
+	)
+
+	state = DebateState.new(
+		preload("res://debate/data/opponents/testDebater.tres")
+	)
+
+	assert(
+		not state.opponent.pool.is_empty(),
+		"testDebater.tres has an empty pool"
+	)
+
+	# Debate signals
+	state.point_won.connect(_on_point_won)
 	state.combo_changed.connect(_on_combo_changed)
 
-	#Start
-	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
-	DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+	# Validar os cartões e ligar os sinais.
+	for i in card_panels.size():
+		var card := card_panels[i]
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+		assert(
+			card != null,
+			"ArgumentCard não encontrado no índice " + str(i)
+		)
+
+		if not card.argument_submitted.is_connected(
+			_on_argument_card_submitted.bind(i)
+		):
+			card.argument_submitted.connect(
+				_on_argument_card_submitted.bind(i)
+			)
+
+	# O botão SUBMIT deixa de ser necessário.
+	$HUDlayer/HUDcontainer/SubmitButton.hide()
+
+	# Start
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+
+	DialogueManager.show_dialogue_balloon(
+		dialogue_resource,
+		"start"
+	)
+
+
+# =========================
+# DIALOGUE / TUTORIAL
+# =========================
+
 func _on_dialogue_ended(resource: DialogueResource) -> void:
-	if tutorial_step == 0: 
-		$DebateBackground.visible = true 
-		$player.visible = true 
-		$oponent.visible = true 
+	if tutorial_step == 0:
+		$DebateBackground.visible = true
+		$player.visible = true
+		$oponent.visible = true
+
 		tutorial_step += 1
-		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+
+		DialogueManager.show_dialogue_balloon(
+			dialogue_resource,
+			"start"
+		)
+
 	elif tutorial_step == 1:
 		tutorial_step += 1
 		is_player_turn = true
 		_deal_hand()
+
 	elif tutorial_step == 7:
 		tutorial_step += 1
 		_start_debate()
 
-func _on_argument_gui_input(event: InputEvent, argument_id: int) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		selected_index = argument_id - 1
-		$HUDlayer/HUDcontainer/SubmitButton.visible = true
-		for i in card_panels.size():
-			card_panels[i].modulate = Color.YELLOW if i == selected_index else Color.WHITE
+
+# Mantida para não quebrar ligações antigas.
+# Recomenda-se desligar os sinais antigos no editor.
+func _on_argument_gui_input(
+	event: InputEvent,
+	argument_id: int
+) -> void:
+	pass
+
+
+# =========================
+# SUBMIT ARGUMENT
+# =========================
 
 func _on_submit_button_pressed() -> void:
-	if selected_index == -1:
+	if submitting:
 		return
+
+	if selected_index < 0 or selected_index >= hand.size():
+		return
+
+	submitting = true
+
 	var played := hand[selected_index]
+
 	_hide_hand()
-	$HUDlayer/HUDcontainer/SubmitButton.visible = false
+
+	$HUDlayer/HUDcontainer/SubmitButton.hide()
 
 	match phase:
 		Phase.TUTORIAL:
 			var counter := state.opponent_counter(played)
+
 			opponent_log.record(counter)
+
 			$counterArgument/Label.text = counter.content
 			$counterArgument.visible = true
+
 			state.resolve_round(played, counter)
-			DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+
+			DialogueManager.show_dialogue_balloon(
+				dialogue_resource,
+				"start"
+			)
+
 			$HUDlayer/HUDcontainer/ChartButton.visible = true
+
 			tutorial_step += 1
+
+			# A próxima mão será desbloqueada em _deal_hand().
+
 		Phase.PLAYER_ARGUES:
 			var counter := state.opponent_counter(played)
+
 			opponent_log.record(counter)
+
 			$counterArgument/Label.text = counter.content
 			$counterArgument.visible = true
+
 			state.resolve_round(played, counter)
+
 			await get_tree().create_timer(2.0).timeout
+
 			_begin_player_counters()
+
 		Phase.PLAYER_COUNTERS:
 			state.resolve_round(played, opponent_card)
+
 			await get_tree().create_timer(2.0).timeout
+
 			_begin_player_argues()
 
+
+# =========================
+# CHART
+# =========================
+
 func _on_chart_button_pressed() -> void:
-	$HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible = not $HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible
+	$HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible = (
+		not $HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible
+	)
+
 	if tutorial_step == 3:
-		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+		DialogueManager.show_dialogue_balloon(
+			dialogue_resource,
+			"start"
+		)
+
 		tutorial_step += 1
 		$counterArgument.visible = false
 		state_flag = true
+
 		if state_flag == true:
-			DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+			DialogueManager.show_dialogue_balloon(
+				dialogue_resource,
+				"start"
+			)
+
 
 func _on_chart_exit_pressed() -> void:
 	if tutorial_step == 4:
-		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
-		tutorial_step += 1
-	$HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible = false	
+		DialogueManager.show_dialogue_balloon(
+			dialogue_resource,
+			"start"
+		)
 
-func _on_opponent_click_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+		tutorial_step += 1
+
+	$HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible = false
+
+
+# =========================
+# OPPONENT INFO
+# =========================
+
+func _on_opponent_click_area_input_event(
+	viewport: Node,
+	event: InputEvent,
+	shape_idx: int
+) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			$HUDlayer/HUDcontainer/OpponentInfoOverlay.visible  = not $HUDlayer/HUDcontainer/OpponentInfoOverlay.visible
+			$HUDlayer/HUDcontainer/OpponentInfoOverlay.visible = (
+				not $HUDlayer/HUDcontainer/OpponentInfoOverlay.visible
+			)
+
 			if tutorial_step == 5:
-				DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+				DialogueManager.show_dialogue_balloon(
+					dialogue_resource,
+					"start"
+				)
+
 				tutorial_step += 1
+
 
 func _on_exit_info_pressed() -> void:
 	$HUDlayer/HUDcontainer/OpponentInfoOverlay.visible = false
+
 	if tutorial_step == 6:
-				DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
-				tutorial_step += 1
-	
-############### Proper Debate START
+		DialogueManager.show_dialogue_balloon(
+			dialogue_resource,
+			"start"
+		)
+
+		tutorial_step += 1
+
+
+# =========================
+# PROPER DEBATE
+# =========================
+
 func _deal_hand() -> void:
-	hand = HandDealer.deal(library, card_panels.size(), 0.5)
+	hand = HandDealer.deal(
+		library,
+		card_panels.size(),
+		0.5
+	)
+
 	selected_index = -1
+
 	for i in card_panels.size():
 		var panel := card_panels[i]
+
 		panel.modulate = Color.WHITE
 		panel.visible = i < hand.size()
+
 		if i < hand.size():
-			panel.get_node("Label").text = hand[i].arg_name
-			
+			panel.set_argument(
+				hand[i].arg_name,
+				hand[i].arg_name,
+				hand[i].content
+			)
+
+	# Só permitir novas submissões depois
+	# de preparar completamente a mão.
+	submitting = false
+
+
 func _hide_hand() -> void:
 	for panel in card_panels:
 		panel.visible = false
-		
+
+
 func _start_debate() -> void:
+	combo_ui.reset_silently()
 	state.reset_combos()
+
 	_begin_player_argues()
+
 
 func _begin_player_argues() -> void:
 	phase = Phase.PLAYER_ARGUES
+
 	$counterArgument.visible = false
+
 	_deal_hand()
+
 
 func _begin_player_counters() -> void:
 	phase = Phase.PLAYER_COUNTERS
+
 	opponent_card = state.opponent_opening()
 	opponent_log.record(opponent_card)
+
 	$counterArgument/Label.text = opponent_card.content
 	$counterArgument.visible = true
+
 	_deal_hand()
 
+
+
 func _on_point_won(by_player: bool) -> void:
-	print("Point won by ", "player" if by_player else "opponent")
+	print(
+		"Point won by ",
+		"player" if by_player else "opponent"
+	)
+
+	combo_ui.reset_silently()
 	state.reset_combos()
-	
