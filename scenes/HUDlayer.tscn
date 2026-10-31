@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bjio08q8k0tn3"]
 
-[ext_resource type="Texture2D" uid="uid://bdusy0qqtw0th" path="res://demo/assets/smoke.png" id="1_xph4m"]
+[ext_resource type="Script" uid="uid://bdi3xj33weun5" path="res://scenes/combo_ui.gd" id="1_xph4m"]
+[ext_resource type="FontFile" uid="uid://c8ca1rehhudx2" path="res://fonts/SpaceNova-6Rpd1.otf" id="2_hbua8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bdcsf"]
 
 [node name="HUDlayer" type="CanvasLayer" unique_id=1282093035]
 
@@ -29,8 +32,10 @@ text = "SUBMIT"
 
 [node name="ChartButton" type="Button" parent="HUDcontainer" unique_id=1564456288]
 layout_mode = 1
-offset_right = 59.0
-offset_bottom = 44.0
+offset_left = 3.0
+offset_top = 65.0
+offset_right = 64.0
+offset_bottom = 109.0
 text = "CHART"
 
 [node name="ChartOverlay" type="Label" parent="HUDcontainer/ChartButton" unique_id=1527995739]
@@ -53,7 +58,6 @@ offset_right = 1.0
 offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_xph4m")
 expand_mode = 1
 
 [node name="ChartExit" type="Button" parent="HUDcontainer/ChartButton/ChartOverlay" unique_id=622465909]
@@ -65,11 +69,70 @@ offset_left = -41.0
 offset_bottom = 31.0
 grow_horizontal = 0
 
+[node name="ComboUI" type="Control" parent="HUDcontainer" unique_id=832266656]
+anchors_preset = 0
+offset_left = 990.0
+offset_top = 118.0
+offset_right = 1030.0
+offset_bottom = 158.0
+script = ExtResource("1_xph4m")
+
+[node name="ComboNumber" type="Label" parent="HUDcontainer/ComboUI" unique_id=741688212]
+layout_mode = 0
+offset_left = 53.0
+offset_top = -18.0
+offset_right = 93.0
+offset_bottom = 5.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -7
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 17
+theme_override_fonts/font = ExtResource("2_hbua8")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxFlat_bdcsf")
+text = "0"
+
+[node name="ComboText" type="Label" parent="HUDcontainer/ComboUI" unique_id=2119616336]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 25.0
+offset_right = 109.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.63072914, 0.9999997, 0.89316577, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -4
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 15
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("2_hbua8")
+text = "COMBO"
+
+[node name="BreakText" type="Label" parent="HUDcontainer/ComboUI" unique_id=354107954]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 20.0
+offset_right = 143.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(1, 0.59607846, 0.3019608, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 15
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("2_hbua8")
+text = "COMBO 
+BROKEN!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="OpponentInfoOverlay" type="Control" parent="HUDcontainer" unique_id=1022733292]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 

@@ -3,6 +3,7 @@ extends Node2D
 var tutorial_step: int = 0
 var is_player_turn: bool = false
 var dialogue_resource = preload("res://dialogue/scene_1.dialogue")
+@onready var combo_ui = $HUDlayer/HUDcontainer/ComboUI
 var selected_argument: int = -1
 var state_flag: bool = false
 enum Phase { TUTORIAL, PLAYER_ARGUES, PLAYER_COUNTERS }
@@ -17,6 +18,28 @@ var opponent_log := OpponentLog.new()
 var hand: Array[DebateArgument] = []
 var selected_index: int = -1
 
+
+func _on_combo_changed(
+	player_combo: int,
+	opponent_combo: int
+) -> void:
+	combo_ui.update_combo(player_combo)
+
+# so para testar o combo
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_2:
+				combo_ui.update_combo(2)
+			KEY_3:
+				combo_ui.update_combo(3)
+			KEY_4:
+				combo_ui.update_combo(4)
+			KEY_1:
+				combo_ui.update_combo(1)
+			KEY_0:
+				combo_ui.update_combo(0)
+			
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Debug prints
@@ -27,7 +50,7 @@ func _ready() -> void:
 	state.point_won.connect(_on_point_won)
 	
 	#To see the combo in the output terminal
-	state.combo_changed.connect(func(p: int, o: int) -> void: print("combo	  player ", p, "  opponent ", o))
+	state.combo_changed.connect(_on_combo_changed)
 
 	#Start
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
