@@ -5911,3 +5911,774 @@
 2026-10-12T22:53:05.033014Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
 2026-10-12T22:54:08.044069Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
 2026-10-12T22:54:08.044185Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-10-12T23:00:02.138197Z DEBUG io_loop{local_peer_id=PeerId("peer-10699443127095609224")}: backstitch_rust_core::project::connection::dialer: 149: websocket closing
+2026-10-12T23:00:02.138684Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-12T23:00:02.212585Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-12T23:00:02.290526Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-12T23:00:04.815290Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-1881409665155167637"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-12T23:00:05.114078Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-12T23:00:12.267874Z  INFO io_loop{local_peer_id=PeerId("peer-10699443127095609224")}: backstitch_rust_core::project::connection::dialer: 106: Err1
+2026-10-12T23:00:12.267903Z ERROR io_loop{local_peer_id=PeerId("peer-10699443127095609224")}: samod::io_loop: 245: error receiving, closing connection err=Network("websocket receive error: network: error receiving websocket message: WebSocket protocol error: Connection reset without closing handshake")
+2026-10-12T23:00:12.268232Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-12T23:00:12.312061Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-12T23:00:12.363977Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-10-12T23:00:13.301182Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-9911542873061459221"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-10-12T23:00:27.875676Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-10-12T23:41:26.061267Z  INFO handle_event{local_peer_id=peer-10699443127095609224}: samod_core::actors::hub::state: 407: stopping hub event loop
+2026-10-12T23:41:26.061286Z  INFO backstitch_rust_core::project::driver: 464: Sync shutting down
+2026-10-12T23:41:26.061754Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-10-12T23:41:26.061769Z DEBUG backstitch_rust_core::project::connection: 270: Closing handle...
+2026-10-12T23:41:26.074056Z DEBUG backstitch_rust_core::interop::godot_project: 1025: ** GodotProjectPlugin: exit_tree
+2026-10-12T23:41:26.558963Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-10-12T23:41:26.559154Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-01T10:41:59.175907Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-01T10:41:59.175929Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-01T10:41:59.185275Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-01T10:42:00.606916Z DEBUG backstitch_rust_core::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-11-01T10:42:04.655348Z DEBUG backstitch_rust_core::auth::handshake: 80: Building HTTP client...
+2026-11-01T10:42:04.655568Z DEBUG backstitch_rust_core::auth::handshake: 87: Waiting for handshake response...
+2026-11-01T10:42:04.796264Z  INFO backstitch_rust_core::project::project_starter: 27: Starting a project...
+2026-11-01T10:42:04.800630Z  INFO backstitch_rust_core::project::project_starter: 94: Creating with mode: AutoLoaded
+2026-11-01T10:42:04.800818Z  INFO backstitch_rust_core::project::project_starter: 119: Starting GodotProject with metadata doc id: Some(47LSrMEG4umTNUMjU2qrbv9iyNa7)
+2026-11-01T10:42:04.800823Z DEBUG backstitch_rust_core::project::project_starter: 124: Attempting to create driver...
+2026-11-01T10:42:04.805488Z  INFO fjall::db: 567: Recovering database at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin
+2026-11-01T10:42:04.808785Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\0
+2026-11-01T10:42:04.812819Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\0\v3
+2026-11-01T10:42:04.825237Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\1
+2026-11-01T10:42:04.829207Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\1\v0
+2026-11-01T10:42:04.833704Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\2
+2026-11-01T10:42:04.834211Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\2\v0
+2026-11-01T10:42:04.848098Z DEBUG backstitch_rust_core::project::project_starter: 149: Created driver. Loading project...
+2026-11-01T10:42:04.848127Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-01T10:42:04.848174Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-01T10:42:04.876800Z DEBUG backstitch_rust_core::project::driver: 325: Waiting for branch to ingest...
+2026-11-01T10:42:05.411072Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Starting
+2026-11-01T10:42:05.467977Z DEBUG backstitch_rust_core::auth::handshake: 100: Response successfully received.
+2026-11-01T10:42:06.300948Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document Jm6p5GuFxjYJhnTchAH3U1T5EiD
+2026-11-01T10:42:06.306464Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 202: Updating branch sync state...
+2026-11-01T10:42:06.306493Z DEBUG backstitch_rust_core::project::driver: 345: Waiting for shadow to finish...
+2026-11-01T10:42:06.306507Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-01T10:42:06.320353Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 24KCAk3VjTCajz2ibo4TbqxcZEjH
+2026-11-01T10:42:06.320363Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 24KCAk3VjTCajz2ibo4TbqxcZEjH...
+2026-11-01T10:42:06.320382Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 24KCAk3VjTCajz2ibo4TbqxcZEjH for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:42:06.320473Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:42:06.327681Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 43foDd7uTu93FahFkUaPMTtFxHE4
+2026-11-01T10:42:06.327691Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 43foDd7uTu93FahFkUaPMTtFxHE4...
+2026-11-01T10:42:06.327698Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 43foDd7uTu93FahFkUaPMTtFxHE4 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:42:06.327725Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:42:06.336809Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document wZYvthdZ96hzmADRtFVCwMro9cY
+2026-11-01T10:42:06.336819Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc wZYvthdZ96hzmADRtFVCwMro9cY...
+2026-11-01T10:42:06.336826Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc wZYvthdZ96hzmADRtFVCwMro9cY for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:42:06.336845Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:42:06.345834Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document XN6aGJCHsYKnFhhU5kayrK8dZZx
+2026-11-01T10:42:06.345844Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc XN6aGJCHsYKnFhhU5kayrK8dZZx...
+2026-11-01T10:42:06.345852Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc XN6aGJCHsYKnFhhU5kayrK8dZZx for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:42:06.345882Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:42:06.346235Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2h4DHY8a6N4n8fbVhEQvpBmbuQ4u
+2026-11-01T10:42:06.346242Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2h4DHY8a6N4n8fbVhEQvpBmbuQ4u...
+2026-11-01T10:42:06.346249Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2h4DHY8a6N4n8fbVhEQvpBmbuQ4u for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:42:06.346281Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:42:06.376973Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2JodG8fy4gp8QQoxaLgTKGt3AYwh
+2026-11-01T10:42:06.376983Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2JodG8fy4gp8QQoxaLgTKGt3AYwh...
+2026-11-01T10:42:06.376992Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2JodG8fy4gp8QQoxaLgTKGt3AYwh for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:42:06.377022Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:42:06.377235Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document CCAqWVxqjGDc3ee6QgWw6jR4fUa
+2026-11-01T10:42:06.377242Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc CCAqWVxqjGDc3ee6QgWw6jR4fUa...
+2026-11-01T10:42:06.377248Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc CCAqWVxqjGDc3ee6QgWw6jR4fUa for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:42:06.377274Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:42:06.377816Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 28xu5XUFQ31qjFCEybW6GTGWtHkW
+2026-11-01T10:42:06.377843Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 28xu5XUFQ31qjFCEybW6GTGWtHkW...
+2026-11-01T10:42:06.377859Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 28xu5XUFQ31qjFCEybW6GTGWtHkW for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:42:06.377897Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:42:06.403782Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4194dCZ2JtEJL5cnFVsEuXeg7i1W
+2026-11-01T10:42:06.403791Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4194dCZ2JtEJL5cnFVsEuXeg7i1W...
+2026-11-01T10:42:06.403799Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4194dCZ2JtEJL5cnFVsEuXeg7i1W for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:42:06.403855Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 283: Reconcile starting...
+2026-11-01T10:42:06.404874Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 319: Reconcile completed.
+2026-11-01T10:42:06.404894Z DEBUG backstitch_rust_core::project::driver: 354: Getting status...
+2026-11-01T10:42:06.404902Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-01T10:42:06.404908Z DEBUG backstitch_rust_core::project::driver: 361: Done loading project.
+2026-11-01T10:42:06.404916Z  INFO backstitch_rust_core::project::project_starter: 243: Successfully found project locally!
+2026-11-01T10:42:06.404919Z  INFO backstitch_rust_core::project::driver: 409: Getting local changes...
+2026-11-01T10:42:06.404982Z DEBUG backstitch_rust_core::project::driver: 412: Getting canonical files...
+2026-11-01T10:42:06.407729Z DEBUG backstitch_rust_core::project::driver: 421: Getting current files...
+2026-11-01T10:42:06.414418Z DEBUG backstitch_rust_core::project::driver: 432: Canonical file fetch complete.
+2026-11-01T10:42:06.414551Z DEBUG backstitch_rust_core::project::project_starter: 162: Successfully set up project. Checking for local changes...
+2026-11-01T10:42:06.414557Z DEBUG backstitch_rust_core::project::project_starter: 179: Local changes detected; automatically committing.
+2026-11-01T10:42:06.414560Z DEBUG backstitch_rust_core::project::driver: 445: Getting ref for local changes commit...
+2026-11-01T10:42:06.414660Z DEBUG backstitch_rust_core::project::driver: 447: Committing local changes...
+2026-11-01T10:42:06.414678Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 0 watched changes, attempting to commit...
+2026-11-01T10:42:06.420301Z DEBUG backstitch_rust_core::project::fs::sync_fs_to_automerge: 161: Current changes: {"C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\SpaceNova-6Rpd1.otf": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\combo_ui.gd.uid": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\HUDlayer.tscn": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\SpaceNova-6Rpd1.otf.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.gd": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\combo_ui.gd": Created}
+2026-11-01T10:42:06.421584Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 150: Attempting to commit 6 changes...
+2026-11-01T10:42:06.421606Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:42:06.516347Z DEBUG commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 269: Attempting reconcile...
+2026-11-01T10:42:06.516384Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 283: Reconcile starting...
+2026-11-01T10:42:06.583895Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 319: Reconcile completed.
+2026-11-01T10:42:06.583927Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 275: Committed 6 files.
+2026-11-01T10:42:06.583943Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 173: Successfully made a commit! HistoryRef { branch: Jm6p5GuFxjYJhnTchAH3U1T5EiD, heads: [ChangeHash("71a2619419a6933296db3664ff7c67b15a790a4fd0d687ccd602f44602ad52fb")] }
+2026-11-01T10:42:06.584002Z DEBUG backstitch_rust_core::project::project_starter: 203: Starting connection, if it isn't started already....
+2026-11-01T10:42:06.584009Z  INFO backstitch_rust_core::project::driver: 192: Starting server connection with url https://alpha.backstitch.dev/
+2026-11-01T10:42:06.584012Z DEBUG backstitch_rust_core::project::driver: 213: Handshaking with server...
+2026-11-01T10:42:06.584017Z DEBUG backstitch_rust_core::project::driver: 215: Authenticating user...
+2026-11-01T10:42:06.584023Z DEBUG backstitch_rust_core::project::driver: 195: Starting connection...
+2026-11-01T10:42:06.584040Z DEBUG backstitch_rust_core::project::connection: 225: Handshaking with server...
+2026-11-01T10:42:06.584044Z DEBUG backstitch_rust_core::project::connection: 227: Authenticating user...
+2026-11-01T10:42:06.584051Z DEBUG backstitch_rust_core::project::connection: 243: Starting connection...
+2026-11-01T10:42:06.589587Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 202: Updating branch sync state...
+2026-11-01T10:42:06.589620Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2nv6W6UwZiSm7Km9oZ25xAxdfugS
+2026-11-01T10:42:06.589624Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2nv6W6UwZiSm7Km9oZ25xAxdfugS...
+2026-11-01T10:42:06.591606Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2nv6W6UwZiSm7Km9oZ25xAxdfugS for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:42:06.591645Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 278: Could not reconcile because we're already up-to-date.
+2026-11-01T10:42:07.403405Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-12404440729355373161"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-11-01T10:42:07.403424Z DEBUG backstitch_rust_core::project::project_starter: 208: Connection started.
+2026-11-01T10:42:07.403433Z DEBUG backstitch_rust_core::project::project_starter: 212: Starting sync...
+2026-11-01T10:42:07.418823Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Done
+2026-11-01T10:42:07.419098Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T10:42:15.386071Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-01T10:42:15.386101Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-01T10:42:15.398258Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-01T10:42:16.717552Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T10:45:03.788371Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-01T10:45:03.788538Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-01T10:45:19.597744Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles"
+2026-11-01T10:45:19.597824Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-ethics.png"
+2026-11-01T10:45:19.597893Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-ethics.png.import"
+2026-11-01T10:45:19.597957Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-logic.png"
+2026-11-01T10:45:19.598017Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-logic.png.import"
+2026-11-01T10:45:19.598078Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-religion.png"
+2026-11-01T10:45:19.598140Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-religion.png.import"
+2026-11-01T10:45:19.598201Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-society.png"
+2026-11-01T10:45:19.598262Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-society.png.import"
+2026-11-01T10:45:19.598321Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-submit.png"
+2026-11-01T10:45:19.598402Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-submit.png.import"
+2026-11-01T10:45:19.598471Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-ethics.png"
+2026-11-01T10:45:19.598533Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-ethics.png.import"
+2026-11-01T10:45:19.598595Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-logic.png"
+2026-11-01T10:45:19.598656Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-logic.png.import"
+2026-11-01T10:45:19.598716Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-religion.png"
+2026-11-01T10:45:19.598776Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-religion.png.import"
+2026-11-01T10:45:19.598837Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-etica.png"
+2026-11-01T10:45:19.598898Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-etica.png.import"
+2026-11-01T10:45:19.598960Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-logica.png"
+2026-11-01T10:45:19.599018Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-logica.png.import"
+2026-11-01T10:45:19.599079Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-religiao.png"
+2026-11-01T10:45:19.599139Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-religiao.png.import"
+2026-11-01T10:45:19.599199Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-society.png"
+2026-11-01T10:45:19.599260Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-society.png.import"
+2026-11-01T10:45:19.599341Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god"
+2026-11-01T10:45:19.599397Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\Ancient God.ttf"
+2026-11-01T10:45:19.599458Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\Ancient God.ttf.import"
+2026-11-01T10:45:19.599520Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\license.txt"
+2026-11-01T10:45:19.599571Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 27 watched changes, attempting to commit...
+2026-11-01T10:45:19.599585Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\caesar-dressing"
+2026-11-01T10:45:19.599646Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\caesar-dressing\\CaesarDressing-Regular.ttf"
+2026-11-01T10:45:19.646934Z DEBUG backstitch_rust_core::project::fs::sync_fs_to_automerge: 161: Current changes: {"C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\readme.txt": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Back.otf.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-society.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\odins spear.TTF.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Front.otf": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\license.txt": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-logic.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-logic.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\Odins Spear Ragged Hollow.TTF": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-religiao.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\Odins Spear Ragged Hollow.TTF.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\caesar-dressing\\OFL.txt": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-ethics.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Shine.otf.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-submit.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-religion.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Back.otf": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-religion.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-religiao.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\license.txt": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\license.txt": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\argument_card.gd.uid": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-submit.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\DIOGENES.ttf": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-etica.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-ethics.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua\\UncialAntiqua-Regular.ttf": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\argument_card.gd": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-ethics.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Front.otf.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\Ancient God.ttf.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\Laertius.txt": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Shine.otf": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\odins spear.TTF": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-society.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid.otf": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-society.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua\\OFL.txt": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-logic.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\caesar-dressing\\CaesarDressing-Regular.ttf": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\DIOGENES.ttf.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-society.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-logic.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-religion.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-ethics.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-logica.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\Ancient God.ttf": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-religion.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid.otf.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.gd": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-etica.png": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\HUDlayer.tscn": Modified, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\icon-logica.png.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua\\UncialAntiqua-Regular.ttf.import": Created, "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\caesar-dressing\\CaesarDressing-Regular.ttf.import": Created}
+2026-11-01T10:45:19.650825Z ERROR backstitch_rust_core::fs::file_utils: 82: Error parsing scene: "Can't find node \"HUDlayer/HUDcontainer/SubmitButton\", {\"HUDlayer\": 1282093035, \"argument_2\": 1961825170, \"HUDlayer/HUDcontainer/ChartButton\": 1564456288-1282093035-390183714, \"HUDlayer/HUDcontainer/OpponentInfoOverlay\": 1022733292-1282093035-390183714, \"Camera2D\": 665698852, \"counterArgument\": 868487868, \"DebateBackground\": 1052488138, \"argument_1\": 1810087478, \"counterArgument/Label\": 313229525, \".\": 1252368204, \"oponent/opponentClickArea\": 2036270039, \"HUDlayer/HUDcontainer\": 390183714-1282093035, \"argument_2/Label\": 1065954682, \"HUDlayer/HUDcontainer/ChartButton/ChartOverlay/TextureRect\": 1862591018-1282093035-1527995739, \"oponent\": 1197030953, \"argument_1/Label\": 1201534881, \"argument_3\": 1796180692, \"argument_3/Label\": 2119840471, \"player\": 1370058360, \"oponent/opponentClickArea/CollisionShape2D\": 1574574399}" Path: C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\scene_1.tscn
+2026-11-01T10:45:19.651052Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 150: Attempting to commit 58 changes...
+2026-11-01T10:45:19.651069Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.651202Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.651276Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.651357Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.651489Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.651640Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.651838Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.651972Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.652107Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.652197Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.652290Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.652470Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.652555Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.652606Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.652658Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.652709Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.652801Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.652878Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.653660Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.653775Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.654068Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.654192Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.654755Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.654908Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.655075Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 303: Creating new binary doc...
+2026-11-01T10:45:19.816794Z DEBUG commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 269: Attempting reconcile...
+2026-11-01T10:45:19.816860Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 283: Reconcile starting...
+2026-11-01T10:45:19.905795Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 319: Reconcile completed.
+2026-11-01T10:45:19.905853Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 275: Committed 58 files.
+2026-11-01T10:45:19.905870Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 173: Successfully made a commit! HistoryRef { branch: Jm6p5GuFxjYJhnTchAH3U1T5EiD, heads: [ChangeHash("7adabeab696f837ce0175868bec39e76cc480f8c1effbeb97669fd3460efbeef")] }
+2026-11-01T10:45:19.906152Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\caesar-dressing\\CaesarDressing-Regular.ttf.import"
+2026-11-01T10:45:19.906225Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\caesar-dressing\\OFL.txt"
+2026-11-01T10:45:19.906291Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes"
+2026-11-01T10:45:19.906360Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\DIOGENES.ttf"
+2026-11-01T10:45:19.906426Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\DIOGENES.ttf.import"
+2026-11-01T10:45:19.906489Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\Laertius.txt"
+2026-11-01T10:45:19.906549Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\readme.txt"
+2026-11-01T10:45:19.906607Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid"
+2026-11-01T10:45:19.906666Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Back.otf"
+2026-11-01T10:45:19.906735Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Back.otf.import"
+2026-11-01T10:45:19.906793Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Front.otf"
+2026-11-01T10:45:19.906849Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Front.otf.import"
+2026-11-01T10:45:19.906910Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Shine.otf"
+2026-11-01T10:45:19.906969Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Shine.otf.import"
+2026-11-01T10:45:19.907026Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid.otf"
+2026-11-01T10:45:19.907080Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid.otf.import"
+2026-11-01T10:45:19.907136Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\license.txt"
+2026-11-01T10:45:19.907191Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear"
+2026-11-01T10:45:19.907245Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\Odins Spear Ragged Hollow.TTF"
+2026-11-01T10:45:19.907302Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\Odins Spear Ragged Hollow.TTF.import"
+2026-11-01T10:45:19.907358Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\license.txt"
+2026-11-01T10:45:19.907412Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\odins spear.TTF"
+2026-11-01T10:45:19.907468Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\odins spear.TTF.import"
+2026-11-01T10:45:19.907525Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua"
+2026-11-01T10:45:19.907580Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua\\OFL.txt"
+2026-11-01T10:45:19.907636Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua\\UncialAntiqua-Regular.ttf"
+2026-11-01T10:45:19.907692Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua\\UncialAntiqua-Regular.ttf.import"
+2026-11-01T10:45:19.907749Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\HUDlayer.tscn"
+2026-11-01T10:45:19.907801Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\HUDlayer.tscn"
+2026-11-01T10:45:19.907854Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\HUDlayer.tscn"
+2026-11-01T10:45:19.907907Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\argument_card.gd"
+2026-11-01T10:45:19.907962Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\argument_card.gd.uid"
+2026-11-01T10:45:19.908016Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png"
+2026-11-01T10:45:19.908071Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import"
+2026-11-01T10:45:19.908124Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.gd"
+2026-11-01T10:45:19.908176Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.gd"
+2026-11-01T10:45:19.908228Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.gd"
+2026-11-01T10:45:19.908282Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn"
+2026-11-01T10:45:19.908335Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn"
+2026-11-01T10:45:19.908387Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn"
+2026-11-01T10:45:19.908723Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles"
+2026-11-01T10:45:19.908783Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god"
+2026-11-01T10:45:19.908836Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\caesar-dressing"
+2026-11-01T10:45:19.908889Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts"
+2026-11-01T10:45:19.908939Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes"
+2026-11-01T10:45:19.908992Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes"
+2026-11-01T10:45:19.912355Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 202: Updating branch sync state...
+2026-11-01T10:45:19.912364Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2XFGpCugY2TDwL31D2uBDqUN9KWi
+2026-11-01T10:45:19.912369Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2XFGpCugY2TDwL31D2uBDqUN9KWi...
+2026-11-01T10:45:19.912385Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 22iFxeyegy9SvcqsbtE15JrX5asi
+2026-11-01T10:45:19.912390Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 22iFxeyegy9SvcqsbtE15JrX5asi...
+2026-11-01T10:45:19.912400Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2DzVSqf4JUddKKcWmpVwBf2vkiQh
+2026-11-01T10:45:19.912402Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3k9kPVH6HrgobFxv1nGpqsh92Su7
+2026-11-01T10:45:19.912406Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3k9kPVH6HrgobFxv1nGpqsh92Su7...
+2026-11-01T10:45:19.912406Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2DzVSqf4JUddKKcWmpVwBf2vkiQh...
+2026-11-01T10:45:19.912447Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2zKAud4XkKoYVNsnFWZKEEArJv8t
+2026-11-01T10:45:19.912450Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2ccLJFtW7EsdyC32rsugJnLzF1qp
+2026-11-01T10:45:19.912455Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2ccLJFtW7EsdyC32rsugJnLzF1qp...
+2026-11-01T10:45:19.912459Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2zKAud4XkKoYVNsnFWZKEEArJv8t...
+2026-11-01T10:45:19.912480Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2dLU9d3T1SphGdAmwrAAFf3nV2bF
+2026-11-01T10:45:19.912486Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2dLU9d3T1SphGdAmwrAAFf3nV2bF...
+2026-11-01T10:45:19.912491Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4VqRYCTuNqhPBef8sSiinoDo6oni
+2026-11-01T10:45:19.912495Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4VqRYCTuNqhPBef8sSiinoDo6oni...
+2026-11-01T10:45:19.912524Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3HdZQLN7Kae8yjX45p1tXii7LgVx
+2026-11-01T10:45:19.912535Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3HdZQLN7Kae8yjX45p1tXii7LgVx...
+2026-11-01T10:45:19.912621Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document WnFceYZ7oLpFGyhyboCui9aMwUz
+2026-11-01T10:45:19.912627Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc WnFceYZ7oLpFGyhyboCui9aMwUz...
+2026-11-01T10:45:19.912633Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 46H4YB6Dxm6fJ4nfQdPxdZxgXnQE
+2026-11-01T10:45:19.912641Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 46H4YB6Dxm6fJ4nfQdPxdZxgXnQE...
+2026-11-01T10:45:19.912691Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document DwdbcN63YdHL9qAVvzufFRdtuLF
+2026-11-01T10:45:19.912698Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 12hA3parqVM6u4Sn1g1aTdAgw1F
+2026-11-01T10:45:19.912702Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 12hA3parqVM6u4Sn1g1aTdAgw1F...
+2026-11-01T10:45:19.912701Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc DwdbcN63YdHL9qAVvzufFRdtuLF...
+2026-11-01T10:45:19.912759Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 28NxNpK2dCjncfyLAAMyC6GHTrsk
+2026-11-01T10:45:19.912766Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 28NxNpK2dCjncfyLAAMyC6GHTrsk...
+2026-11-01T10:45:19.912776Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 386WxQ93LsEEEQtDn33tjHqvQ5Lw
+2026-11-01T10:45:19.912780Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 386WxQ93LsEEEQtDn33tjHqvQ5Lw...
+2026-11-01T10:45:19.912800Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3m9ovjUbzqke2V5FqrKis6fH6zE6
+2026-11-01T10:45:19.912805Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3m9ovjUbzqke2V5FqrKis6fH6zE6...
+2026-11-01T10:45:19.912826Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document BaujqsdFTWRwJkhbtJPgttnAKLd
+2026-11-01T10:45:19.912831Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc BaujqsdFTWRwJkhbtJPgttnAKLd...
+2026-11-01T10:45:19.912852Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document dk113UCP9YP8pWgmVAZ65aefb57
+2026-11-01T10:45:19.912856Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc dk113UCP9YP8pWgmVAZ65aefb57...
+2026-11-01T10:45:19.912865Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document haboUezRVueX8HZ3E2yKqXARaWF
+2026-11-01T10:45:19.912869Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc haboUezRVueX8HZ3E2yKqXARaWF...
+2026-11-01T10:45:19.912879Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3h1MfccsShb4ZGcZUUztCas2dPLX
+2026-11-01T10:45:19.912886Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3h1MfccsShb4ZGcZUUztCas2dPLX...
+2026-11-01T10:45:19.912904Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2MQWsVm22gABeF1aeCTik54ai8nv
+2026-11-01T10:45:19.912908Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2MQWsVm22gABeF1aeCTik54ai8nv...
+2026-11-01T10:45:19.912914Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3TXGFcQYrME3E4BTRpRaqh6bbWSL
+2026-11-01T10:45:19.912918Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3TXGFcQYrME3E4BTRpRaqh6bbWSL...
+2026-11-01T10:45:19.912937Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4HVZfUAp5Evx4BYLshBkrr9DLNpo
+2026-11-01T10:45:19.912941Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4HVZfUAp5Evx4BYLshBkrr9DLNpo...
+2026-11-01T10:45:19.912959Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2w5RWFrfucQWg7fAzG81dnCvSatC
+2026-11-01T10:45:19.912964Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2w5RWFrfucQWg7fAzG81dnCvSatC...
+2026-11-01T10:45:19.912987Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3wLDL6NKhY7KXv3Ztw7pDAohvg3R
+2026-11-01T10:45:19.912992Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3wLDL6NKhY7KXv3Ztw7pDAohvg3R...
+2026-11-01T10:45:19.913892Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2XFGpCugY2TDwL31D2uBDqUN9KWi for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.913910Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.913936Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 22iFxeyegy9SvcqsbtE15JrX5asi for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.913954Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.913966Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3k9kPVH6HrgobFxv1nGpqsh92Su7 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.913976Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.913985Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2DzVSqf4JUddKKcWmpVwBf2vkiQh for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.913995Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914007Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2ccLJFtW7EsdyC32rsugJnLzF1qp for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914019Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914030Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 37 watched changes, attempting to commit...
+2026-11-01T10:45:19.914031Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2zKAud4XkKoYVNsnFWZKEEArJv8t for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914043Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914054Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2dLU9d3T1SphGdAmwrAAFf3nV2bF for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914065Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914076Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4VqRYCTuNqhPBef8sSiinoDo6oni for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914085Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914097Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3HdZQLN7Kae8yjX45p1tXii7LgVx for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914107Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914116Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc WnFceYZ7oLpFGyhyboCui9aMwUz for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914163Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914187Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 46H4YB6Dxm6fJ4nfQdPxdZxgXnQE for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914198Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914224Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 12hA3parqVM6u4Sn1g1aTdAgw1F for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914239Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914257Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc DwdbcN63YdHL9qAVvzufFRdtuLF for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914275Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914289Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 28NxNpK2dCjncfyLAAMyC6GHTrsk for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914323Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914350Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 386WxQ93LsEEEQtDn33tjHqvQ5Lw for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914362Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914379Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3m9ovjUbzqke2V5FqrKis6fH6zE6 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914398Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914423Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc BaujqsdFTWRwJkhbtJPgttnAKLd for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914455Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914481Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc dk113UCP9YP8pWgmVAZ65aefb57 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914584Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914610Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc haboUezRVueX8HZ3E2yKqXARaWF for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914629Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914651Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3h1MfccsShb4ZGcZUUztCas2dPLX for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914668Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914689Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2MQWsVm22gABeF1aeCTik54ai8nv for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914703Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914720Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3TXGFcQYrME3E4BTRpRaqh6bbWSL for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914731Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914745Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4HVZfUAp5Evx4BYLshBkrr9DLNpo for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914755Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914772Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2w5RWFrfucQWg7fAzG81dnCvSatC for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914782Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:19.914806Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3wLDL6NKhY7KXv3Ztw7pDAohvg3R for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:19.914826Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 278: Could not reconcile because we're already up-to-date.
+2026-11-01T10:45:19.920553Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T10:45:19.921427Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T10:45:20.369835Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T10:45:23.596521Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import"
+2026-11-01T10:45:23.596587Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import"
+2026-11-01T10:45:23.596639Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import"
+2026-11-01T10:45:23.596700Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes"
+2026-11-01T10:45:23.597438Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 3 watched changes, attempting to commit...
+2026-11-01T10:45:23.610630Z DEBUG backstitch_rust_core::project::fs::sync_fs_to_automerge: 161: Current changes: {"C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import": Modified}
+2026-11-01T10:45:23.610821Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 150: Attempting to commit 1 changes...
+2026-11-01T10:45:23.612892Z DEBUG commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 269: Attempting reconcile...
+2026-11-01T10:45:23.612931Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 283: Reconcile starting...
+2026-11-01T10:45:23.614579Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 319: Reconcile completed.
+2026-11-01T10:45:23.614618Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 275: Committed 1 files.
+2026-11-01T10:45:23.614648Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 173: Successfully made a commit! HistoryRef { branch: Jm6p5GuFxjYJhnTchAH3U1T5EiD, heads: [ChangeHash("526943eb33074f9ced3315403fcd5e73ba14bb769a55bc28139d06433958923f")] }
+2026-11-01T10:45:23.623893Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 202: Updating branch sync state...
+2026-11-01T10:45:23.625862Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 278: Could not reconcile because we're already up-to-date.
+2026-11-01T10:45:23.649945Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\DIOGENES.ttf.import206859642.tmp"
+2026-11-01T10:45:23.649991Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\DIOGENES.ttf.import"
+2026-11-01T10:45:23.650041Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\DIOGENES.ttf.import206859642.tmp"
+2026-11-01T10:45:23.650075Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\DIOGENES.ttf.import"
+2026-11-01T10:45:23.650132Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes"
+2026-11-01T10:45:23.650184Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\diogenes\\DIOGENES.ttf.import"
+2026-11-01T10:45:23.653379Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 5 watched changes, attempting to commit...
+2026-11-01T10:45:23.660042Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T10:45:23.675034Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\odins spear.TTF.import"
+2026-11-01T10:45:23.675101Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\odins spear.TTF.import~RF273a91f3.TMP"
+2026-11-01T10:45:23.675137Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\Odins Spear Ragged Hollow.TTF.import206873672.tmp"
+2026-11-01T10:45:23.675175Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Back.otf.import206873460.tmp"
+2026-11-01T10:45:23.675311Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\Odins Spear Ragged Hollow.TTF.import"
+2026-11-01T10:45:23.675364Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\Odins Spear Ragged Hollow.TTF.import206873672.tmp"
+2026-11-01T10:45:23.675400Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\Odins Spear Ragged Hollow.TTF.import"
+2026-11-01T10:45:23.675453Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid.otf.import206875529.tmp"
+2026-11-01T10:45:23.675486Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\Ancient God.ttf.import206879522.tmp"
+2026-11-01T10:45:23.675521Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear\\Odins Spear Ragged Hollow.TTF.import"
+2026-11-01T10:45:23.675624Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua\\UncialAntiqua-Regular.ttf.import"
+2026-11-01T10:45:23.675678Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua\\UncialAntiqua-Regular.ttf.import206877570.tmp"
+2026-11-01T10:45:23.675714Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua\\UncialAntiqua-Regular.ttf.import"
+2026-11-01T10:45:23.675769Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua\\UncialAntiqua-Regular.ttf.import"
+2026-11-01T10:45:23.675826Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\odins-spear"
+2026-11-01T10:45:23.675880Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Shine.otf.import"
+2026-11-01T10:45:23.675934Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Shine.otf.import"
+2026-11-01T10:45:23.680306Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 16 watched changes, attempting to commit...
+2026-11-01T10:45:23.685897Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T10:45:23.700493Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid.otf.import"
+2026-11-01T10:45:23.700572Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\uncial-antiqua"
+2026-11-01T10:45:23.700630Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Shine.otf.import"
+2026-11-01T10:45:23.700696Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid.otf.import206875529.tmp"
+2026-11-01T10:45:23.700735Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid.otf.import"
+2026-11-01T10:45:23.700792Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Back.otf.import"
+2026-11-01T10:45:23.700903Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid.otf.import"
+2026-11-01T10:45:23.700962Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\Ancient God.ttf.import"
+2026-11-01T10:45:23.701016Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\Ancient God.ttf.import206879522.tmp"
+2026-11-01T10:45:23.701051Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\Ancient God.ttf.import"
+2026-11-01T10:45:23.701105Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Back.otf.import206873460.tmp"
+2026-11-01T10:45:23.701140Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Back.otf.import"
+2026-11-01T10:45:23.701198Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid"
+2026-11-01T10:45:23.701250Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god"
+2026-11-01T10:45:23.701328Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\iomanoid\\Iomanoid Back.otf.import"
+2026-11-01T10:45:23.701383Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/fonts\\ancient-god\\Ancient God.ttf.import"
+2026-11-01T10:45:23.705228Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 13 watched changes, attempting to commit...
+2026-11-01T10:45:23.708568Z ERROR get_all_files: backstitch_rust_core::project::fs::fs_traversal: 60: Failed to hash: there was an error with the filesystem: The process cannot access the file because it is being used by another process. (os error 32)
+2026-11-01T10:45:23.711860Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T10:45:23.726784Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-logic.png.import206930606.tmp"
+2026-11-01T10:45:23.726834Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-logic.png.import"
+2026-11-01T10:45:23.726888Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-logic.png.import206930606.tmp"
+2026-11-01T10:45:23.726924Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-logic.png.import"
+2026-11-01T10:45:23.726978Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-logic.png.import"
+2026-11-01T10:45:23.727109Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import206936293.tmp"
+2026-11-01T10:45:23.727188Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-submit.png.import"
+2026-11-01T10:45:23.727243Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-submit.png.import"
+2026-11-01T10:45:23.728415Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T10:45:23.731137Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 8 watched changes, attempting to commit...
+2026-11-01T10:45:23.737604Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T10:45:23.752201Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-submit.png.import"
+2026-11-01T10:45:23.752357Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import"
+2026-11-01T10:45:23.752414Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import206936293.tmp"
+2026-11-01T10:45:23.752449Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import"
+2026-11-01T10:45:23.752503Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\bubble-ethics.png.import"
+2026-11-01T10:45:23.752663Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-ethics.png.import206940416.tmp"
+2026-11-01T10:45:23.752702Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes"
+2026-11-01T10:45:23.752837Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-society.png.import206944584.tmp"
+2026-11-01T10:45:23.752890Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-ethics.png.import"
+2026-11-01T10:45:23.752942Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-ethics.png.import206940416.tmp"
+2026-11-01T10:45:23.752978Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-ethics.png.import"
+2026-11-01T10:45:23.753069Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-ethics.png.import"
+2026-11-01T10:45:23.753121Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-religion.png.import206946530.tmp"
+2026-11-01T10:45:23.755555Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 12 watched changes, attempting to commit...
+2026-11-01T10:45:23.761064Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T10:45:23.778898Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-society.png.import"
+2026-11-01T10:45:23.778968Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-society.png.import206944584.tmp"
+2026-11-01T10:45:23.779007Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-society.png.import"
+2026-11-01T10:45:23.779063Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-society.png.import"
+2026-11-01T10:45:23.779183Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-religion.png.import"
+2026-11-01T10:45:23.779238Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-religion.png.import206946530.tmp"
+2026-11-01T10:45:23.779273Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-religion.png.import"
+2026-11-01T10:45:23.779326Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\bubble-religion.png.import"
+2026-11-01T10:45:23.781550Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 8 watched changes, attempting to commit...
+2026-11-01T10:45:23.787229Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T10:45:23.817516Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T10:45:23.830495Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-ethics.png.import"
+2026-11-01T10:45:23.830558Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-ethics.png.import"
+2026-11-01T10:45:23.830611Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-ethics.png.import"
+2026-11-01T10:45:23.830783Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-religion.png.import207039435.tmp"
+2026-11-01T10:45:23.830821Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-religion.png.import"
+2026-11-01T10:45:23.830870Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-religion.png.import207039435.tmp"
+2026-11-01T10:45:23.830905Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-religion.png.import"
+2026-11-01T10:45:23.830959Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-religion.png.import"
+2026-11-01T10:45:23.834299Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 8 watched changes, attempting to commit...
+2026-11-01T10:45:23.841423Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T10:45:23.856395Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-logic.png.import"
+2026-11-01T10:45:23.856458Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-logic.png.import"
+2026-11-01T10:45:23.856514Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles\\expand-logic.png.import"
+2026-11-01T10:45:23.856595Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/UI\\Bubbles"
+2026-11-01T10:45:23.862202Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 3 watched changes, attempting to commit...
+2026-11-01T10:45:23.869060Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T10:45:28.885974Z  INFO handle_event{local_peer_id=peer-8835860602011519381}: samod_core::actors::hub::state: 407: stopping hub event loop
+2026-11-01T10:45:28.885991Z  INFO backstitch_rust_core::project::driver: 464: Sync shutting down
+2026-11-01T10:45:28.886176Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-11-01T10:45:28.886234Z DEBUG backstitch_rust_core::project::connection: 270: Closing handle...
+2026-11-01T10:45:28.891572Z DEBUG backstitch_rust_core::interop::godot_project: 1025: ** GodotProjectPlugin: exit_tree
+2026-11-01T10:45:29.346213Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-01T10:45:29.346370Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-01T10:45:41.492362Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-01T10:45:41.492383Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-01T10:45:41.496199Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-01T10:45:42.584815Z DEBUG backstitch_rust_core::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-11-01T10:45:44.439655Z DEBUG backstitch_rust_core::auth::handshake: 80: Building HTTP client...
+2026-11-01T10:45:44.439897Z DEBUG backstitch_rust_core::auth::handshake: 87: Waiting for handshake response...
+2026-11-01T10:45:44.705730Z  INFO backstitch_rust_core::project::project_starter: 27: Starting a project...
+2026-11-01T10:45:44.711277Z  INFO backstitch_rust_core::project::project_starter: 94: Creating with mode: AutoLoaded
+2026-11-01T10:45:44.711379Z  INFO backstitch_rust_core::project::project_starter: 119: Starting GodotProject with metadata doc id: Some(47LSrMEG4umTNUMjU2qrbv9iyNa7)
+2026-11-01T10:45:44.711383Z DEBUG backstitch_rust_core::project::project_starter: 124: Attempting to create driver...
+2026-11-01T10:45:44.712282Z  INFO fjall::db: 567: Recovering database at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin
+2026-11-01T10:45:44.714812Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\0
+2026-11-01T10:45:44.714865Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\0\v3
+2026-11-01T10:45:44.715723Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\1
+2026-11-01T10:45:44.715753Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\1\v0
+2026-11-01T10:45:44.716211Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\2
+2026-11-01T10:45:44.716240Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at C:\Users\Tomás\Documents\GitHub\celebrity_philosophist\.backstitch\index.bin\keyspaces\2\v0
+2026-11-01T10:45:44.719994Z DEBUG backstitch_rust_core::project::project_starter: 149: Created driver. Loading project...
+2026-11-01T10:45:44.720050Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-01T10:45:44.723741Z DEBUG backstitch_rust_core::project::driver: 325: Waiting for branch to ingest...
+2026-11-01T10:45:45.187377Z DEBUG backstitch_rust_core::auth::handshake: 100: Response successfully received.
+2026-11-01T10:45:45.212193Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Starting
+2026-11-01T10:45:46.222742Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document Jm6p5GuFxjYJhnTchAH3U1T5EiD
+2026-11-01T10:45:46.229929Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 202: Updating branch sync state...
+2026-11-01T10:45:46.229965Z DEBUG backstitch_rust_core::project::driver: 345: Waiting for shadow to finish...
+2026-11-01T10:45:46.230174Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-01T10:45:46.233348Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 46H4YB6Dxm6fJ4nfQdPxdZxgXnQE
+2026-11-01T10:45:46.233363Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 46H4YB6Dxm6fJ4nfQdPxdZxgXnQE...
+2026-11-01T10:45:46.233386Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2dLU9d3T1SphGdAmwrAAFf3nV2bF
+2026-11-01T10:45:46.233392Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2dLU9d3T1SphGdAmwrAAFf3nV2bF...
+2026-11-01T10:45:46.233391Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 46H4YB6Dxm6fJ4nfQdPxdZxgXnQE for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.233397Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document BaujqsdFTWRwJkhbtJPgttnAKLd
+2026-11-01T10:45:46.233401Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc BaujqsdFTWRwJkhbtJPgttnAKLd...
+2026-11-01T10:45:46.233432Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2h4DHY8a6N4n8fbVhEQvpBmbuQ4u
+2026-11-01T10:45:46.233440Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2h4DHY8a6N4n8fbVhEQvpBmbuQ4u...
+2026-11-01T10:45:46.233446Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.233483Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2dLU9d3T1SphGdAmwrAAFf3nV2bF for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.233500Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.233541Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc BaujqsdFTWRwJkhbtJPgttnAKLd for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.233554Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.233565Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2h4DHY8a6N4n8fbVhEQvpBmbuQ4u for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.233584Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.233730Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 24KCAk3VjTCajz2ibo4TbqxcZEjH
+2026-11-01T10:45:46.233739Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 24KCAk3VjTCajz2ibo4TbqxcZEjH...
+2026-11-01T10:45:46.233748Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 24KCAk3VjTCajz2ibo4TbqxcZEjH for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.233762Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.234444Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4VqRYCTuNqhPBef8sSiinoDo6oni
+2026-11-01T10:45:46.234449Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4VqRYCTuNqhPBef8sSiinoDo6oni...
+2026-11-01T10:45:46.234454Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4VqRYCTuNqhPBef8sSiinoDo6oni for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.234511Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3k9kPVH6HrgobFxv1nGpqsh92Su7
+2026-11-01T10:45:46.234514Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3k9kPVH6HrgobFxv1nGpqsh92Su7...
+2026-11-01T10:45:46.234584Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2XFGpCugY2TDwL31D2uBDqUN9KWi
+2026-11-01T10:45:46.234589Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2XFGpCugY2TDwL31D2uBDqUN9KWi...
+2026-11-01T10:45:46.234593Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2nv6W6UwZiSm7Km9oZ25xAxdfugS
+2026-11-01T10:45:46.234596Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2nv6W6UwZiSm7Km9oZ25xAxdfugS...
+2026-11-01T10:45:46.234719Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 386WxQ93LsEEEQtDn33tjHqvQ5Lw
+2026-11-01T10:45:46.234733Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 386WxQ93LsEEEQtDn33tjHqvQ5Lw...
+2026-11-01T10:45:46.235741Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.235794Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3k9kPVH6HrgobFxv1nGpqsh92Su7 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.237063Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3m9ovjUbzqke2V5FqrKis6fH6zE6
+2026-11-01T10:45:46.237078Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3m9ovjUbzqke2V5FqrKis6fH6zE6...
+2026-11-01T10:45:46.238081Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document CCAqWVxqjGDc3ee6QgWw6jR4fUa
+2026-11-01T10:45:46.238093Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc CCAqWVxqjGDc3ee6QgWw6jR4fUa...
+2026-11-01T10:45:46.241452Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.241561Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2XFGpCugY2TDwL31D2uBDqUN9KWi for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.241604Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.241628Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2nv6W6UwZiSm7Km9oZ25xAxdfugS for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.241658Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.241685Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 386WxQ93LsEEEQtDn33tjHqvQ5Lw for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.241698Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.241710Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3m9ovjUbzqke2V5FqrKis6fH6zE6 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.241724Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.241755Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc CCAqWVxqjGDc3ee6QgWw6jR4fUa for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.241801Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.245359Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document XN6aGJCHsYKnFhhU5kayrK8dZZx
+2026-11-01T10:45:46.245372Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc XN6aGJCHsYKnFhhU5kayrK8dZZx...
+2026-11-01T10:45:46.245391Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc XN6aGJCHsYKnFhhU5kayrK8dZZx for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.245498Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.246574Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3TXGFcQYrME3E4BTRpRaqh6bbWSL
+2026-11-01T10:45:46.246581Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3TXGFcQYrME3E4BTRpRaqh6bbWSL...
+2026-11-01T10:45:46.246591Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3TXGFcQYrME3E4BTRpRaqh6bbWSL for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.246600Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2w5RWFrfucQWg7fAzG81dnCvSatC
+2026-11-01T10:45:46.246603Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2w5RWFrfucQWg7fAzG81dnCvSatC...
+2026-11-01T10:45:46.246607Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document haboUezRVueX8HZ3E2yKqXARaWF
+2026-11-01T10:45:46.246610Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc haboUezRVueX8HZ3E2yKqXARaWF...
+2026-11-01T10:45:46.246614Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3wLDL6NKhY7KXv3Ztw7pDAohvg3R
+2026-11-01T10:45:46.246615Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.246720Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3wLDL6NKhY7KXv3Ztw7pDAohvg3R...
+2026-11-01T10:45:46.246736Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2w5RWFrfucQWg7fAzG81dnCvSatC for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.246768Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.246931Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc haboUezRVueX8HZ3E2yKqXARaWF for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.246953Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.246970Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3wLDL6NKhY7KXv3Ztw7pDAohvg3R for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.247282Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.253005Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 22iFxeyegy9SvcqsbtE15JrX5asi
+2026-11-01T10:45:46.253013Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 22iFxeyegy9SvcqsbtE15JrX5asi...
+2026-11-01T10:45:46.253018Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2zKAud4XkKoYVNsnFWZKEEArJv8t
+2026-11-01T10:45:46.253021Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 22iFxeyegy9SvcqsbtE15JrX5asi for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.253028Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2zKAud4XkKoYVNsnFWZKEEArJv8t...
+2026-11-01T10:45:46.253059Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.253133Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2zKAud4XkKoYVNsnFWZKEEArJv8t for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.253158Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.253624Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 12hA3parqVM6u4Sn1g1aTdAgw1F
+2026-11-01T10:45:46.253632Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 12hA3parqVM6u4Sn1g1aTdAgw1F...
+2026-11-01T10:45:46.253641Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 12hA3parqVM6u4Sn1g1aTdAgw1F for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.253679Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2MQWsVm22gABeF1aeCTik54ai8nv
+2026-11-01T10:45:46.253685Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2MQWsVm22gABeF1aeCTik54ai8nv...
+2026-11-01T10:45:46.253744Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.253764Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2MQWsVm22gABeF1aeCTik54ai8nv for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.253789Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document dk113UCP9YP8pWgmVAZ65aefb57
+2026-11-01T10:45:46.253795Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc dk113UCP9YP8pWgmVAZ65aefb57...
+2026-11-01T10:45:46.253795Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.253813Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc dk113UCP9YP8pWgmVAZ65aefb57 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.253839Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.253976Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document WnFceYZ7oLpFGyhyboCui9aMwUz
+2026-11-01T10:45:46.253983Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc WnFceYZ7oLpFGyhyboCui9aMwUz...
+2026-11-01T10:45:46.253992Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc WnFceYZ7oLpFGyhyboCui9aMwUz for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.254046Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document DwdbcN63YdHL9qAVvzufFRdtuLF
+2026-11-01T10:45:46.254051Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc DwdbcN63YdHL9qAVvzufFRdtuLF...
+2026-11-01T10:45:46.254064Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2ccLJFtW7EsdyC32rsugJnLzF1qp
+2026-11-01T10:45:46.254070Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2ccLJFtW7EsdyC32rsugJnLzF1qp...
+2026-11-01T10:45:46.254013Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.254183Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc DwdbcN63YdHL9qAVvzufFRdtuLF for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.254209Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.254221Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2ccLJFtW7EsdyC32rsugJnLzF1qp for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.254249Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.254346Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3HdZQLN7Kae8yjX45p1tXii7LgVx
+2026-11-01T10:45:46.254356Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3HdZQLN7Kae8yjX45p1tXii7LgVx...
+2026-11-01T10:45:46.254365Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3HdZQLN7Kae8yjX45p1tXii7LgVx for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.254403Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.254411Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 3h1MfccsShb4ZGcZUUztCas2dPLX
+2026-11-01T10:45:46.254412Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4HVZfUAp5Evx4BYLshBkrr9DLNpo
+2026-11-01T10:45:46.254417Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 3h1MfccsShb4ZGcZUUztCas2dPLX...
+2026-11-01T10:45:46.254423Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4HVZfUAp5Evx4BYLshBkrr9DLNpo...
+2026-11-01T10:45:46.254430Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 3h1MfccsShb4ZGcZUUztCas2dPLX for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.254451Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.254468Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4HVZfUAp5Evx4BYLshBkrr9DLNpo for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.254485Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.254721Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2DzVSqf4JUddKKcWmpVwBf2vkiQh
+2026-11-01T10:45:46.254730Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2DzVSqf4JUddKKcWmpVwBf2vkiQh...
+2026-11-01T10:45:46.254743Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2DzVSqf4JUddKKcWmpVwBf2vkiQh for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.254791Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.255137Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 28NxNpK2dCjncfyLAAMyC6GHTrsk
+2026-11-01T10:45:46.255155Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 28NxNpK2dCjncfyLAAMyC6GHTrsk...
+2026-11-01T10:45:46.255161Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 28NxNpK2dCjncfyLAAMyC6GHTrsk for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.255184Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 2JodG8fy4gp8QQoxaLgTKGt3AYwh
+2026-11-01T10:45:46.255187Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 2JodG8fy4gp8QQoxaLgTKGt3AYwh...
+2026-11-01T10:45:46.255205Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.255223Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 2JodG8fy4gp8QQoxaLgTKGt3AYwh for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.255245Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.259848Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 43foDd7uTu93FahFkUaPMTtFxHE4
+2026-11-01T10:45:46.259859Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 43foDd7uTu93FahFkUaPMTtFxHE4...
+2026-11-01T10:45:46.259867Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 43foDd7uTu93FahFkUaPMTtFxHE4 for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.259891Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.266673Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document wZYvthdZ96hzmADRtFVCwMro9cY
+2026-11-01T10:45:46.266690Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc wZYvthdZ96hzmADRtFVCwMro9cY...
+2026-11-01T10:45:46.266702Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc wZYvthdZ96hzmADRtFVCwMro9cY for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.266734Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.286470Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 28xu5XUFQ31qjFCEybW6GTGWtHkW
+2026-11-01T10:45:46.286486Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 28xu5XUFQ31qjFCEybW6GTGWtHkW...
+2026-11-01T10:45:46.286499Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 28xu5XUFQ31qjFCEybW6GTGWtHkW for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.286519Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 267: Could not reconcile because we're still waiting on binary docs.
+2026-11-01T10:45:46.297347Z DEBUG backstitch_rust_core::project::document_watcher: 135: Found document 4194dCZ2JtEJL5cnFVsEuXeg7i1W
+2026-11-01T10:45:46.297363Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 164: Ingesting binary doc 4194dCZ2JtEJL5cnFVsEuXeg7i1W...
+2026-11-01T10:45:46.297374Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 182: Ingested binary doc 4194dCZ2JtEJL5cnFVsEuXeg7i1W for branch Jm6p5GuFxjYJhnTchAH3U1T5EiD; attempting reconcile
+2026-11-01T10:45:46.297406Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 283: Reconcile starting...
+2026-11-01T10:45:46.298486Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 319: Reconcile completed.
+2026-11-01T10:45:46.298518Z DEBUG backstitch_rust_core::project::driver: 354: Getting status...
+2026-11-01T10:45:46.298528Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-01T10:45:46.298535Z DEBUG backstitch_rust_core::project::driver: 361: Done loading project.
+2026-11-01T10:45:46.298546Z  INFO backstitch_rust_core::project::project_starter: 243: Successfully found project locally!
+2026-11-01T10:45:46.298552Z  INFO backstitch_rust_core::project::driver: 409: Getting local changes...
+2026-11-01T10:45:46.298680Z DEBUG backstitch_rust_core::project::driver: 412: Getting canonical files...
+2026-11-01T10:45:46.301980Z DEBUG backstitch_rust_core::project::driver: 421: Getting current files...
+2026-11-01T10:45:46.307366Z DEBUG backstitch_rust_core::project::driver: 432: Canonical file fetch complete.
+2026-11-01T10:45:46.307530Z DEBUG backstitch_rust_core::project::project_starter: 162: Successfully set up project. Checking for local changes...
+2026-11-01T10:45:46.307534Z DEBUG backstitch_rust_core::project::project_starter: 203: Starting connection, if it isn't started already....
+2026-11-01T10:45:46.307541Z  INFO backstitch_rust_core::project::driver: 192: Starting server connection with url https://alpha.backstitch.dev/
+2026-11-01T10:45:46.307544Z DEBUG backstitch_rust_core::project::driver: 213: Handshaking with server...
+2026-11-01T10:45:46.307549Z DEBUG backstitch_rust_core::project::driver: 215: Authenticating user...
+2026-11-01T10:45:46.307560Z DEBUG backstitch_rust_core::project::driver: 195: Starting connection...
+2026-11-01T10:45:46.307577Z DEBUG backstitch_rust_core::project::connection: 225: Handshaking with server...
+2026-11-01T10:45:46.307580Z DEBUG backstitch_rust_core::project::connection: 227: Authenticating user...
+2026-11-01T10:45:46.307588Z DEBUG backstitch_rust_core::project::connection: 243: Starting connection...
+2026-11-01T10:45:46.953236Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-01T10:45:47.115989Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-12404440729355373161"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-11-01T10:45:47.116009Z DEBUG backstitch_rust_core::project::project_starter: 208: Connection started.
+2026-11-01T10:45:47.116021Z DEBUG backstitch_rust_core::project::project_starter: 212: Starting sync...
+2026-11-01T10:45:47.116038Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-01T10:45:47.117026Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-01T10:45:47.128925Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Done
+2026-11-01T10:45:47.128999Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T10:45:47.129536Z ERROR backstitch_rust_core::interop::godot_project: 552: Error requesting default diff: no branch is checked out!
+2026-11-01T10:45:47.129763Z ERROR backstitch_rust_core::interop::godot_project: 552: Error requesting default diff: no branch is checked out!
+2026-11-01T10:45:47.135565Z  INFO backstitch_rust_core::project::fs::sync_automerge_to_fs: 44: Our current ref is different than the requested ref. Attempting to checkout HistoryRef { branch: Jm6p5GuFxjYJhnTchAH3U1T5EiD, heads: [ChangeHash("526943eb33074f9ced3315403fcd5e73ba14bb769a55bc28139d06433958923f")] }
+2026-11-01T10:45:47.140333Z ERROR backstitch_rust_core::interop::godot_project: 552: Error requesting default diff: no branch is checked out!
+2026-11-01T10:45:47.175663Z  INFO backstitch_rust_core::project::driver: 1050: Wrote 0 files!
+2026-11-01T10:45:47.209293Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T10:45:47.443763Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T10:46:57.625735Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-01T10:46:57.625747Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-01T10:46:57.629424Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-01T10:47:05.257880Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-01T10:47:05.257989Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-01T10:47:20.172523Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn"
+2026-11-01T10:47:20.172609Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn"
+2026-11-01T10:47:20.172672Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn"
+2026-11-01T10:47:20.172741Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes"
+2026-11-01T10:47:20.179322Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 3 watched changes, attempting to commit...
+2026-11-01T10:47:20.188197Z DEBUG backstitch_rust_core::project::fs::sync_fs_to_automerge: 161: Current changes: {"C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn": Modified}
+2026-11-01T10:47:20.189479Z ERROR backstitch_rust_core::fs::file_utils: 82: Error parsing scene: "Can't find node \"HUDlayer/HUDcontainer/SubmitButton\", {\"HUDlayer/HUDcontainer\": 390183714-1282093035, \"counterArgument\": 868487868, \"Camera2D\": 665698852, \"argument_1/Label\": 1201534881, \"argument_2\": 1961825170, \"argument_1\": 1810087478, \"counterArgument/Label\": 313229525, \"HUDlayer/HUDcontainer/ChartButton\": 1564456288-1282093035-390183714, \"HUDlayer/HUDcontainer/OpponentInfoOverlay\": 1022733292-1282093035-390183714, \"DebateBackground\": 1052488138, \"oponent\": 1197030953, \"oponent/opponentClickArea\": 2036270039, \"player\": 1370058360, \"argument_3\": 1796180692, \"HUDlayer\": 1282093035, \"oponent/opponentClickArea/CollisionShape2D\": 1574574399, \"HUDlayer/HUDcontainer/ChartButton/ChartOverlay/TextureRect\": 1862591018-1282093035-1527995739, \".\": 1252368204, \"argument_2/Label\": 1065954682, \"argument_3/Label\": 2119840471}" Path: C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\scene_1.tscn
+2026-11-01T10:47:20.189499Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 150: Attempting to commit 1 changes...
+2026-11-01T10:47:20.198618Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\data\\opponents\\testDebater.tres"
+2026-11-01T10:47:20.250060Z DEBUG commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 269: Attempting reconcile...
+2026-11-01T10:47:20.250099Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 283: Reconcile starting...
+2026-11-01T10:47:20.308976Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 319: Reconcile completed.
+2026-11-01T10:47:20.309010Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 275: Committed 1 files.
+2026-11-01T10:47:20.309042Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 173: Successfully made a commit! HistoryRef { branch: Jm6p5GuFxjYJhnTchAH3U1T5EiD, heads: [ChangeHash("3af7d9754ccfe7b1ca5d9483e721a40d9ee50a7ab09b3c1dac0762c19e68f006")] }
+2026-11-01T10:47:20.309311Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\data\\opponents\\testDebater.tres"
+2026-11-01T10:47:20.309445Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\data\\opponents\\testDebater.tres"
+2026-11-01T10:47:20.309512Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\data\\opponents"
+2026-11-01T10:47:20.309686Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\data\\argument_library.tres"
+2026-11-01T10:47:20.309745Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\data\\argument_library.tres"
+2026-11-01T10:47:20.309802Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\data\\argument_library.tres"
+2026-11-01T10:47:20.309862Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/debate\\data"
+2026-11-01T10:47:20.315464Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 202: Updating branch sync state...
+2026-11-01T10:47:20.316885Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 278: Could not reconcile because we're already up-to-date.
+2026-11-01T10:47:20.316922Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 6 watched changes, attempting to commit...
+2026-11-01T10:47:20.323561Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T10:47:20.478298Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T10:47:20.677896Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-01T10:47:20.677910Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-01T10:47:20.681654Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-01T10:47:20.704953Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T11:00:02.067465Z DEBUG io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: backstitch_rust_core::project::connection::dialer: 149: websocket closing
+2026-11-01T11:00:02.068094Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-11-01T11:00:02.077962Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T11:00:02.161431Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-11-01T11:00:05.010459Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-12404440729355373161"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-11-01T11:00:05.378693Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T11:00:12.208307Z  INFO io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: backstitch_rust_core::project::connection::dialer: 106: Err1
+2026-11-01T11:00:12.208337Z ERROR io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: samod::io_loop: 245: error receiving, closing connection err=Network("websocket receive error: network: error receiving websocket message: WebSocket protocol error: Connection reset without closing handshake")
+2026-11-01T11:00:12.208666Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-11-01T11:00:12.278836Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T11:00:12.338847Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-11-01T11:00:12.993216Z ERROR io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: backstitch_rust_core::project::connection::dialer: 89: error while dialing HTTP error: 502 Bad Gateway
+2026-11-01T11:00:12.993226Z ERROR io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: backstitch_rust_core::project::connection::dialer: 96: HTTP error 502 Bad Gateway
+2026-11-01T11:00:12.993235Z  WARN io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: samod::io_loop: 353: dial failed dialer_id=DialerId(0) url=wss://alpha.backstitch.dev/sync error=HTTP error: 502 Bad Gateway
+2026-11-01T11:00:12.993246Z  WARN io_loop{local_peer_id=PeerId("peer-14240627176175649889")}:handle_event{local_peer_id=peer-14240627176175649889}: samod_core::actors::hub::state: 1161: dial failed dialer_id=DialerId(0) url=wss://alpha.backstitch.dev/sync error=HTTP error: 502 Bad Gateway
+2026-11-01T11:00:13.155068Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 2 })
+2026-11-01T11:00:13.982931Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-6543180438658096471"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-11-01T11:00:21.386014Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T11:54:28.970599Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-01T11:54:28.970611Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-01T11:54:28.978848Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-01T11:59:24.097650Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn"
+2026-11-01T11:59:24.097714Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn"
+2026-11-01T11:59:24.101437Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 2 watched changes, attempting to commit...
+2026-11-01T11:59:24.112766Z DEBUG backstitch_rust_core::project::fs::sync_fs_to_automerge: 161: Current changes: {"C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.gd": Modified}
+2026-11-01T11:59:24.113069Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 150: Attempting to commit 1 changes...
+2026-11-01T11:59:24.115014Z DEBUG commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 269: Attempting reconcile...
+2026-11-01T11:59:24.115074Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 283: Reconcile starting...
+2026-11-01T11:59:24.117779Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 319: Reconcile completed.
+2026-11-01T11:59:24.117849Z  INFO commit_fs_changes: backstitch_rust_core::project::branch_db::commit: 275: Committed 1 files.
+2026-11-01T11:59:24.117882Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 173: Successfully made a commit! HistoryRef { branch: Jm6p5GuFxjYJhnTchAH3U1T5EiD, heads: [ChangeHash("7b379e6efe17fe4b855e57ebae51a62325a9e312727f3d27a29d27062f868e56")] }
+2026-11-01T11:59:24.123536Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.tscn"
+2026-11-01T11:59:24.124426Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 202: Updating branch sync state...
+2026-11-01T11:59:24.125968Z DEBUG backstitch_rust_core::project::branch_db::branch_sync: 278: Could not reconcile because we're already up-to-date.
+2026-11-01T11:59:24.126242Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 1 watched changes, attempting to commit...
+2026-11-01T11:59:24.134928Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T11:59:24.149365Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.gd"
+2026-11-01T11:59:24.149431Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.gd"
+2026-11-01T11:59:24.149482Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes\\scene_1.gd"
+2026-11-01T11:59:24.149539Z DEBUG backstitch_rust_core::project::fs::fs_watcher: 34: handling filesystem event: "C:/Users/Tomás/Documents/GitHub/celebrity_philosophist/scenes"
+2026-11-01T11:59:24.154295Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 112: There are 3 watched changes, attempting to commit...
+2026-11-01T11:59:24.161791Z  INFO backstitch_rust_core::project::fs::sync_fs_to_automerge: 156: Did not commit anything because there's no diff.
+2026-11-01T11:59:24.171730Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T11:59:24.318452Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T11:59:27.741396Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-01T11:59:27.741408Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-01T11:59:27.745023Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-01T12:00:01.781677Z DEBUG io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: backstitch_rust_core::project::connection::dialer: 149: websocket closing
+2026-11-01T12:00:01.782416Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-11-01T12:00:01.787415Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T12:00:01.888842Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-11-01T12:00:04.829427Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-6543180438658096471"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-11-01T12:00:05.161418Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T12:00:11.905678Z  INFO io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: backstitch_rust_core::project::connection::dialer: 106: Err1
+2026-11-01T12:00:11.905706Z ERROR io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: samod::io_loop: 245: error receiving, closing connection err=Network("websocket receive error: network: error receiving websocket message: WebSocket protocol error: Connection reset without closing handshake")
+2026-11-01T12:00:11.906500Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-11-01T12:00:11.914443Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T12:00:12.033148Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 1 })
+2026-11-01T12:00:12.717381Z ERROR io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: backstitch_rust_core::project::connection::dialer: 89: error while dialing HTTP error: 502 Bad Gateway
+2026-11-01T12:00:12.717399Z ERROR io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: backstitch_rust_core::project::connection::dialer: 96: HTTP error 502 Bad Gateway
+2026-11-01T12:00:12.717407Z  WARN io_loop{local_peer_id=PeerId("peer-14240627176175649889")}: samod::io_loop: 353: dial failed dialer_id=DialerId(0) url=wss://alpha.backstitch.dev/sync error=HTTP error: 502 Bad Gateway
+2026-11-01T12:00:12.717425Z  WARN io_loop{local_peer_id=PeerId("peer-14240627176175649889")}:handle_event{local_peer_id=peer-14240627176175649889}: samod_core::actors::hub::state: 1161: dial failed dialer_id=DialerId(0) url=wss://alpha.backstitch.dev/sync error=HTTP error: 502 Bad Gateway
+2026-11-01T12:00:12.947338Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Reconnecting { attempt: 2 })
+2026-11-01T12:00:13.760261Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-17409747026960178507"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-11-01T12:00:29.673848Z  INFO backstitch_rust_core::project::project_base: 91: Ingesting changes...
+2026-11-01T12:00:54.335170Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-01T12:00:54.335288Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-01T12:01:07.660337Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-01T12:01:07.660349Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-01T12:01:07.664056Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-01T12:02:47.330203Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-01T12:02:47.330314Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene

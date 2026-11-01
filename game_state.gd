@@ -7,6 +7,7 @@ var chart_show: bool = false
 var info_weak: bool = false
 var start_fight: bool = false
 var combo: bool = false
+var tutorial_won: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.

@@ -19,6 +19,10 @@ var opponent_card: DebateArgument = null
 var state: DebateState
 var opponent_log := OpponentLog.new()
 
+# Points Variables
+var player_points: int = 0
+var opponent_points: int = 0
+
 @export var library: ArgumentLibrary
 
 @onready var card_panels: Array[ArgumentCard] = [
@@ -36,11 +40,10 @@ var submitting: bool = false
 # COMBO
 # =========================
 
-func _on_combo_changed(
-	player_combo: int,
-	opponent_combo: int
-) -> void:
+func _on_combo_changed(player_combo: int, opponent_combo: int) -> void:
+	print("combo  player ", player_combo, "  opponent ", opponent_combo) # To see current combos in the terminal
 	combo_ui.update_combo(player_combo)
+	
 
 
 # Apenas para testar o combo
@@ -136,7 +139,7 @@ func _ready() -> void:
 		dialogue_resource,
 		"start"
 	)
-
+	
 
 # =========================
 # DIALOGUE / TUTORIAL
@@ -376,6 +379,10 @@ func _begin_player_counters() -> void:
 
 
 func _on_point_won(by_player: bool) -> void:
+	if by_player:
+		player_points += 1
+	else:
+		opponent_points += 1
 	print(
 		"Point won by ",
 		"player" if by_player else "opponent"
@@ -383,3 +390,19 @@ func _on_point_won(by_player: bool) -> void:
 
 	combo_ui.reset_silently()
 	state.reset_combos()
+	
+	if player_points == 2:
+		_on_tutorial_won()
+		
+#Debug last func.
+
+func _on_tutorial_won() -> void:
+		DialogueManager.show_dialogue_balloon(
+			dialogue_resource,
+			"start"
+		)
+		get_tree().quit()
+		 
+		
+	
+	

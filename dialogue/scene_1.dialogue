@@ -41,4 +41,9 @@ elif GameState.start_fight
 	For this one you only need to have a combo of 2 to score. Score 3 times and you win.
 	Good luck! 
 	$> GameState.start_fight = false
+	$> GameState.tutorial_won = true
+elif GameState.tutorial_won
+	Congratulations! You've beaten your first opponent!
+	Armed with the weapons of intellect and charisma, you are now ready for the crowds of Greece.
+	So go on young philosopher, go and make a name for your self!
 => END

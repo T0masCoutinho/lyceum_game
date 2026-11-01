@@ -41,6 +41,7 @@ scale = Vector2(0.99999976, 0.99999946)
 shape = SubResource("RectangleShape2D_o5cm7")
 
 [node name="argument_1" type="Panel" parent="." unique_id=1810087478]
+visible = false
 offset_left = -791.0
 offset_top = -139.0
 offset_right = -602.0
@@ -56,6 +57,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="argument_2" type="Panel" parent="." unique_id=1961825170]
+visible = false
 offset_left = -1079.0
 offset_top = -134.0
 offset_right = -890.0
@@ -69,6 +71,7 @@ theme_override_font_sizes/font_size = 28
 text = "argument 2"
 
 [node name="argument_3" type="Panel" parent="." unique_id=1796180692]
+visible = false
 offset_left = -521.0
 offset_top = -124.0
 offset_right = -348.0
