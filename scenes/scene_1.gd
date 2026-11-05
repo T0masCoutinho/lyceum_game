@@ -5,8 +5,11 @@ var tutorial_step: int = 0
 var is_player_turn: bool = false
 var dialogue_resource = preload("res://dialogue/scene_1.dialogue")
 
+
 @onready var combo_ui = $HUDlayer/HUDcontainer/ComboUI
 
+# arguments
+var argument_queue: ArgumentQueue = ArgumentQueue.new()
 var selected_argument: int = -1
 var state_flag: bool = false
 
@@ -89,6 +92,52 @@ func _on_argument_card_submitted(index: int) -> void:
 # =========================
 
 func _ready() -> void:
+	assert(library != null, "Assign the library in the inspector")
+
+	# Primeiro criar o estado do debate.
+	state = DebateState.new(
+		preload("res://debate/data/opponents/testDebater.tres")
+	)
+
+	# Criar uma cópia do adversário para não alterar o recurso original.
+	state.opponent = state.opponent.duplicate(true)
+
+	# Substituir os argumentos antigos pelos templates.
+	state.opponent.pool = ArgumentGenerator.create_all()
+
+	# Confirmar que o adversário tem argumentos.
+	assert(
+		not state.opponent.pool.is_empty(),
+		"Opponent pool is empty!"
+	)
+
+	# Ligar os sinais.
+	state.point_won.connect(_on_point_won)
+	state.combo_changed.connect(_on_combo_changed)
+
+	# Ligar os cartões.
+	for i in card_panels.size():
+		var card := card_panels[i]
+
+		assert(
+			card != null,
+			"ArgumentCard não encontrado no índice " + str(i)
+		)
+
+		card.argument_submitted.connect(
+			_on_argument_card_submitted.bind(i)
+		)
+
+	# Esconder o botão de submissão antigo.
+	$HUDlayer/HUDcontainer/SubmitButton.hide()
+
+	# Iniciar tutorial.
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	DialogueManager.show_dialogue_balloon(
+		dialogue_resource,
+		"start"
+	)
+	
 	print("=== TESTE ARGUMENT CARDS ===")
 	print("HUDlayer existe: ", has_node("HUDlayer"))
 	print("Argument 1: ", get_node_or_null("HUDlayer/argument_1"))
@@ -318,12 +367,37 @@ func _on_exit_info_pressed() -> void:
 # PROPER DEBATE
 # =========================
 
+#OLD
+
+#func _deal_hand() -> void:
+	#hand = HandDealer.deal(
+		#library,
+		#card_panels.size(),
+		#0.5
+	#)
+
 func _deal_hand() -> void:
-	hand = HandDealer.deal(
-		library,
-		card_panels.size(),
-		0.5
-	)
+	# Obter três argumentos preparados pela queue
+	hand = argument_queue.take_next_hand()
+
+	selected_index = -1
+
+	for i in card_panels.size():
+		var panel := card_panels[i]
+
+		if i < hand.size():
+			# atualizar categoria, textura, cor e texto
+			panel.set_argument(hand[i])
+
+			panel.modulate = Color.WHITE
+			panel.visible = true
+
+		else:
+			panel.visible = false
+
+	# so permitir submissões depois da mão estar pronta
+	submitting = false
+
 
 	selected_index = -1
 
@@ -334,11 +408,13 @@ func _deal_hand() -> void:
 		panel.visible = i < hand.size()
 
 		if i < hand.size():
-			panel.set_argument(
-				hand[i].arg_name,
-				hand[i].arg_name,
-				hand[i].content
-			)
+			#old
+			#panel.set_argument(
+				#hand[i].arg_name,
+				#hand[i].arg_name,
+				#hand[i].content
+			#)
+			panel.set_argument(hand[i])
 
 	# Só permitir novas submissões depois
 	# de preparar completamente a mão.
@@ -350,12 +426,21 @@ func _hide_hand() -> void:
 		panel.visible = false
 
 
+# OLD
+
+#func _start_debate() -> void:
+	#combo_ui.reset_silently()
+	#state.reset_combos()
+#
+	#_begin_player_argues()
+
 func _start_debate() -> void:
 	combo_ui.reset_silently()
 	state.reset_combos()
 
-	_begin_player_argues()
+	argument_queue.reset()
 
+	_begin_player_argues()
 
 func _begin_player_argues() -> void:
 	phase = Phase.PLAYER_ARGUES

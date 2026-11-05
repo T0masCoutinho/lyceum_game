@@ -4,15 +4,20 @@
 [ext_resource type="FontFile" uid="uid://c8ca1rehhudx2" path="res://fonts/SpaceNova-6Rpd1.otf" id="2_hbua8"]
 [ext_resource type="Script" uid="uid://xp2w16cg526n" path="res://scenes/argument_card.gd" id="4_2xneb"]
 [ext_resource type="Texture2D" uid="uid://cjhanh62fu8pg" path="res://UI/Bubbles/bubble-logic.png" id="4_bi32e"]
-[ext_resource type="Texture2D" uid="uid://voiwgtdd743f" path="res://scenes/bubble-ethics.png" id="5_2xneb"]
+[ext_resource type="Texture2D" uid="uid://voiwgtdd743f" path="res://UI/Bubbles/bubble-ethics.png" id="5_2xneb"]
 [ext_resource type="Texture2D" uid="uid://dnbefmfsd4oos" path="res://UI/Bubbles/icon-religiao.png" id="5_gfry1"]
 [ext_resource type="Texture2D" uid="uid://btq2p5wop3reo" path="res://UI/Bubbles/icon-logica.png" id="5_os48y"]
 [ext_resource type="Texture2D" uid="uid://bnbkr36mci04n" path="res://UI/Bubbles/bubble-religion.png" id="6_p2xhi"]
 [ext_resource type="FontFile" uid="uid://cxmfn4sgn3uby" path="res://fonts/caesar-dressing/CaesarDressing-Regular.ttf" id="6_yl3lb"]
 [ext_resource type="Texture2D" uid="uid://bbsnrp75wrwmm" path="res://UI/Bubbles/expand-logic.png" id="7_65suu"]
 [ext_resource type="Texture2D" uid="uid://b6fmqo8s0fmin" path="res://UI/Bubbles/icon-etica.png" id="7_yl3lb"]
+[ext_resource type="FontFile" uid="uid://cc3gb7d7neusr" path="res://fonts/uncial-antiqua/UncialAntiqua-Regular.ttf" id="8_4w6g0"]
+[ext_resource type="FontFile" uid="uid://3mmrvxljgbpj" path="res://fonts/diogenes/DIOGENES.ttf" id="9_1fyom"]
 [ext_resource type="Texture2D" uid="uid://c8xe40fc1tw44" path="res://UI/Bubbles/expand-ethics.png" id="10_krni8"]
 [ext_resource type="Texture2D" uid="uid://bqqsphs2h615u" path="res://UI/Bubbles/expand-religion.png" id="13_4w6g0"]
+[ext_resource type="Texture2D" uid="uid://xx8e6acnmenv" path="res://UI/Bubbles/icon-society.png" id="14_1fyom"]
+[ext_resource type="Texture2D" uid="uid://dibfxo8ysrmga" path="res://UI/Bubbles/bubble-society.png" id="14_y0xyo"]
+[ext_resource type="Texture2D" uid="uid://dervu1lhanm06" path="res://UI/Bubbles/society-expanded.png" id="16_4p2j2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bdcsf"]
 
@@ -191,6 +196,18 @@ offset_top = 250.0
 offset_right = 80.0
 offset_bottom = 290.0
 script = ExtResource("4_2xneb")
+logic_balloon = ExtResource("4_bi32e")
+ethics_balloon = ExtResource("5_2xneb")
+religion_balloon = ExtResource("6_p2xhi")
+society_balloon = ExtResource("14_y0xyo")
+logic_expanded = ExtResource("7_65suu")
+ethics_expanded = ExtResource("10_krni8")
+religion_expanded = ExtResource("13_4w6g0")
+society_expanded = ExtResource("16_4p2j2")
+logic_icon = ExtResource("5_os48y")
+ethics_icon = ExtResource("7_yl3lb")
+religion_icon = ExtResource("5_gfry1")
+society_icon = ExtResource("14_1fyom")
 
 [node name="TextureButton" type="TextureButton" parent="argument_1" unique_id=1054314245]
 layout_mode = 0
@@ -220,18 +237,20 @@ text = "Logic"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="ExpandedPanel" type="Panel" parent="argument_1" unique_id=1332527553]
+[node name="ExpandedPanel" type="PanelContainer" parent="argument_1" unique_id=820044993]
 layout_mode = 0
 offset_left = -28.0
 offset_top = -104.0
-offset_right = 127.0
+offset_right = 1263.0
 offset_bottom = 41.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_q2cco")
 
 [node name="Content" type="MarginContainer" parent="argument_1/ExpandedPanel" unique_id=870015611]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="argument_1/ExpandedPanel/Content" unique_id=59016676]
 layout_mode = 2
@@ -240,8 +259,11 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="HeaderIcon" type="TextureRect" parent="argument_1/ExpandedPanel/Content/VBoxContainer/Header" unique_id=667970359]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("5_os48y")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Category" type="Label" parent="argument_1/ExpandedPanel/Content/VBoxContainer/Header" unique_id=1187062839]
 layout_mode = 2
@@ -251,12 +273,22 @@ text = "Logic"
 
 [node name="ArgumentTitle" type="Label" parent="argument_1/ExpandedPanel/Content/VBoxContainer" unique_id=986696546]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.38431373, 0.3137255, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("8_4w6g0")
+text = "Title"
 
 [node name="Description" type="Label" parent="argument_1/ExpandedPanel/Content/VBoxContainer" unique_id=780910407]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.38431373, 0.3137255, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("9_1fyom")
+text = "Lorem ipsum dolor sit amet, 
+consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. "
 
 [node name="Author" type="Label" parent="argument_1/ExpandedPanel/Content/VBoxContainer" unique_id=1910149104]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.38431373, 0.3137255, 0.03529412, 1)
+theme_override_font_sizes/font_size = 10
+text = "José"
 
 [node name="argument_2" type="Control" parent="." unique_id=928532955]
 layout_mode = 3
@@ -266,6 +298,18 @@ offset_top = 250.0
 offset_right = 210.0
 offset_bottom = 290.0
 script = ExtResource("4_2xneb")
+logic_balloon = ExtResource("4_bi32e")
+ethics_balloon = ExtResource("5_2xneb")
+religion_balloon = ExtResource("6_p2xhi")
+society_balloon = ExtResource("14_y0xyo")
+logic_expanded = ExtResource("7_65suu")
+ethics_expanded = ExtResource("10_krni8")
+religion_expanded = ExtResource("13_4w6g0")
+society_expanded = ExtResource("16_4p2j2")
+logic_icon = ExtResource("5_os48y")
+ethics_icon = ExtResource("7_yl3lb")
+religion_icon = ExtResource("5_gfry1")
+society_icon = ExtResource("14_1fyom")
 
 [node name="TextureButton" type="TextureButton" parent="argument_2" unique_id=1017769585]
 layout_mode = 0
@@ -301,7 +345,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 expand_mode = 1
 
-[node name="ExpandedPanel" type="Panel" parent="argument_2" unique_id=1074059902]
+[node name="ExpandedPanel" type="PanelContainer" parent="argument_2" unique_id=1352318150]
 layout_mode = 0
 offset_left = -29.0
 offset_top = -105.0
@@ -310,9 +354,11 @@ offset_bottom = 41.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_aq4eq")
 
 [node name="Content" type="MarginContainer" parent="argument_2/ExpandedPanel" unique_id=1268248975]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="argument_2/ExpandedPanel/Content" unique_id=2071799698]
 layout_mode = 2
@@ -321,8 +367,11 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="HeaderIcon" type="TextureRect" parent="argument_2/ExpandedPanel/Content/VBoxContainer/Header" unique_id=1134446147]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("7_yl3lb")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Category" type="Label" parent="argument_2/ExpandedPanel/Content/VBoxContainer/Header" unique_id=1252651770]
 layout_mode = 2
@@ -347,6 +396,18 @@ offset_top = 250.0
 offset_right = 340.0
 offset_bottom = 290.0
 script = ExtResource("4_2xneb")
+logic_balloon = ExtResource("4_bi32e")
+ethics_balloon = ExtResource("5_2xneb")
+religion_balloon = ExtResource("6_p2xhi")
+society_balloon = ExtResource("14_y0xyo")
+logic_expanded = ExtResource("7_65suu")
+ethics_expanded = ExtResource("10_krni8")
+religion_expanded = ExtResource("13_4w6g0")
+society_expanded = ExtResource("16_4p2j2")
+logic_icon = ExtResource("5_os48y")
+ethics_icon = ExtResource("7_yl3lb")
+religion_icon = ExtResource("5_gfry1")
+society_icon = ExtResource("14_1fyom")
 
 [node name="TextureButton" type="TextureButton" parent="argument_3" unique_id=634000337]
 layout_mode = 0
@@ -382,7 +443,7 @@ offset_right = 112.0
 offset_bottom = 35.0
 expand_mode = 1
 
-[node name="ExpandedPanel" type="Panel" parent="argument_3" unique_id=77849104]
+[node name="ExpandedPanel" type="PanelContainer" parent="argument_3" unique_id=1830081513]
 layout_mode = 0
 offset_left = -29.0
 offset_top = -105.0
@@ -391,9 +452,11 @@ offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_65suu")
 
 [node name="Content" type="MarginContainer" parent="argument_3/ExpandedPanel" unique_id=1554999311]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="argument_3/ExpandedPanel/Content" unique_id=340437076]
 layout_mode = 2
@@ -402,8 +465,11 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="HeaderIcon" type="TextureRect" parent="argument_3/ExpandedPanel/Content/VBoxContainer/Header" unique_id=149816602]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("5_gfry1")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Category" type="Label" parent="argument_3/ExpandedPanel/Content/VBoxContainer/Header" unique_id=584301950]
 layout_mode = 2
