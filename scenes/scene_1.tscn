@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://b4m2b0u8bww7a" path="res://characters/Character2Shadow.png" id="3_t6bmd"]
 [ext_resource type="Texture2D" uid="uid://r7qkqv0elmjg" path="res://characters/Character1Shadow.png" id="4_d7a6c"]
 [ext_resource type="PackedScene" uid="uid://bjio08q8k0tn3" path="res://scenes/HUDlayer.tscn" id="5_lki8s"]
-[ext_resource type="Texture2D" uid="uid://cdadbvmwt5wtf" path="res://icon.svg" id="7_d7a6c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o5cm7"]
 size = Vector2(1259.2598, 1900)
@@ -106,13 +105,10 @@ offset_top = 41.0
 offset_right = -54.0
 mouse_filter = 2
 
-[node name="ChartButton" parent="HUDlayer/HUDcontainer" index="1" unique_id=1564456288]
+[node name="ChartButton" parent="HUDlayer/HUDcontainer" index="1" unique_id=393171748]
 visible = false
 
-[node name="TextureRect" parent="HUDlayer/HUDcontainer/ChartButton/ChartOverlay" parent_id_path=PackedInt32Array(1282093035, 1527995739) index="0" unique_id=1862591018]
-texture = ExtResource("7_d7a6c")
-
-[node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="3" unique_id=1022733292]
+[node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="4" unique_id=1022733292]
 visible = false
 
 [connection signal="input_event" from="oponent/opponentClickArea" to="." method="_on_opponent_click_area_input_event"]
@@ -121,7 +117,6 @@ visible = false
 [connection signal="gui_input" from="argument_3" to="." method="_on_argument_gui_input" binds= [3]]
 [connection signal="pressed" from="HUDlayer/HUDcontainer/SubmitButton" to="." method="_on_submit_button_pressed"]
 [connection signal="pressed" from="HUDlayer/HUDcontainer/ChartButton" to="." method="_on_chart_button_pressed"]
-[connection signal="pressed" from="HUDlayer/HUDcontainer/ChartButton/ChartOverlay/ChartExit" to="." method="_on_chart_exit_pressed"]
 [connection signal="pressed" from="HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop/ExitInfo" to="." method="_on_exit_info_pressed"]
 
 [editable path="HUDlayer"]

@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://bjio08q8k0tn3"]
 
+[ext_resource type="Texture2D" uid="uid://bf71swrcxh8ht" path="res://UI/Chart.png" id="1_qd5iv"]
 [ext_resource type="Script" uid="uid://bdi3xj33weun5" path="res://scenes/combo_ui.gd" id="1_xph4m"]
+[ext_resource type="Texture2D" uid="uid://dxaibbn7ftuni" path="res://UI/Bubbles/Chart-pressed.png" id="2_b4srs"]
 [ext_resource type="FontFile" uid="uid://c8ca1rehhudx2" path="res://fonts/SpaceNova-6Rpd1.otf" id="2_hbua8"]
+[ext_resource type="Texture2D" uid="uid://dpyuowceqyxb4" path="res://UI/Bubbles/Chart-hover.png" id="3_gmpa5"]
 [ext_resource type="Script" uid="uid://xp2w16cg526n" path="res://scenes/argument_card.gd" id="4_2xneb"]
+[ext_resource type="Texture2D" uid="uid://bvrj2qkv2t15a" path="res://UI/Chart_menu.png" id="4_b4srs"]
 [ext_resource type="Texture2D" uid="uid://cjhanh62fu8pg" path="res://UI/Bubbles/bubble-logic.png" id="4_bi32e"]
+[ext_resource type="Shader" uid="uid://bf11rbuts1j0y" path="res://scenes/HUDlayer.gdshader" id="4_gmpa5"]
 [ext_resource type="Texture2D" uid="uid://voiwgtdd743f" path="res://UI/Bubbles/bubble-ethics.png" id="5_2xneb"]
 [ext_resource type="Texture2D" uid="uid://dnbefmfsd4oos" path="res://UI/Bubbles/icon-religiao.png" id="5_gfry1"]
 [ext_resource type="Texture2D" uid="uid://btq2p5wop3reo" path="res://UI/Bubbles/icon-logica.png" id="5_os48y"]
@@ -18,6 +23,21 @@
 [ext_resource type="Texture2D" uid="uid://xx8e6acnmenv" path="res://UI/Bubbles/icon-society.png" id="14_1fyom"]
 [ext_resource type="Texture2D" uid="uid://dibfxo8ysrmga" path="res://UI/Bubbles/bubble-society.png" id="14_y0xyo"]
 [ext_resource type="Texture2D" uid="uid://dervu1lhanm06" path="res://UI/Bubbles/society-expanded.png" id="16_4p2j2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b4srs"]
+shader = ExtResource("4_gmpa5")
+shader_parameter/blur_amount = 1.5
+shader_parameter/darkness = 0.1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lpkq0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gmpa5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b4srs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lu24q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4swp3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bdcsf"]
 
@@ -41,6 +61,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="SubmitButton" type="Button" parent="HUDcontainer" unique_id=42675033]
+visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -55,44 +76,81 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 22
 text = "SUBMIT"
 
-[node name="ChartButton" type="Button" parent="HUDcontainer" unique_id=1564456288]
+[node name="ChartButton" type="TextureButton" parent="HUDcontainer" unique_id=393171748]
 layout_mode = 1
-offset_left = 3.0
-offset_top = 65.0
-offset_right = 64.0
-offset_bottom = 109.0
-text = "CHART"
+offset_left = 10.0
+offset_top = 20.0
+offset_right = 110.0
+offset_bottom = 85.0
+texture_normal = ExtResource("1_qd5iv")
+texture_pressed = ExtResource("2_b4srs")
+texture_hover = ExtResource("3_gmpa5")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="ChartOverlay" type="Label" parent="HUDcontainer/ChartButton" unique_id=1527995739]
+[node name="ChartOverlay" type="Control" parent="HUDcontainer" unique_id=1680354580]
 visible = false
-layout_mode = 0
-offset_left = 227.0
-offset_top = 69.0
-offset_right = 909.0
-offset_bottom = 549.0
-text = "IMAGE GOES HERE"
-
-[node name="TextureRect" type="TextureRect" parent="HUDcontainer/ChartButton/ChartOverlay" unique_id=1862591018]
+z_index = 50
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -1.0
-offset_right = 1.0
-offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
-expand_mode = 1
 
-[node name="ChartExit" type="Button" parent="HUDcontainer/ChartButton/ChartOverlay" unique_id=622465909]
+[node name="dim" type="ColorRect" parent="HUDcontainer/ChartOverlay" unique_id=1734304666]
+material = SubResource("ShaderMaterial_b4srs")
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = -41.0
-offset_bottom = 31.0
-grow_horizontal = 0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ChartPopup" type="Control" parent="HUDcontainer/ChartOverlay" unique_id=1116943634]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 520.0
+offset_bottom = 520.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ChartTexture" type="TextureRect" parent="HUDcontainer/ChartOverlay/ChartPopup" unique_id=1970749813]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_b4srs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CloseButton" type="Button" parent="HUDcontainer/ChartOverlay/ChartPopup" unique_id=940456783]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 20.0
+offset_right = 510.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.7647059, 0.22745098, 1)
+theme_override_colors/font_pressed_color = Color(0.99607843, 0.58431375, 0.29411766, 1)
+theme_override_colors/font_hover_color = Color(1, 0.43529412, 0.22745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9581947, 0.7900963, 1.1551381e-06, 1)
+theme_override_fonts/font = ExtResource("6_yl3lb")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lpkq0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_gmpa5")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_b4srs")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_lu24q")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4swp3")
+text = "X"
 
 [node name="ComboUI" type="Control" parent="HUDcontainer" unique_id=832266656]
 anchors_preset = 0

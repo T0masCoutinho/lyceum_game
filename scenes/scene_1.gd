@@ -8,6 +8,13 @@ var dialogue_resource = preload("res://dialogue/scene_1.dialogue")
 
 @onready var combo_ui = $HUDlayer/HUDcontainer/ComboUI
 
+# chart
+@onready var chart_button: TextureButton = $HUDlayer/HUDcontainer/ChartButton
+@onready var chart_overlay: Control = $HUDlayer/HUDcontainer/ChartOverlay
+@onready var close_chart_button: Button = $HUDlayer/HUDcontainer/ChartOverlay/ChartPopup/CloseButton
+@onready var chart_popup: Control = $HUDlayer/HUDcontainer/ChartOverlay/ChartPopup
+@onready var chart_texture: TextureRect = $HUDlayer/HUDcontainer/ChartOverlay/ChartPopup/ChartTexture
+
 # arguments
 var argument_queue: ArgumentQueue = ArgumentQueue.new()
 var selected_argument: int = -1
@@ -39,9 +46,7 @@ var selected_index: int = -1
 var submitting: bool = false
 
 
-# =========================
 # COMBO
-# =========================
 
 func _on_combo_changed(player_combo: int, opponent_combo: int) -> void:
 	print("combo  player ", player_combo, "  opponent ", opponent_combo) # To see current combos in the terminal
@@ -65,11 +70,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				combo_ui.update_combo(0)
 
 
-# =========================
 # ARGUMENT CARDS
-# =========================
 
-# Clicar no painel expandido submete o argumento.
+# Clicar no painel expandido submete o argumento
 func _on_argument_card_submitted(index: int) -> void:
 	if submitting:
 		return
@@ -85,13 +88,92 @@ func _on_argument_card_submitted(index: int) -> void:
 
 	selected_index = index
 	_on_submit_button_pressed()
+	
+func _center_chart_popup() -> void:
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 
+	# Tamanho máximo do popup em relação ao ecrã
+	var max_size := viewport_size * Vector2(0.65, 0.85)
+
+	# Tamanho original da textura
+	var texture_size := chart_texture.texture.get_size()
+
+	# Ajustar sem distorcer a imagem
+	var scale_factor: float = minf(
+		max_size.x / texture_size.x,
+		max_size.y / texture_size.y
+	)
+
+	var popup_size := texture_size * scale_factor
+
+	# Ignorar os offsets e anchors anteriores
+	chart_popup.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	chart_popup.position = Vector2.ZERO
+	chart_popup.scale = Vector2.ONE
+
+	# Aplicar tamanho calculado
+	chart_popup.size = popup_size
+
+	# Fazer a textura preencher o popup
+	chart_texture.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
+
+	chart_texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	chart_texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+
+	# Centrar no ecrã
+	chart_popup.position = (viewport_size - popup_size) / 2.0
+	
+	var close_button: Button = chart_popup.get_node("CloseButton")
+
+	close_button.custom_minimum_size = Vector2.ZERO
+	close_button.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	close_button.size = Vector2(55, 55)
+
+	close_button.position = Vector2(
+		popup_size.x - 150.0,
+		60.0
+	)
+func _resize_chart_overlay() -> void:
+	var viewport_size: Vector2 = get_viewport_rect().size
+
+	chart_overlay.top_level = true
+	chart_overlay.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	chart_overlay.position = Vector2.ZERO
+	chart_overlay.scale = Vector2.ONE
+	chart_overlay.size = viewport_size
+
+	var dim: ColorRect = chart_overlay.get_node("dim")
+
+	dim.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
+
+	# Estender ligeiramente para além dos limites
+	# para eliminar eventuais margens
+	dim.offset_top = -10.0
+	dim.offset_left = -10.0
+	dim.offset_right = 10.0
+	dim.offset_bottom = 10.0
 
 # =========================
 # READY
 # =========================
 
 func _ready() -> void:
+	#chart
+	get_viewport().size_changed.connect(_resize_chart_overlay)
+	assert(chart_overlay != null, "ChartOverlay nao encontrado")
+	assert(close_chart_button != null, "CloseButton nao encontrado")
+	assert(chart_button != null, "ChartButton nao encontrado")
+	chart_overlay.visible = false
+
+	if not chart_button.pressed.is_connected(_on_chart_button_pressed):
+		chart_button.pressed.connect(_on_chart_button_pressed)
+	if not close_chart_button.pressed.is_connected(_on_chart_exit_pressed):
+		close_chart_button.pressed.connect(_on_chart_exit_pressed)
+
 	assert(library != null, "Assign the library in the inspector")
 
 	# Primeiro criar o estado do debate.
@@ -124,71 +206,25 @@ func _ready() -> void:
 			"ArgumentCard não encontrado no índice " + str(i)
 		)
 
-		card.argument_submitted.connect(
-			_on_argument_card_submitted.bind(i)
-		)
+		if not card.argument_submitted.is_connected(_on_argument_card_submitted.bind(i)):
+			card.argument_submitted.connect(_on_argument_card_submitted.bind(i))
 
 	# Esconder o botão de submissão antigo.
 	$HUDlayer/HUDcontainer/SubmitButton.hide()
 
 	# Iniciar tutorial.
-	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	if not DialogueManager.dialogue_ended.is_connected(_on_dialogue_ended):
+		DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	DialogueManager.show_dialogue_balloon(
 		dialogue_resource,
 		"start"
 	)
-	
+
 	print("=== TESTE ARGUMENT CARDS ===")
 	print("HUDlayer existe: ", has_node("HUDlayer"))
 	print("Argument 1: ", get_node_or_null("HUDlayer/argument_1"))
 	print("Argument 2: ", get_node_or_null("HUDlayer/argument_2"))
 	print("Argument 3: ", get_node_or_null("HUDlayer/argument_3"))
-	
-	assert(
-		library != null,
-		"Assign the library in the inspector"
-	)
-
-	state = DebateState.new(
-		preload("res://debate/data/opponents/testDebater.tres")
-	)
-
-	assert(
-		not state.opponent.pool.is_empty(),
-		"testDebater.tres has an empty pool"
-	)
-
-	# Debate signals
-	state.point_won.connect(_on_point_won)
-	state.combo_changed.connect(_on_combo_changed)
-
-	# Validar os cartões e ligar os sinais.
-	for i in card_panels.size():
-		var card := card_panels[i]
-
-		assert(
-			card != null,
-			"ArgumentCard não encontrado no índice " + str(i)
-		)
-
-		if not card.argument_submitted.is_connected(
-			_on_argument_card_submitted.bind(i)
-		):
-			card.argument_submitted.connect(
-				_on_argument_card_submitted.bind(i)
-			)
-
-	# O botão SUBMIT deixa de ser necessário.
-	$HUDlayer/HUDcontainer/SubmitButton.hide()
-
-	# Start
-	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
-
-	DialogueManager.show_dialogue_balloon(
-		dialogue_resource,
-		"start"
-	)
-	
 
 # =========================
 # DIALOGUE / TUTORIAL
@@ -218,7 +254,7 @@ func _on_dialogue_ended(resource: DialogueResource) -> void:
 
 
 # Mantida para não quebrar ligações antigas.
-# Recomenda-se desligar os sinais antigos no editor.
+# Recomenda-se desligar os sinais antigos no editor
 func _on_argument_gui_input(
 	event: InputEvent,
 	argument_id: int
@@ -226,9 +262,7 @@ func _on_argument_gui_input(
 	pass
 
 
-# =========================
 # SUBMIT ARGUMENT
-# =========================
 
 func _on_submit_button_pressed() -> void:
 	if submitting:
@@ -289,47 +323,46 @@ func _on_submit_button_pressed() -> void:
 			_begin_player_argues()
 
 
-# =========================
 # CHART
-# =========================
 
 func _on_chart_button_pressed() -> void:
-	$HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible = (
-		not $HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible
-	)
+	_resize_chart_overlay()
+
+	chart_overlay.show()
+	_center_chart_popup()
 
 	if tutorial_step == 3:
+		tutorial_step += 1
+		$counterArgument.hide()
+		state_flag = true
+
 		DialogueManager.show_dialogue_balloon(
 			dialogue_resource,
 			"start"
 		)
-
-		tutorial_step += 1
-		$counterArgument.visible = false
-		state_flag = true
-
-		if state_flag == true:
-			DialogueManager.show_dialogue_balloon(
-				dialogue_resource,
-				"start"
-			)
 
 
 func _on_chart_exit_pressed() -> void:
+	chart_overlay.visible = false
+
 	if tutorial_step == 4:
+		tutorial_step += 1
 		DialogueManager.show_dialogue_balloon(
 			dialogue_resource,
 			"start"
 		)
 
-		tutorial_step += 1
 
-	$HUDlayer/HUDcontainer/ChartButton/ChartOverlay.visible = false
+func _on_chart_overlay_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			var popup: Control = $HUDlayer/HUDcontainer/ChartOverlay/ChartPopup
+			var popup_rect: Rect2 = popup.get_global_rect()
 
+			if not popup_rect.has_point(chart_overlay.get_global_mouse_position()):
+				_on_chart_exit_pressed()
 
-# =========================
 # OPPONENT INFO
-# =========================
 
 func _on_opponent_click_area_input_event(
 	viewport: Node,
@@ -363,18 +396,18 @@ func _on_exit_info_pressed() -> void:
 		tutorial_step += 1
 
 
-# =========================
 # PROPER DEBATE
-# =========================
 
 #OLD
 
-#func _deal_hand() -> void:
-	#hand = HandDealer.deal(
-		#library,
-		#card_panels.size(),
-		#0.5
-	#)
+##old
+#panel.set_argument(
+#hand[i].arg_name,
+#hand[i].arg_name,
+#hand[i].content
+#)
+# Só permitir novas submissões depois
+# de preparar completamente a mão
 
 func _deal_hand() -> void:
 	# Obter três argumentos preparados pela queue
@@ -396,28 +429,6 @@ func _deal_hand() -> void:
 			panel.visible = false
 
 	# so permitir submissões depois da mão estar pronta
-	submitting = false
-
-
-	selected_index = -1
-
-	for i in card_panels.size():
-		var panel := card_panels[i]
-
-		panel.modulate = Color.WHITE
-		panel.visible = i < hand.size()
-
-		if i < hand.size():
-			#old
-			#panel.set_argument(
-				#hand[i].arg_name,
-				#hand[i].arg_name,
-				#hand[i].content
-			#)
-			panel.set_argument(hand[i])
-
-	# Só permitir novas submissões depois
-	# de preparar completamente a mão.
 	submitting = false
 
 
