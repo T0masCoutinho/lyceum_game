@@ -111,6 +111,15 @@ visible = false
 [node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="4" unique_id=1022733292]
 visible = false
 
+[node name="argument_1" parent="HUDlayer" index="1" unique_id=133387580]
+visible = false
+
+[node name="argument_2" parent="HUDlayer" index="2" unique_id=928532955]
+visible = false
+
+[node name="argument_3" parent="HUDlayer" index="3" unique_id=1296925571]
+visible = false
+
 [connection signal="input_event" from="oponent/opponentClickArea" to="." method="_on_opponent_click_area_input_event"]
 [connection signal="gui_input" from="argument_1" to="." method="_on_argument_gui_input" binds= [1]]
 [connection signal="gui_input" from="argument_2" to="." method="_on_argument_gui_input" binds= [2]]

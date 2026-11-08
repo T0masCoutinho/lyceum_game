@@ -23,7 +23,7 @@ var state_flag: bool = false
 enum Phase { TUTORIAL, PLAYER_ARGUES, PLAYER_COUNTERS }
 
 var phase: Phase = Phase.TUTORIAL
-var opponent_card: DebateArgument = null
+var opponent_arg: DebateArgument = null
 
 # Debate variables
 var state: DebateState
@@ -149,6 +149,8 @@ func _resize_chart_overlay() -> void:
 	dim.set_anchors_and_offsets_preset(
 		Control.PRESET_FULL_RECT
 	)
+	
+	
 
 	# Estender ligeiramente para além dos limites
 	# para eliminar eventuais margens
@@ -156,7 +158,10 @@ func _resize_chart_overlay() -> void:
 	dim.offset_left = -10.0
 	dim.offset_right = 10.0
 	dim.offset_bottom = 10.0
-
+	
+	# HELPER FUNC PARA POSICIONAR O CARD DO OPPONENT
+func OPPONENT_CARD_POS() -> Vector2:
+	return get_viewport_rect().size * Vector2(0.7, 0.35)   # tune to sit by the opponent
 # =========================
 # READY
 # =========================
@@ -285,8 +290,8 @@ func _on_submit_button_pressed() -> void:
 
 			opponent_log.record(counter)
 
-			$counterArgument/Label.text = counter.content
-			$counterArgument.visible = true
+			$HUDlayer/opponent_card.set_argument(counter)
+			$HUDlayer/opponent_card.show_static(OPPONENT_CARD_POS())
 
 			state.resolve_round(played, counter)
 
@@ -306,8 +311,8 @@ func _on_submit_button_pressed() -> void:
 
 			opponent_log.record(counter)
 
-			$counterArgument/Label.text = counter.content
-			$counterArgument.visible = true
+			$HUDlayer/opponent_card.set_argument(counter)
+			$HUDlayer/opponent_card.show_static(OPPONENT_CARD_POS())
 
 			state.resolve_round(played, counter)
 
@@ -316,7 +321,7 @@ func _on_submit_button_pressed() -> void:
 			_begin_player_counters()
 
 		Phase.PLAYER_COUNTERS:
-			state.resolve_round(played, opponent_card)
+			state.resolve_round(played, opponent_arg)
 
 			await get_tree().create_timer(2.0).timeout
 
@@ -333,7 +338,7 @@ func _on_chart_button_pressed() -> void:
 
 	if tutorial_step == 3:
 		tutorial_step += 1
-		$counterArgument.hide()
+		$HUDlayer/opponent_card.hide_static()
 		state_flag = true
 
 		DialogueManager.show_dialogue_balloon(
@@ -456,7 +461,7 @@ func _start_debate() -> void:
 func _begin_player_argues() -> void:
 	phase = Phase.PLAYER_ARGUES
 
-	$counterArgument.visible = false
+	$HUDlayer/opponent_card.hide_static()
 
 	_deal_hand()
 
@@ -464,11 +469,11 @@ func _begin_player_argues() -> void:
 func _begin_player_counters() -> void:
 	phase = Phase.PLAYER_COUNTERS
 
-	opponent_card = state.opponent_opening()
-	opponent_log.record(opponent_card)
+	opponent_arg = state.opponent_opening()
+	opponent_log.record(opponent_arg)
 
-	$counterArgument/Label.text = opponent_card.content
-	$counterArgument.visible = true
+	$HUDlayer/opponent_card.set_argument(opponent_arg)
+	$HUDlayer/opponent_card.show_static(OPPONENT_CARD_POS())
 
 	_deal_hand()
 
@@ -497,7 +502,7 @@ func _on_tutorial_won() -> void:
 			dialogue_resource,
 			"start"
 		)
-		get_tree().quit()
+		get_tree().change_scene_to_file("res://scenes/level_selector.tscn")
 		 
 		
 	
