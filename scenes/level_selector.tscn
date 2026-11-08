@@ -1,9 +1,42 @@
 [gd_scene format=3 uid="uid://btknhhyhj0skn"]
 
-[node name="LevelSelector" type="Control" unique_id=1686390056]
+[ext_resource type="Script" uid="uid://cjupydqap0665" path="res://scenes/level_selector.gd" id="1_aeu7d"]
+
+[node name="LevelSelect" type="Control" unique_id=1686390056]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_aeu7d")
+
+[node name="Background" type="TextureRect" parent="." unique_id=627402923]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Viewport" type="Control" parent="." unique_id=1121544562]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Track" type="Control" parent="Viewport" unique_id=497934082]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LeftButon" type="TextureButton" parent="." unique_id=629127258]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RightButton" type="TextureButton" parent="." unique_id=1074975738]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Dots" type="HBoxContainer" parent="." unique_id=1600760845]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
