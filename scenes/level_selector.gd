@@ -23,10 +23,16 @@ func _ready() -> void:
 	$RightButton.pressed.connect(func() -> void: _go_to(index + 1))
 	_layout()
 
+const CARD_SIZE := Vector2(480, 560)
+
 func _layout() -> void:
 	for i in cards.size():
-		cards[i].size = view.size
-		cards[i].position = Vector2(view.size.x * i, 0.0)
+		cards[i].size = CARD_SIZE
+		# Each card sits centred inside its own screen-wide slot
+		cards[i].position = Vector2(
+			view.size.x * i + (view.size.x - CARD_SIZE.x) / 2.0,
+			(view.size.y - CARD_SIZE.y) / 2.0
+		)
 	_go_to(index, false)
 
 func _go_to(i: int, animate: bool = true) -> void:

@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://btknhhyhj0skn"]
 
 [ext_resource type="Script" uid="uid://cjupydqap0665" path="res://scenes/level_selector.gd" id="1_aeu7d"]
+[ext_resource type="Script" uid="uid://bdp64s4uqv8tk" path="res://debate/level_data.gd" id="2_tr5s6"]
+[ext_resource type="Resource" uid="uid://c1bojlt4m8j07" path="res://debate/data/levels/level_1.tres" id="3_rqfkl"]
+[ext_resource type="PackedScene" uid="uid://bqh2np0l868vk" path="res://scenes/level_card.tscn" id="4_vj03c"]
+[ext_resource type="VideoStream" uid="uid://bg3t7pvcyetqy" path="res://Video/MainMenu2.ogv" id="5_hjtau"]
+[ext_resource type="Texture2D" uid="uid://cdadbvmwt5wtf" path="res://icon.svg" id="6_hjtau"]
 
 [node name="LevelSelect" type="Control" unique_id=1686390056]
 layout_mode = 3
@@ -10,31 +15,59 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_aeu7d")
+levels = Array[ExtResource("2_tr5s6")]([ExtResource("3_rqfkl"), ExtResource("3_rqfkl")])
+card_scene = ExtResource("4_vj03c")
 
-[node name="Background" type="TextureRect" parent="." unique_id=627402923]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=729594493]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("5_hjtau")
+autoplay = true
+expand = true
+loop = true
 
 [node name="Viewport" type="Control" parent="." unique_id=1121544562]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Track" type="Control" parent="Viewport" unique_id=497934082]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="LeftButon" type="TextureButton" parent="." unique_id=629127258]
-layout_mode = 0
+[node name="LeftButton" type="TextureButton" parent="." unique_id=629127258]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture_normal = ExtResource("6_hjtau")
 
 [node name="RightButton" type="TextureButton" parent="." unique_id=1074975738]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("6_hjtau")
 
 [node name="Dots" type="HBoxContainer" parent="." unique_id=1600760845]
 layout_mode = 0

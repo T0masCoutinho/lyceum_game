@@ -6742,3 +6742,112 @@
 2026-11-08T15:53:08.203547Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
 2026-11-08T16:05:59.696729Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
 2026-11-08T16:05:59.715307Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-08T22:09:17.304025Z DEBUG backstitch_rust_core::interop::godot_project: 1025: ** GodotProjectPlugin: exit_tree
+2026-11-08T22:09:26.405139Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-08T22:09:26.413461Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T14:20:14.916361Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T14:20:14.916376Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T14:20:14.936749Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T14:20:20.889992Z DEBUG backstitch_rust_core::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-11-16T14:20:23.928936Z DEBUG backstitch_rust_core::auth::handshake: 80: Building HTTP client...
+2026-11-16T14:20:23.947859Z DEBUG backstitch_rust_core::auth::handshake: 87: Waiting for handshake response...
+2026-11-16T14:20:23.987967Z  INFO backstitch_rust_core::project::project_starter: 27: Starting a project...
+2026-11-16T14:20:23.990486Z  INFO backstitch_rust_core::project::project_starter: 94: Creating with mode: AutoLoaded
+2026-11-16T14:20:23.990903Z  INFO backstitch_rust_core::project::project_starter: 119: Starting GodotProject with metadata doc id: Some(47LSrMEG4umTNUMjU2qrbv9iyNa7)
+2026-11-16T14:20:23.990916Z DEBUG backstitch_rust_core::project::project_starter: 124: Attempting to create driver...
+2026-11-16T14:20:23.998219Z  INFO fjall::db: 567: Recovering database at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin
+2026-11-16T14:20:24.001312Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/0
+2026-11-16T14:20:24.001692Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/0/v3
+2026-11-16T14:20:24.004144Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/1
+2026-11-16T14:20:24.004353Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/1/v0
+2026-11-16T14:20:24.004951Z  INFO lsm_tree::tree: 934: Recovering LSM-tree at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/2
+2026-11-16T14:20:24.005172Z  INFO lsm_tree::version::recovery: 40: Recovering current manifest at /home/tomtom/Documents/GitHub/celebrity_philosophist/.backstitch/index.bin/keyspaces/2/v0
+2026-11-16T14:20:24.020812Z DEBUG backstitch_rust_core::project::project_starter: 149: Created driver. Loading project...
+2026-11-16T14:20:24.021428Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-16T14:20:24.033391Z  INFO backstitch_rust_core::project::driver: 192: Starting server connection with url https://alpha.backstitch.dev/
+2026-11-16T14:20:24.033420Z DEBUG backstitch_rust_core::project::driver: 213: Handshaking with server...
+2026-11-16T14:20:24.524396Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Starting
+2026-11-16T14:20:26.316983Z DEBUG backstitch_rust_core::auth::handshake: 100: Response successfully received.
+2026-11-16T14:20:26.317034Z DEBUG backstitch_rust_core::project::driver: 215: Authenticating user...
+2026-11-16T14:20:26.317052Z DEBUG backstitch_rust_core::project::driver: 195: Starting connection...
+2026-11-16T14:20:26.317078Z DEBUG backstitch_rust_core::project::connection: 225: Handshaking with server...
+2026-11-16T14:20:26.317091Z DEBUG backstitch_rust_core::project::connection: 227: Authenticating user...
+2026-11-16T14:20:26.317100Z DEBUG backstitch_rust_core::project::connection: 243: Starting connection...
+2026-11-16T14:20:27.441359Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-16T14:20:27.746398Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-16T14:20:27.756488Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Connected { peer_info: PeerInfo { peer_id: PeerId("peer-13425239023971284913"), storage_id: Some(StorageId("4bf2fa4f-8559-43eb-bb7b-8d07de5623b0")) } })
+2026-11-16T14:20:27.757169Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-16T14:20:27.951320Z  INFO backstitch_rust_core::project::change_ingester: 170: Can't get changes; nothing checked out!
+2026-11-16T14:20:27.951421Z  INFO handle_event{local_peer_id=peer-12794902233057636780}: samod_core::actors::hub::state: 407: stopping hub event loop
+2026-11-16T14:20:27.951614Z ERROR backstitch_rust_core::project::project_starter: 62: error starting project: we couldn't find a document of the given ID on your computer or on the provided server
+2026-11-16T14:20:27.951650Z DEBUG backstitch_rust_core::project::connection: 291: Dialer event: Some(Disconnected { reason: "Dialer DialerId(0) connection removed" })
+2026-11-16T14:20:27.951672Z DEBUG backstitch_rust_core::project::connection: 270: Closing handle...
+2026-11-16T14:20:27.957591Z  INFO backstitch_rust_core::project::project_base: 216: START STATUS CHANGED Failed("we couldn't find a document of the given ID on your computer or on the provided server")
+2026-11-16T14:31:44.610856Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T14:31:44.610872Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T14:31:44.621767Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T14:33:11.361579Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T14:33:11.361591Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T14:33:11.373108Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:01:56.478855Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:01:56.478871Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:01:56.490167Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:05:06.297919Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:05:06.297929Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:05:06.309052Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:06:55.831446Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:06:55.831467Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:06:55.842583Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:07:19.257411Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-16T15:07:19.257560Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T15:07:32.087877Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:07:32.087889Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:07:32.098883Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:07:41.552494Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-16T15:07:41.552639Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T15:07:46.716306Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:07:46.716325Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:07:46.727539Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:08:09.218886Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:08:09.218907Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:08:09.230343Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:09:31.803769Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-16T15:09:31.803928Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T15:10:53.166865Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:10:53.166880Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:10:53.178149Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:11:00.171758Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-16T15:11:00.171931Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T15:11:07.560668Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:11:07.560686Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:11:07.571473Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:11:49.373368Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-16T15:11:49.373591Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T15:12:23.574901Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:12:23.574913Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:12:23.585434Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:13:36.041499Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-16T15:13:36.041669Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T15:14:35.198884Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:14:35.198900Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:14:35.210553Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:15:06.311901Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-16T15:15:06.312066Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T15:17:33.861913Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:17:33.861924Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:17:33.873501Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:17:38.613377Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-16T15:17:38.613487Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T15:18:25.189405Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:18:25.189414Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:18:25.200053Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:18:37.890051Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-16T15:18:37.890178Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T15:21:36.747745Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:21:36.747760Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:21:36.758035Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor
+2026-11-16T15:21:52.298410Z  INFO backstitch_rust_core::interop::extension: 52: ** on_level_deinit: Editor
+2026-11-16T15:21:52.298601Z  INFO backstitch_rust_core::interop::extension: 70: ** on_level_deinit: Scene
+2026-11-16T15:22:46.344699Z  INFO backstitch_rust_core::helpers::tracing: 98: Tracing subscriber initialized
+2026-11-16T15:22:46.344710Z  INFO backstitch_rust_core::interop::extension: 29: ** on_level_init: Scene
+2026-11-16T15:22:46.355654Z  INFO backstitch_rust_core::interop::extension: 46: ** on_level_init: Editor

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bqh2np0l868vk"]
+
+[ext_resource type="Script" uid="uid://c4wjhrbxt2r0n" path="res://scenes/level_card.gd" id="1_dw25j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_31dxg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eqlck"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3tenh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_85thk"]
+
+[node name="LevelCard" type="Control" unique_id=1698729728]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 720.0
+script = ExtResource("1_dw25j")
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=643954915]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NameLabel" type="Label" parent="." unique_id=1885535397]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -167.0
+offset_right = 98.0
+offset_bottom = -69.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="DifficultyLabel" type="Label" parent="." unique_id=79975360]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -105.0
+offset_top = -44.0
+offset_right = 105.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="LockOverlay" type="ColorRect" parent="." unique_id=54614264]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.0627451, 0.0627451, 0.45882353)
+
+[node name="Button" type="Button" parent="." unique_id=52644682]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_31dxg")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_eqlck")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3tenh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_85thk")
+metadata/_edit_lock_ = true
