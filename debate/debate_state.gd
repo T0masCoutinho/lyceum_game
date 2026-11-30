@@ -11,6 +11,8 @@ var player_combo: int = 0
 var opponent_combo: int = 0
 var opponent_tick: int = 0                       # advances once per round, for PATTERN
 var last_player_play: DebateArgument = null
+var repeat_type: int = -1
+var repeat_count: int = 0
 
 
 func _init(p_opponent: Debater) -> void:
@@ -19,7 +21,8 @@ func _init(p_opponent: Debater) -> void:
 
 ## The opponent's counter to the argument the player just played (exchange 1).
 func opponent_counter(player_card: DebateArgument) -> DebateArgument:
-	return DebaterAI.pick_argument(opponent, opponent_tick, player_card)
+	_track_repeat(player_card)
+	return DebaterAI.pick_argument(opponent, opponent_tick, player_card, repeat_count)
 
 
 ## The opponent's opening argument (exchange 2). Passes the player's last play,
@@ -50,6 +53,9 @@ func resolve_round(player_card: DebateArgument, opponent_card: DebateArgument) -
 func reset_combos() -> void:
 	player_combo = 0
 	opponent_combo = 0
+	repeat_type = -1
+	repeat_count = 0
+	opponent_tick = 0
 	combo_changed.emit(player_combo, opponent_combo)
 
 
@@ -58,3 +64,11 @@ func _check_break() -> void:
 		point_won.emit(true)
 	elif opponent_combo >= opponent.break_threshold:
 		point_won.emit(false)
+		
+		
+func _track_repeat(card: DebateArgument) -> void:
+	if card.arg_type == repeat_type:
+		repeat_count += 1
+	else:
+		repeat_type = card.arg_type
+		repeat_count = 1

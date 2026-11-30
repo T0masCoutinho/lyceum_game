@@ -1,9 +1,16 @@
 class_name DebaterAI
 extends RefCounted
 
-static func pick_argument(debater: Debater, tick: int, player_play: DebateArgument ) -> DebateArgument:
+static func pick_argument(debater: Debater, tick: int, player_play: DebateArgument, repeat_count: int = 0) -> DebateArgument:
 	if debater.pool.is_empty():
 		return null
+	if player_play != null and repeat_count >= debater.adapt_after and not debater.adapt_pool.is_empty():
+		var chance := minf(debater.adapt_step * (repeat_count - debater.adapt_after + 1), debater.adapt_cap)
+		if randf() < chance:
+			var answers := debater.adapt_pool.filter(func(c: DebateArgument) -> bool:
+				return TypeChart.matchup(c.arg_type, player_play.arg_type) == TypeChart.Result.Win)
+			if not answers.is_empty():
+				return answers.pick_random()
 	match debater.strategy:
 		Debater.DebateStrat.PATTERN:
 			return debater.pool[tick % debater.pool.size()]

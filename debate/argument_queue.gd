@@ -8,6 +8,8 @@ var pending_hands: Array = []
 # guarda as variantes ainda disponíveis em cada categoria
 var remaining_variants: Dictionary = {}
 
+# penalty para repetir categoria de argument
+@export var repeat_penalty: float = 0.1   
 
 func _init() -> void:
 	for arg_type in ArgumentGenerator.get_types():
@@ -19,21 +21,31 @@ func _init() -> void:
 
 # cria uma mão com exatamente 3 categorias diferentes
 func queue_next_hand() -> void:
-	var categories := ArgumentGenerator.get_types()
-
-	# mix das quatro categorias
-	categories.shuffle()
-
+	var types := ArgumentGenerator.get_types()
 	var new_hand: Array[DebateArgument] = []
+	var copies := {}   # type -> how many are already in this hand
 
-	# selecionar apenas três categorias:
 	for i in range(3):
-		var arg_type: int = categories[i]
+		# weight each type: penalty ^ copies already drawn
+		var weights: Array[float] = []
+		var total := 0.0
+		for t in types:
+			var w := pow(repeat_penalty, copies.get(t, 0))
+			weights.append(w)
+			total += w
 
-		var argument := _draw_from_category(arg_type)
+		var roll := randf() * total
+		var chosen: int = types[types.size() - 1]
+		for j in types.size():
+			roll -= weights[j]
+			if roll <= 0.0:
+				chosen = types[j]
+				break
 
+		var argument := _draw_from_category(chosen)
 		if argument != null:
 			new_hand.append(argument)
+			copies[chosen] = copies.get(chosen, 0) + 1
 
 	pending_hands.append(new_hand)
 

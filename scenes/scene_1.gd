@@ -183,14 +183,19 @@ func _ready() -> void:
 
 	# Primeiro criar o estado do debate.
 	state = DebateState.new(
-		preload("res://debate/data/opponents/testDebater.tres")
+		preload("res://debate/data/opponents/level_1.tres")
 	)
 
 	# Criar uma cópia do adversário para não alterar o recurso original.
 	state.opponent = state.opponent.duplicate(true)
 
 	# Substituir os argumentos antigos pelos templates.
-	state.opponent.pool = ArgumentGenerator.create_all()
+	state.opponent.pool = ArgumentGenerator.create_ordered([
+		TypeChart.Type.LOGIC,
+		TypeChart.Type.RELIGION,
+		TypeChart.Type.ETHICS,
+		TypeChart.Type.SOCIETY,
+	])
 
 	# Confirmar que o adversário tem argumentos.
 	assert(
@@ -498,10 +503,8 @@ func _on_point_won(by_player: bool) -> void:
 #Debug last func.
 
 func _on_tutorial_won() -> void:
-		DialogueManager.show_dialogue_balloon(
-			dialogue_resource,
-			"start"
-		)
+		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+		await DialogueManager.dialogue_ended
 		get_tree().change_scene_to_file("res://scenes/level_selector.tscn")
 		 
 		

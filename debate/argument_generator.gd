@@ -98,3 +98,19 @@ static func create_all() -> Array[DebateArgument]:
 			)
 
 	return arguments
+	
+## Builds a pool from a list of types, in that exact order.
+## Repeated types use successive variants, so [LOGIC, LOGIC] gives both Logic cards.
+static func create_ordered(order: Array) -> Array[DebateArgument]:
+	var result: Array[DebateArgument] = []
+	var used := {}   # type -> how many variants already taken
+
+	for t in order:
+		var templates := get_templates(t)
+		if templates.is_empty():
+			continue
+		var n: int = used.get(t, 0)
+		result.append(create_argument(t, n % templates.size()))
+		used[t] = n + 1
+
+	return result
