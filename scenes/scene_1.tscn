@@ -136,6 +136,12 @@ visible = false
 [node name="argument_3" parent="HUDlayer" index="3" unique_id=1296925571]
 visible = false
 
+[node name="opponent_card" parent="HUDlayer" index="4" unique_id=438593848]
+offset_left = 281.0
+offset_top = 240.0
+offset_right = 321.0
+offset_bottom = 280.0
+
 [connection signal="input_event" from="oponent/opponentClickArea" to="." method="_on_opponent_click_area_input_event"]
 [connection signal="gui_input" from="argument_1" to="." method="_on_argument_gui_input" binds= [1]]
 [connection signal="gui_input" from="argument_2" to="." method="_on_argument_gui_input" binds= [2]]

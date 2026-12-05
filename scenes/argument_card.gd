@@ -116,12 +116,6 @@ func _ready() -> void:
 	expanded_panel.gui_input.connect(_on_panel_input)
 
 	button.resized.connect(_layout_small_button)
-	
-	if display_only:
-		button.hide()
-		button.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		expanded_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-
 
 # CORES
 
@@ -629,30 +623,37 @@ func _on_panel_input(event: InputEvent) -> void:
 
 # HANDLERS DAS CARDS DO OPPONENT
 
-func show_static(center: Vector2) -> void:
-	expanded = true
-	expanded_panel.visible = true
-	expanded_panel.modulate.a = 0.0
+#func show_static(center: Vector2) -> void:
+	#expanded = true
+	#expanded_panel.visible = true
+	#expanded_panel.modulate.a = 0.0
+#
+	#await get_tree().process_frame   # let the layout settle
+	#if not is_inside_tree():
+		#return
+#
+	#expanded_panel.reset_size()
+	#var viewport_size := get_viewport_rect().size
+	#var pos := center - expanded_panel.size / 2.0
+	#pos.x = clampf(pos.x, screen_padding, maxf(screen_padding, viewport_size.x - expanded_panel.size.x - screen_padding))
+	#pos.y = clampf(pos.y, screen_padding, maxf(screen_padding, viewport_size.y - expanded_panel.size.y - screen_padding))
+	#expanded_panel.global_position = pos
+#
+	#if active_tween:
+		#active_tween.kill()
+	#active_tween = create_tween()
+	#active_tween.tween_property(expanded_panel, "modulate:a", 1.0, 0.2)
+#
+#
+#func hide_static() -> void:
+	#reset_view()
+	
+func show_bubble() -> void:
+	visible = true
 
-	await get_tree().process_frame   # let the layout settle
-	if not is_inside_tree():
-		return
-
-	expanded_panel.reset_size()
-	var viewport_size := get_viewport_rect().size
-	var pos := center - expanded_panel.size / 2.0
-	pos.x = clampf(pos.x, screen_padding, maxf(screen_padding, viewport_size.x - expanded_panel.size.x - screen_padding))
-	pos.y = clampf(pos.y, screen_padding, maxf(screen_padding, viewport_size.y - expanded_panel.size.y - screen_padding))
-	expanded_panel.global_position = pos
-
-	if active_tween:
-		active_tween.kill()
-	active_tween = create_tween()
-	active_tween.tween_property(expanded_panel, "modulate:a", 1.0, 0.2)
-
-
-func hide_static() -> void:
+func hide_bubble() -> void:
 	reset_view()
+	visible = false
 
 # RESET
 

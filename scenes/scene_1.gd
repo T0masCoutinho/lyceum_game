@@ -161,7 +161,7 @@ func _resize_chart_overlay() -> void:
 	
 	# HELPER FUNC PARA POSICIONAR O CARD DO OPPONENT
 func OPPONENT_CARD_POS() -> Vector2:
-	return get_viewport_rect().size * Vector2(0.7, 0.35)   # tune to sit by the opponent
+	return get_viewport_rect().size * Vector2(0.7, 0.3)   # tune to sit by the opponent
 # =========================
 # READY
 # =========================
@@ -296,7 +296,7 @@ func _on_submit_button_pressed() -> void:
 			opponent_log.record(counter)
 
 			$HUDlayer/opponent_card.set_argument(counter)
-			$HUDlayer/opponent_card.show_static(OPPONENT_CARD_POS())
+			$HUDlayer/opponent_card.show_bubble()
 
 			state.resolve_round(played, counter)
 
@@ -317,7 +317,7 @@ func _on_submit_button_pressed() -> void:
 			opponent_log.record(counter)
 
 			$HUDlayer/opponent_card.set_argument(counter)
-			$HUDlayer/opponent_card.show_static(OPPONENT_CARD_POS())
+			$HUDlayer/opponent_card.show_bubble()
 
 			state.resolve_round(played, counter)
 
@@ -343,7 +343,7 @@ func _on_chart_button_pressed() -> void:
 
 	if tutorial_step == 3:
 		tutorial_step += 1
-		$HUDlayer/opponent_card.hide_static()
+		$HUDlayer/opponent_card.hide_bubble()
 		state_flag = true
 
 		DialogueManager.show_dialogue_balloon(
@@ -466,7 +466,7 @@ func _start_debate() -> void:
 func _begin_player_argues() -> void:
 	phase = Phase.PLAYER_ARGUES
 
-	$HUDlayer/opponent_card.hide_static()
+	$HUDlayer/opponent_card.hide_bubble()
 
 	_deal_hand()
 
@@ -478,7 +478,7 @@ func _begin_player_counters() -> void:
 	opponent_log.record(opponent_arg)
 
 	$HUDlayer/opponent_card.set_argument(opponent_arg)
-	$HUDlayer/opponent_card.show_static(OPPONENT_CARD_POS())
+	$HUDlayer/opponent_card.show_bubble()
 
 	_deal_hand()
 
