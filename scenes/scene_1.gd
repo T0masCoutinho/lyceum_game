@@ -44,6 +44,10 @@ var opponent_points: int = 0
 var hand: Array[DebateArgument] = []
 var selected_index: int = -1
 var submitting: bool = false
+const CHART_CLOSE_OFFSET := Vector2(-100.0, 65.0)
+
+var showing_argument_dialogue: bool = false
+var tutorial_completion_started: bool = false
 
 
 # COMBO
@@ -132,9 +136,16 @@ func _center_chart_popup() -> void:
 	close_button.size = Vector2(55, 55)
 
 	close_button.position = Vector2(
-		popup_size.x - 150.0,
-		60.0
-	)
+		popup_size.x - close_button.size.x,
+		0.0
+	) + CHART_CLOSE_OFFSET
+
+
+func _on_chart_viewport_resized() -> void:
+	_resize_chart_overlay()
+	_center_chart_popup()
+
+
 func _resize_chart_overlay() -> void:
 	var viewport_size: Vector2 = get_viewport_rect().size
 
@@ -167,12 +178,15 @@ func OPPONENT_CARD_POS() -> Vector2:
 # =========================
 
 func _ready() -> void:
+	MusicManager.play_battle()
 	#chart
-	get_viewport().size_changed.connect(_resize_chart_overlay)
+	get_viewport().size_changed.connect(_on_chart_viewport_resized)
 	assert(chart_overlay != null, "ChartOverlay nao encontrado")
 	assert(close_chart_button != null, "CloseButton nao encontrado")
 	assert(chart_button != null, "ChartButton nao encontrado")
 	chart_overlay.visible = false
+	_resize_chart_overlay()
+	_center_chart_popup()
 
 	if not chart_button.pressed.is_connected(_on_chart_button_pressed):
 		chart_button.pressed.connect(_on_chart_button_pressed)
@@ -241,6 +255,10 @@ func _ready() -> void:
 # =========================
 
 func _on_dialogue_ended(resource: DialogueResource) -> void:
+	# As falas dinamicas dos argumentos nao avancam o tutorial.
+	if showing_argument_dialogue:
+		return
+
 	if tutorial_step == 0:
 		$DebateBackground.visible = true
 		$player.visible = true
@@ -274,6 +292,16 @@ func _on_argument_gui_input(
 
 # SUBMIT ARGUMENT
 
+# Apresenta o argumento no CustomBalloon e espera pelo jogador.
+func _show_debate_argument(speaker: String, argument: DebateArgument) -> void:
+	if argument == null:
+		return
+
+	showing_argument_dialogue = true
+	await ArgumentDialogue.show_argument(speaker, argument)
+	showing_argument_dialogue = false
+
+
 func _on_submit_button_pressed() -> void:
 	if submitting:
 		return
@@ -291,12 +319,15 @@ func _on_submit_button_pressed() -> void:
 
 	match phase:
 		Phase.TUTORIAL:
-			var counter := state.opponent_counter(played)
+			# Primeiro o jogador fala, depois o adversario responde.
+			await _show_debate_argument("Atlas", played)
 
+			var counter: DebateArgument = state.opponent_counter(played)
 			opponent_log.record(counter)
 
 			$HUDlayer/opponent_card.set_argument(counter)
 			$HUDlayer/opponent_card.show_bubble()
+			await _show_debate_argument("Phoenix", counter)
 
 			state.resolve_round(played, counter)
 
@@ -312,12 +343,14 @@ func _on_submit_button_pressed() -> void:
 			# A próxima mão será desbloqueada em _deal_hand().
 
 		Phase.PLAYER_ARGUES:
-			var counter := state.opponent_counter(played)
+			await _show_debate_argument("Atlas", played)
 
+			var counter: DebateArgument = state.opponent_counter(played)
 			opponent_log.record(counter)
 
 			$HUDlayer/opponent_card.set_argument(counter)
 			$HUDlayer/opponent_card.show_bubble()
+			await _show_debate_argument("Phoenix", counter)
 
 			state.resolve_round(played, counter)
 
@@ -326,6 +359,8 @@ func _on_submit_button_pressed() -> void:
 			_begin_player_counters()
 
 		Phase.PLAYER_COUNTERS:
+			# O adversario ja falou ao iniciar esta fase.
+			await _show_debate_argument("Atlas", played)
 			state.resolve_round(played, opponent_arg)
 
 			await get_tree().create_timer(2.0).timeout
@@ -480,6 +515,8 @@ func _begin_player_counters() -> void:
 	$HUDlayer/opponent_card.set_argument(opponent_arg)
 	$HUDlayer/opponent_card.show_bubble()
 
+	# O adversario apresenta o argumento antes de mostrar a mao ao jogador.
+	await _show_debate_argument("Phoenix", opponent_arg)
 	_deal_hand()
 
 
@@ -497,7 +534,8 @@ func _on_point_won(by_player: bool) -> void:
 	combo_ui.reset_silently()
 	state.reset_combos()
 	
-	if player_points == 2:
+	if player_points == 2 and not tutorial_completion_started:
+		tutorial_completion_started = true
 		_on_tutorial_won()
 		
 #Debug last func.
@@ -506,7 +544,3 @@ func _on_tutorial_won() -> void:
 		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
 		await DialogueManager.dialogue_ended
 		get_tree().change_scene_to_file("res://scenes/level_selector.tscn")
-		 
-		
-	
-	

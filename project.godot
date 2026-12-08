@@ -24,10 +24,11 @@ config/icon="res://icon.svg"
 
 DialogueManager="*uid://c3rodes2l3gxb"
 GameState="*uid://e34r3eseiqor"
+MusicManager="*uid://cwff3a6pcotr2"
 
 [dialogue_manager]
 
-runtime/balloon_path="res://dialogue_baloon/balloon.tscn"
+runtime/balloon_path="uid://cwyyykarhbmws"
 
 [display]
 

@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://dswdpl4wh6qam"]
+[gd_scene format=3 uid="uid://dkkilk3f7suac"]
 
-[ext_resource type="Script" uid="uid://bgj1nvpfau4e2" path="res://dialogue_baloon/balloon.gd" id="1_36de5"]
+[ext_resource type="Script" uid="uid://b5b53v15s50qq" path="res://dialogue_baloon/balloon.gd" id="1_36de5"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_a8ve6"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
 
