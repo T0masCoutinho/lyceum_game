@@ -1,0 +1,66 @@
+extends Control
+
+@export var levels: Array[LevelData] = []
+@export var card_scene: PackedScene
+
+@onready var view: Control = $Viewport
+@onready var track: Control = $Viewport/Track
+
+var cards: Array[Control] = []
+var index: int = 0
+var tween: Tween
+
+func _ready() -> void:
+	for i in levels.size():
+		var card := card_scene.instantiate()
+		track.add_child(card)
+		card.set_data(levels[i], i > GameState.levels_unlocked)
+		card.chosen.connect(_on_level_chosen)
+		cards.append(card)
+
+	view.resized.connect(_layout)
+	$LeftButton.pressed.connect(func() -> void: _go_to(index - 1))
+	$RightButton.pressed.connect(func() -> void: _go_to(index + 1))
+	_layout()
+
+const CARD_SIZE := Vector2(480, 560)
+
+func _layout() -> void:
+	for i in cards.size():
+		cards[i].size = CARD_SIZE
+		# Each card sits centred inside its own screen-wide slot
+		cards[i].position = Vector2(
+			view.size.x * i + (view.size.x - CARD_SIZE.x) / 2.0,
+			(view.size.y - CARD_SIZE.y) / 2.0
+		)
+	_go_to(index, false)
+
+func _go_to(i: int, animate: bool = true) -> void:
+	index = clampi(i, 0, cards.size() - 1)
+	var target := Vector2(-view.size.x * index, 0.0)
+
+	if tween:
+		tween.kill()
+	if animate:
+		tween = create_tween()
+		tween.tween_property(track, "position", target, 0.35) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	else:
+		track.position = target
+
+	$LeftButton.visible = index > 0
+	$RightButton.visible = index < cards.size() - 1
+	
+	for j in cards.size():
+		cards[j].set_selected(j == index)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_left"):
+		_go_to(index - 1)
+		
+	elif event.is_action_pressed("ui_right"):
+		_go_to(index + 1)
+
+func _on_level_chosen(data: LevelData) -> void:
+	GameState.selected_level = data
+	get_tree().change_scene_to_file(data.scene_path)

@@ -543,3 +543,106 @@ layout_mode = 2
 
 [node name="Author" type="Label" parent="argument_3/ExpandedPanel/Content/VBoxContainer" unique_id=1752137906]
 layout_mode = 2
+
+[node name="opponent_card" type="Control" parent="." unique_id=438593848]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 250.0
+offset_right = 80.0
+offset_bottom = 290.0
+script = ExtResource("4_2xneb")
+logic_balloon = ExtResource("4_bi32e")
+ethics_balloon = ExtResource("5_2xneb")
+religion_balloon = ExtResource("6_p2xhi")
+society_balloon = ExtResource("14_y0xyo")
+logic_expanded = ExtResource("7_65suu")
+ethics_expanded = ExtResource("10_krni8")
+religion_expanded = ExtResource("13_4w6g0")
+society_expanded = ExtResource("16_4p2j2")
+logic_icon = ExtResource("5_os48y")
+ethics_icon = ExtResource("7_yl3lb")
+religion_icon = ExtResource("5_gfry1")
+society_icon = ExtResource("14_1fyom")
+display_only = true
+
+[node name="TextureButton" type="TextureButton" parent="opponent_card" unique_id=517099572]
+layout_mode = 0
+offset_right = 112.0
+offset_bottom = 72.0
+texture_normal = ExtResource("4_bi32e")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Icon" type="TextureRect" parent="opponent_card/TextureButton" unique_id=1964141725]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 38.0
+offset_bottom = 37.0
+texture = ExtResource("5_os48y")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="opponent_card/TextureButton" unique_id=198774821]
+layout_mode = 0
+offset_right = 89.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.42745098, 0.36078432, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("6_yl3lb")
+theme_override_font_sizes/font_size = 20
+text = "Logic"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ExpandedPanel" type="PanelContainer" parent="opponent_card" unique_id=1131434630]
+layout_mode = 0
+offset_left = -28.0
+offset_top = -104.0
+offset_right = 1263.0
+offset_bottom = 41.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_q2cco")
+
+[node name="Content" type="MarginContainer" parent="opponent_card/ExpandedPanel" unique_id=917936610]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="opponent_card/ExpandedPanel/Content" unique_id=1634756843]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="opponent_card/ExpandedPanel/Content/VBoxContainer" unique_id=1150121386]
+layout_mode = 2
+
+[node name="HeaderIcon" type="TextureRect" parent="opponent_card/ExpandedPanel/Content/VBoxContainer/Header" unique_id=1080745889]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("5_os48y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Category" type="Label" parent="opponent_card/ExpandedPanel/Content/VBoxContainer/Header" unique_id=504043858]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38431373, 0.3137255, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("6_yl3lb")
+text = "Logic"
+
+[node name="ArgumentTitle" type="Label" parent="opponent_card/ExpandedPanel/Content/VBoxContainer" unique_id=1995423465]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38431373, 0.3137255, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("8_4w6g0")
+text = "Title"
+
+[node name="Description" type="Label" parent="opponent_card/ExpandedPanel/Content/VBoxContainer" unique_id=1648386614]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38431373, 0.3137255, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("9_1fyom")
+text = "Lorem ipsum dolor sit amet, 
+consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. "
+
+[node name="Author" type="Label" parent="opponent_card/ExpandedPanel/Content/VBoxContainer" unique_id=900616516]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38431373, 0.3137255, 0.03529412, 1)
+theme_override_font_sizes/font_size = 10
+text = "José"

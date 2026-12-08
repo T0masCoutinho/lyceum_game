@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://c1bojlt4m8j07"]
+
+[ext_resource type="Resource" uid="uid://bjilqm7p8ngdf" path="res://debate/data/opponents/testDebater.tres" id="1_wi506"]
+[ext_resource type="Texture2D" uid="uid://b4m2b0u8bww7a" path="res://characters/Character2Shadow.png" id="2_vx3jj"]
+[ext_resource type="Script" uid="uid://bdp64s4uqv8tk" path="res://debate/level_data.gd" id="3_w7m5u"]
+
+[resource]
+script = ExtResource("3_w7m5u")
+display_name = "LEVEL 1"
+portrait = ExtResource("2_vx3jj")
+scene_path = "uid://blxbs3uu4adtm"
+opponent = ExtResource("1_wi506")
+metadata/_custom_type_script = "uid://bdp64s4uqv8tk"

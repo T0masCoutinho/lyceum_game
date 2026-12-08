@@ -51,6 +51,9 @@ signal argument_submitted
 @onready var body_box: VBoxContainer = $ExpandedPanel/Content/VBoxContainer
 @onready var header: HBoxContainer = $ExpandedPanel/Content/VBoxContainer/Header
 
+# Para o Opponent
+@export var display_only: bool = false
+
 @onready var header_icon: TextureRect = (
 	$ExpandedPanel/Content/VBoxContainer/Header/HeaderIcon
 )
@@ -113,7 +116,6 @@ func _ready() -> void:
 	expanded_panel.gui_input.connect(_on_panel_input)
 
 	button.resized.connect(_layout_small_button)
-
 
 # CORES
 
@@ -517,6 +519,8 @@ func _position_expanded_panel() -> void:
 
 
 func _show_panel() -> void:
+	if display_only:
+		return
 	hover_version += 1
 
 	if expanded:
@@ -556,6 +560,8 @@ func _cancel_hide() -> void:
 # HOVER / FECHAR
 
 func _schedule_hide() -> void:
+	if display_only:
+		return
 	hover_version += 1
 	var version := hover_version
 
@@ -606,6 +612,8 @@ func _hide_panel() -> void:
 # CLICAR PARA SUBMETER
 
 func _on_panel_input(event: InputEvent) -> void:
+	if display_only:
+		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			expanded_panel.accept_event()
@@ -613,6 +621,39 @@ func _on_panel_input(event: InputEvent) -> void:
 			if current_argument != null:
 				argument_submitted.emit()
 
+# HANDLERS DAS CARDS DO OPPONENT
+
+#func show_static(center: Vector2) -> void:
+	#expanded = true
+	#expanded_panel.visible = true
+	#expanded_panel.modulate.a = 0.0
+#
+	#await get_tree().process_frame   # let the layout settle
+	#if not is_inside_tree():
+		#return
+#
+	#expanded_panel.reset_size()
+	#var viewport_size := get_viewport_rect().size
+	#var pos := center - expanded_panel.size / 2.0
+	#pos.x = clampf(pos.x, screen_padding, maxf(screen_padding, viewport_size.x - expanded_panel.size.x - screen_padding))
+	#pos.y = clampf(pos.y, screen_padding, maxf(screen_padding, viewport_size.y - expanded_panel.size.y - screen_padding))
+	#expanded_panel.global_position = pos
+#
+	#if active_tween:
+		#active_tween.kill()
+	#active_tween = create_tween()
+	#active_tween.tween_property(expanded_panel, "modulate:a", 1.0, 0.2)
+#
+#
+#func hide_static() -> void:
+	#reset_view()
+	
+func show_bubble() -> void:
+	visible = true
+
+func hide_bubble() -> void:
+	reset_view()
+	visible = false
 
 # RESET
 

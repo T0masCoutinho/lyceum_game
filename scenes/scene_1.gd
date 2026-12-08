@@ -10,12 +10,11 @@ var dialogue_resource = preload("res://dialogue/scene_1.dialogue")
 
 # chart
 @onready var chart_button: TextureButton = $HUDlayer/HUDcontainer/ChartButton
-@onready var chart_overlay: Control = _find_chart_overlay()
-@onready var chart_popup: Control = _find_chart_popup()
-@onready var close_chart_button: BaseButton = _find_chart_close_button()
-@onready var chart_dim: ColorRect = _find_chart_dim()
+@onready var chart_overlay: Control = $HUDlayer/HUDcontainer/ChartOverlay
+@onready var close_chart_button: Button = $HUDlayer/HUDcontainer/ChartOverlay/ChartPopup/CloseButton
+@onready var chart_popup: Control = $HUDlayer/HUDcontainer/ChartOverlay/ChartPopup
+@onready var chart_texture: TextureRect = $HUDlayer/HUDcontainer/ChartOverlay/ChartPopup/ChartTexture
 
-const CHART_CLOSE_OFFSET := Vector2(-100.0, 65.0)
 # arguments
 var argument_queue: ArgumentQueue = ArgumentQueue.new()
 var selected_argument: int = -1
@@ -24,7 +23,7 @@ var state_flag: bool = false
 enum Phase { TUTORIAL, PLAYER_ARGUES, PLAYER_COUNTERS }
 
 var phase: Phase = Phase.TUTORIAL
-var opponent_card: DebateArgument = null
+var opponent_arg: DebateArgument = null
 
 # Debate variables
 var state: DebateState
@@ -45,12 +44,13 @@ var opponent_points: int = 0
 var hand: Array[DebateArgument] = []
 var selected_index: int = -1
 var submitting: bool = false
+const CHART_CLOSE_OFFSET := Vector2(-100.0, 65.0)
+
 var showing_argument_dialogue: bool = false
+var tutorial_completion_started: bool = false
 
 
-# =========================
 # COMBO
-# =========================
 
 func _on_combo_changed(player_combo: int, opponent_combo: int) -> void:
 	print("combo  player ", player_combo, "  opponent ", opponent_combo) # To see current combos in the terminal
@@ -74,11 +74,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				combo_ui.update_combo(0)
 
 
-# =========================
 # ARGUMENT CARDS
-# =========================
 
-# Clicar no painel expandido submete o argumento.
+# Clicar no painel expandido submete o argumento
 func _on_argument_card_submitted(index: int) -> void:
 	if submitting:
 		return
@@ -94,8 +92,87 @@ func _on_argument_card_submitted(index: int) -> void:
 
 	selected_index = index
 	_on_submit_button_pressed()
+	
+func _center_chart_popup() -> void:
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+
+	# Tamanho máximo do popup em relação ao ecrã
+	var max_size := viewport_size * Vector2(0.65, 0.85)
+
+	# Tamanho original da textura
+	var texture_size := chart_texture.texture.get_size()
+
+	# Ajustar sem distorcer a imagem
+	var scale_factor: float = minf(
+		max_size.x / texture_size.x,
+		max_size.y / texture_size.y
+	)
+
+	var popup_size := texture_size * scale_factor
+
+	# Ignorar os offsets e anchors anteriores
+	chart_popup.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	chart_popup.position = Vector2.ZERO
+	chart_popup.scale = Vector2.ONE
+
+	# Aplicar tamanho calculado
+	chart_popup.size = popup_size
+
+	# Fazer a textura preencher o popup
+	chart_texture.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
+
+	chart_texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	chart_texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+
+	# Centrar no ecrã
+	chart_popup.position = (viewport_size - popup_size) / 2.0
+	
+	var close_button: Button = chart_popup.get_node("CloseButton")
+
+	close_button.custom_minimum_size = Vector2.ZERO
+	close_button.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	close_button.size = Vector2(55, 55)
+
+	close_button.position = Vector2(
+		popup_size.x - close_button.size.x,
+		0.0
+	) + CHART_CLOSE_OFFSET
 
 
+func _on_chart_viewport_resized() -> void:
+	_resize_chart_overlay()
+	_center_chart_popup()
+
+
+func _resize_chart_overlay() -> void:
+	var viewport_size: Vector2 = get_viewport_rect().size
+
+	chart_overlay.top_level = true
+	chart_overlay.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	chart_overlay.position = Vector2.ZERO
+	chart_overlay.scale = Vector2.ONE
+	chart_overlay.size = viewport_size
+
+	var dim: ColorRect = chart_overlay.get_node("dim")
+
+	dim.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
+	
+	
+
+	# Estender ligeiramente para além dos limites
+	# para eliminar eventuais margens
+	dim.offset_top = -10.0
+	dim.offset_left = -10.0
+	dim.offset_right = 10.0
+	dim.offset_bottom = 10.0
+	
+	# HELPER FUNC PARA POSICIONAR O CARD DO OPPONENT
+func OPPONENT_CARD_POS() -> Vector2:
+	return get_viewport_rect().size * Vector2(0.7, 0.3)   # tune to sit by the opponent
 # =========================
 # READY
 # =========================
@@ -103,31 +180,36 @@ func _on_argument_card_submitted(index: int) -> void:
 func _ready() -> void:
 	MusicManager.play_battle()
 	#chart
-	if chart_overlay == null or chart_popup == null or chart_dim == null:
-		push_error("Chart incompleto: confirmar ChartOverlay/ChartPopup/dim no HUDlayer.")
-		if chart_button != null:
-			chart_button.disabled = true
-	else:
-		chart_overlay.visible = false
-		_setup_chart_layout()
-		get_viewport().size_changed.connect(_setup_chart_layout)
-		if chart_button != null and not chart_button.pressed.is_connected(_on_chart_button_pressed):
-			chart_button.pressed.connect(_on_chart_button_pressed)
-		if close_chart_button != null and not close_chart_button.pressed.is_connected(_on_chart_exit_pressed):
-			close_chart_button.pressed.connect(_on_chart_exit_pressed)
+	get_viewport().size_changed.connect(_on_chart_viewport_resized)
+	assert(chart_overlay != null, "ChartOverlay nao encontrado")
+	assert(close_chart_button != null, "CloseButton nao encontrado")
+	assert(chart_button != null, "ChartButton nao encontrado")
+	chart_overlay.visible = false
+	_resize_chart_overlay()
+	_center_chart_popup()
+
+	if not chart_button.pressed.is_connected(_on_chart_button_pressed):
+		chart_button.pressed.connect(_on_chart_button_pressed)
+	if not close_chart_button.pressed.is_connected(_on_chart_exit_pressed):
+		close_chart_button.pressed.connect(_on_chart_exit_pressed)
 
 	assert(library != null, "Assign the library in the inspector")
 
 	# Primeiro criar o estado do debate.
 	state = DebateState.new(
-		preload("res://debate/data/opponents/testDebater.tres")
+		preload("res://debate/data/opponents/level_1.tres")
 	)
 
 	# Criar uma cópia do adversário para não alterar o recurso original.
 	state.opponent = state.opponent.duplicate(true)
 
 	# Substituir os argumentos antigos pelos templates.
-	state.opponent.pool = ArgumentGenerator.create_all()
+	state.opponent.pool = ArgumentGenerator.create_ordered([
+		TypeChart.Type.LOGIC,
+		TypeChart.Type.RELIGION,
+		TypeChart.Type.ETHICS,
+		TypeChart.Type.SOCIETY,
+	])
 
 	# Confirmar que o adversário tem argumentos.
 	assert(
@@ -200,7 +282,7 @@ func _on_dialogue_ended(resource: DialogueResource) -> void:
 
 
 # Mantida para não quebrar ligações antigas.
-# Recomenda-se desligar os sinais antigos no editor.
+# Recomenda-se desligar os sinais antigos no editor
 func _on_argument_gui_input(
 	event: InputEvent,
 	argument_id: int
@@ -208,9 +290,7 @@ func _on_argument_gui_input(
 	pass
 
 
-# =========================
 # SUBMIT ARGUMENT
-# =========================
 
 # Apresenta o argumento no CustomBalloon e espera pelo jogador.
 func _show_debate_argument(speaker: String, argument: DebateArgument) -> void:
@@ -230,8 +310,11 @@ func _on_submit_button_pressed() -> void:
 		return
 
 	submitting = true
-	var played: DebateArgument = hand[selected_index]
+
+	var played := hand[selected_index]
+
 	_hide_hand()
+
 	$HUDlayer/HUDcontainer/SubmitButton.hide()
 
 	match phase:
@@ -241,50 +324,63 @@ func _on_submit_button_pressed() -> void:
 
 			var counter: DebateArgument = state.opponent_counter(played)
 			opponent_log.record(counter)
-			$counterArgument/Label.text = counter.content
-			$counterArgument.visible = true
+
+			$HUDlayer/opponent_card.set_argument(counter)
+			$HUDlayer/opponent_card.show_bubble()
 			await _show_debate_argument("Phoenix", counter)
 
 			state.resolve_round(played, counter)
-			DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+
+			DialogueManager.show_dialogue_balloon(
+				dialogue_resource,
+				"start"
+			)
+
 			$HUDlayer/HUDcontainer/ChartButton.visible = true
+
 			tutorial_step += 1
+
+			# A próxima mão será desbloqueada em _deal_hand().
 
 		Phase.PLAYER_ARGUES:
 			await _show_debate_argument("Atlas", played)
 
 			var counter: DebateArgument = state.opponent_counter(played)
 			opponent_log.record(counter)
-			$counterArgument/Label.text = counter.content
-			$counterArgument.visible = true
+
+			$HUDlayer/opponent_card.set_argument(counter)
+			$HUDlayer/opponent_card.show_bubble()
 			await _show_debate_argument("Phoenix", counter)
 
 			state.resolve_round(played, counter)
+
 			await get_tree().create_timer(2.0).timeout
+
 			_begin_player_counters()
 
 		Phase.PLAYER_COUNTERS:
 			# O adversario ja falou ao iniciar esta fase.
 			await _show_debate_argument("Atlas", played)
-			state.resolve_round(played, opponent_card)
+			state.resolve_round(played, opponent_arg)
+
 			await get_tree().create_timer(2.0).timeout
+
 			_begin_player_argues()
 
 
-# =========================
 # CHART
-# =========================
 
 func _on_chart_button_pressed() -> void:
-	if chart_overlay == null or chart_popup == null:
-		return
-	_setup_chart_layout()
-	chart_overlay.visible = true
+	_resize_chart_overlay()
+
+	chart_overlay.show()
+	_center_chart_popup()
 
 	if tutorial_step == 3:
 		tutorial_step += 1
-		$counterArgument.visible = false
+		$HUDlayer/opponent_card.hide_bubble()
 		state_flag = true
+
 		DialogueManager.show_dialogue_balloon(
 			dialogue_resource,
 			"start"
@@ -292,8 +388,6 @@ func _on_chart_button_pressed() -> void:
 
 
 func _on_chart_exit_pressed() -> void:
-	if chart_overlay == null:
-		return
 	chart_overlay.visible = false
 
 	if tutorial_step == 4:
@@ -307,16 +401,13 @@ func _on_chart_exit_pressed() -> void:
 func _on_chart_overlay_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			if chart_popup == null or chart_overlay == null:
-				return
-			var popup_rect: Rect2 = chart_popup.get_global_rect()
+			var popup: Control = $HUDlayer/HUDcontainer/ChartOverlay/ChartPopup
+			var popup_rect: Rect2 = popup.get_global_rect()
 
 			if not popup_rect.has_point(chart_overlay.get_global_mouse_position()):
 				_on_chart_exit_pressed()
 
-# =========================
 # OPPONENT INFO
-# =========================
 
 func _on_opponent_click_area_input_event(
 	viewport: Node,
@@ -350,9 +441,7 @@ func _on_exit_info_pressed() -> void:
 		tutorial_step += 1
 
 
-# =========================
 # PROPER DEBATE
-# =========================
 
 #OLD
 
@@ -363,7 +452,7 @@ func _on_exit_info_pressed() -> void:
 #hand[i].content
 #)
 # Só permitir novas submissões depois
-# de preparar completamente a mão.
+# de preparar completamente a mão
 
 func _deal_hand() -> void:
 	# Obter três argumentos preparados pela queue
@@ -412,22 +501,24 @@ func _start_debate() -> void:
 func _begin_player_argues() -> void:
 	phase = Phase.PLAYER_ARGUES
 
-	$counterArgument.visible = false
+	$HUDlayer/opponent_card.hide_bubble()
 
 	_deal_hand()
 
 
 func _begin_player_counters() -> void:
 	phase = Phase.PLAYER_COUNTERS
-	opponent_card = state.opponent_opening()
-	opponent_log.record(opponent_card)
 
-	$counterArgument/Label.text = opponent_card.content
-	$counterArgument.visible = true
+	opponent_arg = state.opponent_opening()
+	opponent_log.record(opponent_arg)
+
+	$HUDlayer/opponent_card.set_argument(opponent_arg)
+	$HUDlayer/opponent_card.show_bubble()
 
 	# O adversario apresenta o argumento antes de mostrar a mao ao jogador.
-	await _show_debate_argument("Phoenix", opponent_card)
+	await _show_debate_argument("Phoenix", opponent_arg)
 	_deal_hand()
+
 
 
 func _on_point_won(by_player: bool) -> void:
@@ -443,76 +534,13 @@ func _on_point_won(by_player: bool) -> void:
 	combo_ui.reset_silently()
 	state.reset_combos()
 	
-	if player_points == 2:
+	if player_points == 2 and not tutorial_completion_started:
+		tutorial_completion_started = true
 		_on_tutorial_won()
 		
 #Debug last func.
 
 func _on_tutorial_won() -> void:
-		DialogueManager.show_dialogue_balloon(
-			dialogue_resource,
-			"start"
-		)
-		get_tree().quit()
-
-
-# Encontrar o ChartOverlay independentemente do pai onde foi colocado.
-func _find_chart_overlay() -> Control:
-	var overlay_node: Control = get_node_or_null("HUDlayer/HUDcontainer/ChartOverlay") as Control
-	if overlay_node == null:
-		overlay_node = get_node_or_null("HUDlayer/ChartOverlay") as Control
-	return overlay_node
-
-
-func _find_chart_popup() -> Control:
-	if chart_overlay == null:
-		return null
-	return chart_overlay.get_node_or_null("ChartPopup") as Control
-
-
-func _find_chart_close_button() -> BaseButton:
-	if chart_popup == null:
-		return null
-	return chart_popup.get_node_or_null("CloseButton") as BaseButton
-
-
-func _find_chart_dim() -> ColorRect:
-	if chart_overlay == null:
-		return null
-	return chart_overlay.get_node_or_null("dim") as ColorRect
-
-
-func _setup_chart_layout() -> void:
-	if chart_overlay == null or chart_popup == null or chart_dim == null:
-		return
-
-	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
-
-	# Top level evita que a posicao/escala do HUDcontainer desloque o overlay.
-	chart_overlay.top_level = true
-	chart_overlay.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	chart_overlay.position = Vector2.ZERO
-	chart_overlay.scale = Vector2.ONE
-	chart_overlay.size = viewport_size
-	chart_overlay.clip_contents = false
-
-	# O blur cobre o viewport inteiro, mantendo o ShaderMaterial existente.
-	chart_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	chart_dim.position = Vector2.ZERO
-	chart_dim.size = viewport_size
-	chart_dim.scale = Vector2.ONE
-
-	# Centrar apenas o popup. Nao alterar o tamanho da textura nem dos botoes.
-	chart_popup.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	chart_popup.scale = Vector2.ONE
-	chart_popup.position = (viewport_size - chart_popup.size) * 0.5
-	
-		# Posicionar o X relativamente ao canto superior direito do chart.
-	close_chart_button.set_anchors_preset(
-		Control.PRESET_TOP_LEFT
-	)
-
-	close_chart_button.position = Vector2(
-		chart_popup.size.x - close_chart_button.size.x,
-		0.0
-	) + CHART_CLOSE_OFFSET
+		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
+		await DialogueManager.dialogue_ended
+		get_tree().change_scene_to_file("res://scenes/level_selector.tscn")

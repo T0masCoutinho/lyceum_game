@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Debater" format=3 uid="uid://dpeqlvc2se1bj"]
+
+[ext_resource type="Script" uid="uid://1orvcnj67038" path="res://debate/argument.gd" id="1_f2aim"]
+[ext_resource type="Script" uid="uid://bvngaoflmn4hl" path="res://debate/opponent_profile.gd" id="2_5p6yd"]
+
+[sub_resource type="Resource" id="Resource_bm3jv"]
+script = ExtResource("1_f2aim")
+arg_name = "Logic"
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_5xnn6"]
+script = ExtResource("1_f2aim")
+arg_name = "Religion"
+arg_type = 1
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_e7bbr"]
+script = ExtResource("1_f2aim")
+arg_name = "Ethics"
+arg_type = 3
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_c5chs"]
+script = ExtResource("1_f2aim")
+arg_name = "Society"
+arg_type = 2
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[resource]
+script = ExtResource("2_5p6yd")
+display_name = "Level1"
+strategy = 0
+break_threshold = 3
+pool = Array[ExtResource("1_f2aim")]([SubResource("Resource_bm3jv"), SubResource("Resource_5xnn6"), SubResource("Resource_e7bbr"), SubResource("Resource_c5chs")])
+metadata/_custom_type_script = "uid://bvngaoflmn4hl"

@@ -113,6 +113,37 @@ visible = false
 [node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="4" unique_id=1022733292]
 visible = false
 
+[node name="InfoLabel" parent="HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop" parent_id_path=PackedInt32Array(1282093035, 2038341887) index="0" unique_id=2037049243]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+
+This man is known to engage sequencially in his debates, cycling through a series of arguments.
+
+"
+autowrap_mode = 3
+
+[node name="argument_1" parent="HUDlayer" index="1" unique_id=133387580]
+visible = false
+
+[node name="argument_2" parent="HUDlayer" index="2" unique_id=928532955]
+visible = false
+
+[node name="argument_3" parent="HUDlayer" index="3" unique_id=1296925571]
+visible = false
+
+[node name="opponent_card" parent="HUDlayer" index="4" unique_id=438593848]
+offset_left = 281.0
+offset_top = 240.0
+offset_right = 321.0
+offset_bottom = 280.0
+
 [node name="PauseMenu" parent="." unique_id=1450560202 instance=ExtResource("7_g2j0d")]
 script = ExtResource("8_p837x")
 
