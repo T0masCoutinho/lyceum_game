@@ -543,8 +543,4 @@ func _on_point_won(by_player: bool) -> void:
 func _on_tutorial_won() -> void:
 		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
 		await DialogueManager.dialogue_ended
-<<<<<<< HEAD
 		get_tree().change_scene_to_file("res://scenes/level_selector.tscn")
-=======
-		get_tree().change_scene_to_file("res://scenes/level_selector.tscn")
->>>>>>> 05665ee9b231c2a98310621c46ffbca4029c445b

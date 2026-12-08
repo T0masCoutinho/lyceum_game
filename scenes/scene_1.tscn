@@ -145,13 +145,10 @@ offset_right = 890.0
 [node name="PauseMenu" parent="." unique_id=1450560202 instance=ExtResource("7_g2j0d")]
 script = ExtResource("8_p837x")
 
-[node name="PauseMenu" parent="." unique_id=1450560202 instance=ExtResource("7_g2j0d")]
+[node name="PauseMenu2" parent="." unique_id=802395910 instance=ExtResource("7_g2j0d")]
 script = ExtResource("8_p837x")
 
 [connection signal="input_event" from="oponent/opponentClickArea" to="." method="_on_opponent_click_area_input_event"]
-[connection signal="gui_input" from="argument_1" to="." method="_on_argument_gui_input" binds= [1]]
-[connection signal="gui_input" from="argument_2" to="." method="_on_argument_gui_input" binds= [2]]
-[connection signal="gui_input" from="argument_3" to="." method="_on_argument_gui_input" binds= [3]]
 [connection signal="pressed" from="HUDlayer/HUDcontainer/SubmitButton" to="." method="_on_submit_button_pressed"]
 [connection signal="pressed" from="HUDlayer/HUDcontainer/ChartButton" to="." method="_on_chart_button_pressed"]
 [connection signal="pressed" from="HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop/ExitInfo" to="." method="_on_exit_info_pressed"]
