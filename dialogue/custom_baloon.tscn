@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cwyyykarhbmws"]
+
+[ext_resource type="Script" uid="uid://cw2vh6rxne7kt" path="res://dialogue/custom_baloon.gd" id="1_qqf85"]
+[ext_resource type="Script" uid="uid://g32um0mltv5d" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd" id="1_v38te"]
+[ext_resource type="Texture2D" uid="uid://xm6ivqffs6qw" path="res://UI/Dialogues/Pilar.png" id="2_otuh1"]
+[ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="2_qqf85"]
+[ext_resource type="FontFile" uid="uid://cxmfn4sgn3uby" path="res://fonts/caesar-dressing/CaesarDressing-Regular.ttf" id="2_x71t7"]
+
+[node name="CustomBaloon" type="CanvasLayer" unique_id=1495847775]
+script = ExtResource("1_qqf85")
+text_margin_bottom = 65
+pillar_texture = ExtResource("2_otuh1")
+
+[node name="Baloon" type="Control" parent="." unique_id=36957963]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DialogueBackground" type="TextureRect" parent="Baloon" unique_id=319176575]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="NamePlate" type="TextureRect" parent="Baloon" unique_id=1590563067]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Baloon" unique_id=1064667331]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 25
+
+[node name="DialogueLabel" type="RichTextLabel" parent="Baloon/MarginContainer" unique_id=394964040]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_x71t7")
+bbcode_enabled = true
+script = ExtResource("1_v38te")
+skip_pause_at_abbreviations = PackedStringArray("Mr", "Mrs", "Ms", "Dr", "etc", "eg", "ex")
+metadata/_custom_type_script = "uid://g32um0mltv5d"
+
+[node name="CenterContainer" type="CenterContainer" parent="Baloon" unique_id=1872914929]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DialogueResponsesMenu" type="Container" parent="Baloon/CenterContainer" unique_id=1334970738]
+layout_mode = 2
+script = ExtResource("2_qqf85")
+metadata/_custom_type_script = "uid://bb52rsfwhkxbn"

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://jymflakhnkm0"
+path="res://.godot/imported/Generic Battle.mp3-9e9a0ada8ad8788bd6aa07e5d7aac9a5.mp3str"
+
+[deps]
+
+source_file="res://sounds/music/Generic Battle.mp3"
+dest_files=["res://.godot/imported/Generic Battle.mp3-9e9a0ada8ad8788bd6aa07e5d7aac9a5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

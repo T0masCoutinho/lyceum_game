@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://cibgounqqgji4"]
+
+[ext_resource type="Shader" uid="uid://bf11rbuts1j0y" path="res://scenes/HUDlayer.gdshader" id="1_avs0h"]
+[ext_resource type="Texture2D" uid="uid://4dhlay77tlbd" path="res://UI/pause_menu/greek_pause_pillar@2x.png" id="1_h5b1d"]
+[ext_resource type="Texture2D" uid="uid://bqpcjva1kahym" path="res://UI/pause_menu/greek_pause_ornament@2x.png" id="2_avs0h"]
+[ext_resource type="Texture2D" uid="uid://bpuv75alq2kns" path="res://UI/pause_menu/Button=resume, State=normal@2x.png" id="3_ar2xs"]
+[ext_resource type="Texture2D" uid="uid://bqr5mn4ei1e3r" path="res://UI/pause_menu/Button=resume, State=hover@2x.png" id="4_jkjer"]
+[ext_resource type="Texture2D" uid="uid://chx6uewwy5w3e" path="res://UI/pause_menu/Button=save_game, State=normal@2x.png" id="5_5gujb"]
+[ext_resource type="Texture2D" uid="uid://cwraw6ww583a" path="res://UI/pause_menu/Button=save_game, State=hover@2x.png" id="6_fy126"]
+[ext_resource type="Texture2D" uid="uid://cer0rnpp5uvkn" path="res://UI/pause_menu/Button=load_game, State=normal@2x.png" id="7_bhxne"]
+[ext_resource type="Texture2D" uid="uid://xfsrbrx8020y" path="res://UI/pause_menu/Button=load_game, State=hover@2x.png" id="8_vlav8"]
+[ext_resource type="Texture2D" uid="uid://crmcwdphnj1qe" path="res://UI/pause_menu/Button=options, State=normal@2x.png" id="9_shxmr"]
+[ext_resource type="Texture2D" uid="uid://cp3hlee23gtad" path="res://UI/pause_menu/Button=options, State=hover@2x.png" id="10_5wegr"]
+[ext_resource type="Texture2D" uid="uid://c75keuhm26o15" path="res://UI/pause_menu/Button=tutorials, State=normal@2x.png" id="11_ns75t"]
+[ext_resource type="Texture2D" uid="uid://huwa3r7ml5ki" path="res://UI/pause_menu/Button=tutorials, State=hover@2x.png" id="12_s8k84"]
+[ext_resource type="Texture2D" uid="uid://wui6xha7r88n" path="res://UI/pause_menu/Button=back_to_main_menu, State=normal@2x.png" id="13_dmw1k"]
+[ext_resource type="Texture2D" uid="uid://crxodiv03wu45" path="res://UI/pause_menu/Button=back_to_main_menu, State=hover@2x.png" id="14_3hsps"]
+[ext_resource type="Texture2D" uid="uid://ybakjyytiu2g" path="res://UI/pause_menu/Button=back_to_desktop, State=normal@2x.png" id="15_vtr1r"]
+[ext_resource type="Texture2D" uid="uid://db1jv04bkt0hv" path="res://UI/pause_menu/Button=back_to_desktop,State=hover@2x.png" id="16_a1ndm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h5b1d"]
+shader = ExtResource("1_avs0h")
+shader_parameter/blur_amount = 1.5
+shader_parameter/darkness = 0.1
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1450560202]
+
+[node name="Overlay" type="Control" parent="." unique_id=290012617]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Overlay" unique_id=1169077817]
+material = SubResource("ShaderMaterial_h5b1d")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.003921569)
+
+[node name="MenuArtwork" type="Control" parent="Overlay" unique_id=1960102886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Pillar" type="TextureRect" parent="Overlay/MenuArtwork" unique_id=610714999]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_h5b1d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ornament" type="TextureRect" parent="Overlay/MenuArtwork" unique_id=933020046]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("2_avs0h")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonsGroup" type="Control" parent="Overlay/MenuArtwork" unique_id=1413766303]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ResumeButton" type="TextureButton" parent="Overlay/MenuArtwork/ButtonsGroup" unique_id=1106132437]
+layout_mode = 0
+offset_right = 758.0
+offset_bottom = 202.0
+texture_normal = ExtResource("3_ar2xs")
+texture_hover = ExtResource("4_jkjer")
+stretch_mode = 0
+
+[node name="SaveButton" type="TextureButton" parent="Overlay/MenuArtwork/ButtonsGroup" unique_id=216599816]
+layout_mode = 0
+offset_right = 766.0
+offset_bottom = 202.0
+texture_normal = ExtResource("5_5gujb")
+texture_hover = ExtResource("6_fy126")
+stretch_mode = 0
+
+[node name="LoadButton" type="TextureButton" parent="Overlay/MenuArtwork/ButtonsGroup" unique_id=1513370706]
+layout_mode = 0
+offset_right = 774.0
+offset_bottom = 204.0
+texture_normal = ExtResource("7_bhxne")
+texture_hover = ExtResource("8_vlav8")
+stretch_mode = 0
+
+[node name="OptionsButton" type="TextureButton" parent="Overlay/MenuArtwork/ButtonsGroup" unique_id=1105796141]
+layout_mode = 0
+offset_right = 782.0
+offset_bottom = 204.0
+texture_normal = ExtResource("9_shxmr")
+texture_hover = ExtResource("10_5wegr")
+stretch_mode = 0
+
+[node name="TutorialsButton" type="TextureButton" parent="Overlay/MenuArtwork/ButtonsGroup" unique_id=589470541]
+layout_mode = 0
+offset_right = 790.0
+offset_bottom = 206.0
+texture_normal = ExtResource("11_ns75t")
+texture_hover = ExtResource("12_s8k84")
+stretch_mode = 0
+
+[node name="MainMenuButton" type="TextureButton" parent="Overlay/MenuArtwork/ButtonsGroup" unique_id=683066209]
+layout_mode = 0
+offset_right = 798.0
+offset_bottom = 206.0
+texture_normal = ExtResource("13_dmw1k")
+texture_hover = ExtResource("14_3hsps")
+stretch_mode = 0
+
+[node name="DesktopButton" type="TextureButton" parent="Overlay/MenuArtwork/ButtonsGroup" unique_id=1245591110]
+layout_mode = 0
+offset_right = 810.0
+offset_bottom = 208.0
+texture_normal = ExtResource("15_vtr1r")
+texture_hover = ExtResource("16_a1ndm")
+stretch_mode = 0

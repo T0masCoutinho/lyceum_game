@@ -1,7 +1,7 @@
 ~ start
 if GameState.first_time
-	Welcome my friend to the world of deabting, the best way of amassing massive ammounts of followers adn popularity in all of Greece!
-	I am Aphidnos, your friendly tutor in this complicated world of reason and eloquence. Here to teach you the ways of the Debate.
+	Welcome my friend to the world of debating, the best way of amassing massive ammounts of followers adn popularity in all of Greece!
+	I am [color=#FF822D]Aphidnos[/color], your friendly tutor in this complicated world of reason and eloquence., your friendly tutor in this complicated world of reason and eloquence. Here to teach you the ways of the Debate.
 	They say experience is the best teacher, so let us be thrusted right into the action!
 	$> GameState.first_time = false
 	$> GameState.introduction = true
