@@ -114,6 +114,7 @@ visible = false
 visible = false
 
 [node name="InfoLabel" parent="HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop" parent_id_path=PackedInt32Array(1282093035, 2038341887) index="0" unique_id=2037049243]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
