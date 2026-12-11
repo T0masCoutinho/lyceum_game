@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://xx8e6acnmenv" path="res://UI/Bubbles/icon-society.png" id="14_1fyom"]
 [ext_resource type="Texture2D" uid="uid://dibfxo8ysrmga" path="res://UI/Bubbles/bubble-society.png" id="14_y0xyo"]
 [ext_resource type="Texture2D" uid="uid://dervu1lhanm06" path="res://UI/Bubbles/society-expanded.png" id="16_4p2j2"]
+[ext_resource type="Script" uid="uid://dhbfafvm46knl" path="res://scenes/point_counter.gd" id="24_lpkq0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_b4srs"]
 shader = ExtResource("4_gmpa5")
@@ -646,3 +647,51 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.38431373, 0.3137255, 0.03529412, 1)
 theme_override_font_sizes/font_size = 10
 text = "José"
+
+[node name="point_counter" type="Control" parent="." unique_id=1560360290]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 220.0
+offset_bottom = 120.0
+grow_horizontal = 2
+script = ExtResource("24_lpkq0")
+
+[node name="background" type="Panel" parent="point_counter" unique_id=662921993]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="divider" type="ColorRect" parent="point_counter" unique_id=336515593]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1.0
+offset_right = 1.0
+offset_bottom = 70.0
+grow_horizontal = 2
+
+[node name="scores" type="HBoxContainer" parent="point_counter" unique_id=1165874879]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 15.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="playerScore" type="Label" parent="point_counter/scores" unique_id=1119969449]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="enemyScore" type="Label" parent="point_counter/scores" unique_id=1149260979]
+layout_mode = 2

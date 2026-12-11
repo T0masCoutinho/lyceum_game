@@ -139,8 +139,13 @@ visible = false
 visible = false
 
 [node name="opponent_card" parent="HUDlayer" index="4" unique_id=438593848]
+visible = false
 offset_left = 850.0
 offset_right = 890.0
+
+[node name="point_counter" parent="HUDlayer" index="5" unique_id=1560360290]
+offset_left = -106.0
+offset_right = 134.0
 
 [node name="PauseMenu" parent="." unique_id=1450560202 instance=ExtResource("7_g2j0d")]
 script = ExtResource("8_p837x")

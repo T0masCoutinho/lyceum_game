@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bdp64s4uqv8tk" path="res://debate/level_data.gd" id="2_tr5s6"]
 [ext_resource type="Resource" uid="uid://c1bojlt4m8j07" path="res://debate/data/levels/level_1.tres" id="3_rqfkl"]
 [ext_resource type="PackedScene" uid="uid://bqh2np0l868vk" path="res://scenes/level_card.tscn" id="4_vj03c"]
-[ext_resource type="VideoStream" uid="uid://bg3t7pvcyetqy" path="res://Video/MainMenu2.ogv" id="5_hjtau"]
+[ext_resource type="VideoStream" uid="uid://bqjv8bag31jxj" path="res://Video/BackgroundOnly.ogv" id="5_hjtau"]
 [ext_resource type="Texture2D" uid="uid://cdadbvmwt5wtf" path="res://icon.svg" id="6_hjtau"]
 
 [node name="LevelSelect" type="Control" unique_id=1686390056]

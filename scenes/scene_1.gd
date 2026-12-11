@@ -7,6 +7,8 @@ var dialogue_resource = preload("res://dialogue/scene_1.dialogue")
 
 
 @onready var combo_ui = $HUDlayer/HUDcontainer/ComboUI
+@onready var point_counter = $HUDlayer/point_counter
+
 
 # chart
 @onready var chart_button: TextureButton = $HUDlayer/HUDcontainer/ChartButton
@@ -32,6 +34,7 @@ var opponent_log := OpponentLog.new()
 # Points Variables
 var player_points: int = 0
 var opponent_points: int = 0
+
 
 @export var library: ArgumentLibrary
 
@@ -526,6 +529,7 @@ func _on_point_won(by_player: bool) -> void:
 		player_points += 1
 	else:
 		opponent_points += 1
+	point_counter.update_points(player_points, opponent_points)
 	print(
 		"Point won by ",
 		"player" if by_player else "opponent"
