@@ -1,4 +1,3 @@
-
 extends Node2D
 
 var tutorial_step: int = 0
@@ -7,6 +6,23 @@ var dialogue_resource = preload("res://dialogue/scene_1.dialogue")
 
 
 @onready var combo_ui = $HUDlayer/HUDcontainer/ComboUI
+
+# Painel de informacao do adversario (o fundo e criado a partir de UI/Oponent-Info.png).
+@onready var opponent_info_overlay: Control = $HUDlayer/HUDcontainer/OpponentInfoOverlay
+var opponent_info_card: TextureRect
+var opponent_info_name: Label
+var opponent_info_description: Label
+var opponent_info_close: Button
+
+const OPPONENT_INFO_TEXTURE := "res://UI/Oponent-Info.png"
+const DEFAULT_OPPONENT_DESCRIPTION := "This man is known to engage sequentially in his debates, cycling through a series of arguments."
+
+# fonts for oponent card
+const OPPONENT_NAME_FONT = preload("res://fonts/caesar-dressing/CaesarDressing-Regular.ttf")
+const OPPONENT_DESCRIPTION_FONT = preload("res://fonts/caesar-dressing/CaesarDressing-Regular.ttf")
+
+@export var opponent_info_offset: Vector2 = Vector2(-150, 0)
+@export var opponent_close_offset: Vector2 = Vector2(-15, 20)
 
 # chart
 @onready var chart_button: TextureButton = $HUDlayer/HUDcontainer/ChartButton
@@ -133,7 +149,8 @@ func _center_chart_popup() -> void:
 
 	close_button.custom_minimum_size = Vector2.ZERO
 	close_button.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	close_button.size = Vector2(55, 55)
+	# Tamanho da área ocupada pelo ecrã mas não necessáriamente o tamanho do texto/botão
+	close_button.size = Vector2(100, 100)
 
 	close_button.position = Vector2(
 		popup_size.x - close_button.size.x,
@@ -202,6 +219,8 @@ func _ready() -> void:
 
 	# Criar uma cópia do adversário para não alterar o recurso original.
 	state.opponent = state.opponent.duplicate(true)
+
+	_setup_opponent_info()
 
 	# Substituir os argumentos antigos pelos templates.
 	state.opponent.pool = ArgumentGenerator.create_ordered([
@@ -409,6 +428,140 @@ func _on_chart_overlay_gui_input(event: InputEvent) -> void:
 
 # OPPONENT INFO
 
+# Monta o card sobre a imagem original, sem alterar os restantes paineis do HUD.
+func _setup_opponent_info() -> void:
+	if opponent_info_overlay == null:
+		push_error("OpponentInfoOverlay nao encontrado.")
+		return
+
+	var texture: Texture2D = load(OPPONENT_INFO_TEXTURE) as Texture2D
+	if texture == null:
+		push_error("Imagem de informacao nao encontrada: " + OPPONENT_INFO_TEXTURE)
+		return
+
+	# O backdrop antigo contem o InfoLabel que cobria a imagem.
+	# Mantemo-lo na cena para nao quebrar as ligacoes existentes.
+	var old_backdrop: Control = opponent_info_overlay.get_node_or_null("backdrop") as Control
+	if old_backdrop != null:
+		old_backdrop.hide()
+
+	opponent_info_overlay.top_level = true
+	opponent_info_overlay.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	opponent_info_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+
+	opponent_info_card = TextureRect.new()
+	opponent_info_card.name = "OpponentInfoCard"
+	opponent_info_card.texture = texture
+	opponent_info_card.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	opponent_info_card.stretch_mode = TextureRect.STRETCH_SCALE
+	opponent_info_card.mouse_filter = Control.MOUSE_FILTER_STOP
+	opponent_info_overlay.add_child(opponent_info_card)
+
+	opponent_info_name = Label.new()
+	opponent_info_name.add_theme_font_override("font", OPPONENT_NAME_FONT)
+	opponent_info_name.name = "OpponentName"
+	opponent_info_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	opponent_info_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	opponent_info_name.add_theme_color_override("font_color", Color("#f5e9bb"))
+	opponent_info_name.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	opponent_info_card.add_child(opponent_info_name)
+
+	opponent_info_description = Label.new()
+	opponent_info_description.add_theme_font_override("font", OPPONENT_DESCRIPTION_FONT)
+	opponent_info_description.name = "OpponentDescription"
+	opponent_info_description.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	opponent_info_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	opponent_info_description.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	opponent_info_description.add_theme_color_override("font_color", Color("#f8f2e3"))
+	opponent_info_card.add_child(opponent_info_description)
+
+	opponent_info_close = Button.new()
+	opponent_info_close.name = "CloseOpponentInfo"
+	opponent_info_close.text = "X"
+	opponent_info_close.flat = true
+	opponent_info_close.focus_mode = Control.FOCUS_NONE
+
+	# Mesma fonte e cor base do nome do adversario.
+	opponent_info_close.add_theme_font_override("font", OPPONENT_NAME_FONT)
+	opponent_info_close.add_theme_color_override("font_color", Color("#F5E9BB"))
+	opponent_info_close.add_theme_color_override("font_hover_color", Color("#FFAB55"))
+	opponent_info_close.add_theme_color_override("font_pressed_color", Color("#B85419"))
+	opponent_info_close.add_theme_color_override("font_hover_pressed_color", Color("#B85419"))
+	opponent_info_close.add_theme_color_override("font_focus_color", Color("#F5E9BB"))
+
+	opponent_info_close.pressed.connect(_on_exit_info_pressed)
+	opponent_info_card.add_child(opponent_info_close)
+
+	# O card acompanha alteracoes na resolucao, tal como o chart.
+	get_viewport().size_changed.connect(_layout_opponent_info)
+	_layout_opponent_info()
+	_refresh_opponent_info()
+	opponent_info_overlay.hide()
+
+
+func _layout_opponent_info() -> void:
+	if opponent_info_card == null:
+		return
+
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	opponent_info_overlay.position = Vector2.ZERO
+	opponent_info_overlay.scale = Vector2.ONE
+	opponent_info_overlay.size = viewport_size
+
+	var texture_size: Vector2 = opponent_info_card.texture.get_size()
+	var scale_factor: float = minf(
+		viewport_size.x * 0.32 / texture_size.x,
+		viewport_size.y * 0.33 / texture_size.y
+	)
+	var card_size: Vector2 = texture_size * scale_factor
+	opponent_info_card.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	var target_position := viewport_size * Vector2(0.72, 0.35)
+
+	opponent_info_card.position = (
+		target_position
+		- card_size * 0.5
+		+ opponent_info_offset
+	)
+	opponent_info_card.size = card_size
+
+	# Posicoes proporcionais a imagem, segundo o design do Figma.
+	opponent_info_name.position = card_size * Vector2(0.10, 0.24)
+	opponent_info_name.size = card_size * Vector2(0.78, 0.22)
+	opponent_info_name.add_theme_font_size_override(
+		"font_size", maxi(18, roundi(card_size.y * 0.125))
+	)
+
+	opponent_info_description.position = card_size * Vector2(0.10, 0.56)
+	opponent_info_description.size = card_size * Vector2(0.79, 0.28)
+	opponent_info_description.add_theme_font_size_override(
+		"font_size", maxi(13, roundi(card_size.y * 0.065))
+	)
+
+	opponent_info_close.position = card_size * Vector2(0.91, 0.055) + opponent_close_offset
+	opponent_info_close.size = Vector2(
+		maxf(28.0, card_size.x * 0.06),
+		maxf(28.0, card_size.y * 0.12)
+	)
+	opponent_info_close.add_theme_font_size_override(
+		"font_size", maxi(24, roundi(card_size.y * 0.15))
+	)
+
+
+func _refresh_opponent_info() -> void:
+	if opponent_info_name == null or opponent_info_description == null:
+		return
+	if state == null or state.opponent == null:
+		return
+
+	var enemy: Debater = state.opponent
+	var enemy_name: String = enemy.display_name.strip_edges()
+	opponent_info_name.text = enemy_name.to_upper() if not enemy_name.is_empty() else "PHOENIX"
+	var details: String = enemy.description.strip_edges()
+	opponent_info_description.text = (
+		details if not details.is_empty() else DEFAULT_OPPONENT_DESCRIPTION
+	)
+
+
 func _on_opponent_click_area_input_event(
 	viewport: Node,
 	event: InputEvent,
@@ -416,28 +569,25 @@ func _on_opponent_click_area_input_event(
 ) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			$HUDlayer/HUDcontainer/OpponentInfoOverlay.visible = (
-				not $HUDlayer/HUDcontainer/OpponentInfoOverlay.visible
-			)
+			_refresh_opponent_info()
+			opponent_info_overlay.visible = not opponent_info_overlay.visible
 
 			if tutorial_step == 5:
 				DialogueManager.show_dialogue_balloon(
 					dialogue_resource,
 					"start"
 				)
-
 				tutorial_step += 1
 
 
 func _on_exit_info_pressed() -> void:
-	$HUDlayer/HUDcontainer/OpponentInfoOverlay.visible = false
+	opponent_info_overlay.visible = false
 
 	if tutorial_step == 6:
 		DialogueManager.show_dialogue_balloon(
 			dialogue_resource,
 			"start"
 		)
-
 		tutorial_step += 1
 
 
