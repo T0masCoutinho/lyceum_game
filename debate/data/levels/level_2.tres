@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://q2rt3tg1xopo"]
+
+[ext_resource type="Script" uid="uid://bdp64s4uqv8tk" path="res://debate/level_data.gd" id="1_5voma"]
+[ext_resource type="Resource" uid="uid://dk6cfhp4qqiqr" path="res://debate/data/opponents/level_2.tres" id="1_46egp"]
+[ext_resource type="Texture2D" uid="uid://b4m2b0u8bww7a" path="res://characters/Character2Shadow.png" id="2_j5d2k"]
+
+[resource]
+script = ExtResource("1_5voma")
+display_name = "Marcus"
+portrait = ExtResource("2_j5d2k")
+scene_path = "uid://ctjwt8of6moc8"
+opponent = ExtResource("1_46egp")
+metadata/_custom_type_script = "uid://bdp64s4uqv8tk"

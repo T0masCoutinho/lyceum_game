@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://ctjwt8of6moc8"]
+
+[ext_resource type="Script" uid="uid://dj6da2iycg411" path="res://scenes/debate.gd" id="1_405ra"]
+[ext_resource type="Resource" uid="uid://bqp4vamn5tlsv" path="res://debate/data/argument_library.tres" id="2_xa7ah"]
+[ext_resource type="Texture2D" uid="uid://cnye3ixr3ss6g" path="res://backgrounds/GameBgWithoutCharacters.png" id="3_gpa6i"]
+[ext_resource type="Texture2D" uid="uid://b4m2b0u8bww7a" path="res://characters/Character2Shadow.png" id="4_ms20q"]
+[ext_resource type="Texture2D" uid="uid://r7qkqv0elmjg" path="res://characters/Character1Shadow.png" id="5_lvt6b"]
+[ext_resource type="PackedScene" uid="uid://bjio08q8k0tn3" path="res://scenes/HUDlayer.tscn" id="6_mc6en"]
+[ext_resource type="PackedScene" uid="uid://cibgounqqgji4" path="res://scenes/pause_menu.tscn" id="7_d4lkv"]
+[ext_resource type="Script" uid="uid://c3ri7xw842syp" path="res://scenes/pause_menu.gd" id="8_stlia"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5cm7"]
+size = Vector2(1259.2598, 1900)
+
+[node name="debate" type="Node2D" unique_id=1252368204]
+script = ExtResource("1_405ra")
+library = ExtResource("2_xa7ah")
+
+[node name="DebateBackground" type="Sprite2D" parent="." unique_id=1052488138]
+position = Vector2(-1.9793091, 4.6874847)
+scale = Vector2(0.5958226, 0.5938078)
+texture = ExtResource("3_gpa6i")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=665698852]
+zoom = Vector2(0.5, 0.5)
+
+[node name="player" type="Sprite2D" parent="." unique_id=1370058360]
+position = Vector2(708, 246)
+scale = Vector2(0.3, 0.309)
+texture = ExtResource("4_ms20q")
+
+[node name="oponent" type="Sprite2D" parent="." unique_id=1197030953]
+position = Vector2(-781, 245)
+scale = Vector2(0.3, 0.289)
+texture = ExtResource("5_lvt6b")
+
+[node name="opponentClickArea" type="Area2D" parent="oponent" unique_id=2036270039]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="oponent/opponentClickArea" unique_id=1574574399]
+position = Vector2(4963.334, 34.602085)
+scale = Vector2(0.99999976, 0.99999946)
+shape = SubResource("RectangleShape2D_o5cm7")
+
+[node name="HUDlayer" parent="." unique_id=1282093035 instance=ExtResource("6_mc6en")]
+
+[node name="HUDcontainer" parent="HUDlayer" index="0" unique_id=390183714]
+offset_top = 41.0
+offset_right = -54.0
+mouse_filter = 2
+
+[node name="ChartButton" parent="HUDlayer/HUDcontainer" index="1" unique_id=393171748]
+visible = false
+
+[node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="4" unique_id=1022733292]
+visible = false
+
+[node name="InfoLabel" parent="HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop" parent_id_path=PackedInt32Array(1282093035, 2038341887) index="0" unique_id=2037049243]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+
+This man is known to engage sequencially in his debates, cycling through a series of arguments.
+
+"
+autowrap_mode = 3
+
+[node name="argument_1" parent="HUDlayer" index="1" unique_id=133387580]
+visible = false
+
+[node name="argument_2" parent="HUDlayer" index="2" unique_id=928532955]
+visible = false
+
+[node name="argument_3" parent="HUDlayer" index="3" unique_id=1296925571]
+visible = false
+
+[node name="opponent_card" parent="HUDlayer" index="4" unique_id=438593848]
+visible = false
+offset_left = 850.0
+offset_right = 890.0
+
+[node name="point_counter" parent="HUDlayer" index="5" unique_id=1560360290]
+offset_left = -106.0
+offset_right = 134.0
+
+[node name="PauseMenu" parent="." unique_id=1450560202 instance=ExtResource("7_d4lkv")]
+script = ExtResource("8_stlia")
+
+[node name="PauseMenu2" parent="." unique_id=802395910 instance=ExtResource("7_d4lkv")]
+script = ExtResource("8_stlia")
+
+[connection signal="input_event" from="oponent/opponentClickArea" to="." method="_on_opponent_click_area_input_event"]
+[connection signal="pressed" from="HUDlayer/HUDcontainer/SubmitButton" to="." method="_on_submit_button_pressed"]
+[connection signal="pressed" from="HUDlayer/HUDcontainer/ChartButton" to="." method="_on_chart_button_pressed"]
+[connection signal="pressed" from="HUDlayer/HUDcontainer/OpponentInfoOverlay/backdrop/ExitInfo" to="." method="_on_exit_info_pressed"]
+
+[editable path="HUDlayer"]

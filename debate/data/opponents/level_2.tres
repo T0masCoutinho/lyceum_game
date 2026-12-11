@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Debater" format=3 uid="uid://dk6cfhp4qqiqr"]
+
+[ext_resource type="Script" uid="uid://1orvcnj67038" path="res://debate/argument.gd" id="1_jjgye"]
+[ext_resource type="Script" uid="uid://bvngaoflmn4hl" path="res://debate/opponent_profile.gd" id="2_ho0g4"]
+
+[sub_resource type="Resource" id="Resource_wan8b"]
+script = ExtResource("1_jjgye")
+arg_type = 3
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_46egp"]
+script = ExtResource("1_jjgye")
+arg_type = 3
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_j5d2k"]
+script = ExtResource("1_jjgye")
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_n6plu"]
+script = ExtResource("1_jjgye")
+arg_type = 1
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_t043h"]
+script = ExtResource("1_jjgye")
+arg_type = 2
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[resource]
+script = ExtResource("2_ho0g4")
+display_name = "Marcus"
+strategy = 0
+break_threshold = 3
+pool = Array[ExtResource("1_jjgye")]([SubResource("Resource_wan8b"), SubResource("Resource_46egp"), SubResource("Resource_j5d2k"), SubResource("Resource_n6plu"), SubResource("Resource_t043h")])
+metadata/_custom_type_script = "uid://bvngaoflmn4hl"

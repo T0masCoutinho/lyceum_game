@@ -10,11 +10,14 @@ var cards: Array[Control] = []
 var index: int = 0
 var tween: Tween
 
+# Debug const para selecionar qualquer nivel
+const UNLOCK_ALL := true   
+
 func _ready() -> void:
 	for i in levels.size():
 		var card := card_scene.instantiate()
 		track.add_child(card)
-		card.set_data(levels[i], i > GameState.levels_unlocked)
+		card.set_data(levels[i], i > GameState.levels_unlocked and not UNLOCK_ALL)
 		card.chosen.connect(_on_level_chosen)
 		cards.append(card)
 
@@ -63,4 +66,5 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_level_chosen(data: LevelData) -> void:
 	GameState.selected_level = data
+	GameState.selected_index = levels.find(data)
 	get_tree().change_scene_to_file(data.scene_path)

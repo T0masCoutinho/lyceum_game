@@ -697,4 +697,5 @@ func _on_point_won(by_player: bool) -> void:
 func _on_tutorial_won() -> void:
 		DialogueManager.show_dialogue_balloon(dialogue_resource, "start")
 		await DialogueManager.dialogue_ended
+		GameState.levels_unlocked = maxi(GameState.levels_unlocked, 1)
 		get_tree().change_scene_to_file("res://scenes/level_selector.tscn")
