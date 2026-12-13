@@ -435,7 +435,12 @@ func resume_game() -> void:
 # ==========================================
 
 func _on_save_pressed() -> void:
-	print("Save Game selecionado")
+	var scene := get_tree().current_scene
+	if scene != null and scene.has_method("save_manually"):
+		if scene.save_manually():
+			print("Game saved")  # swap for a toast or label later
+			return
+	print("Can't save right now")
 
 
 # ==========================================
@@ -443,7 +448,19 @@ func _on_save_pressed() -> void:
 # ==========================================
 
 func _on_load_pressed() -> void:
-	print("Load Game selecionado")
+	if not SaveManager.load_manual():
+		print("No manual save to load")
+		return
+
+	# Sair da pausa antes de mudar de cena.
+	is_paused = false
+	overlay.hide()
+	get_tree().paused = false
+	
+	var path := GameState.selected_level.scene_path
+	if path == "":
+		path = "res://scenes/debate.tscn"
+	get_tree().change_scene_to_file(path)
 
 
 # ==========================================

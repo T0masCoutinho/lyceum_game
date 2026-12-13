@@ -557,12 +557,17 @@ func activate_button(index: int) -> void:
 
 	match menu_buttons[index].name:
 		"New_Game":
+			SaveManager.delete_save()
+			GameState.levels_unlocked = 0
 			get_tree().change_scene_to_file(
 				"res://scenes/scene_1.tscn"
 			)
 
 		"Continue":
-			print("Continue")
+			if SaveManager.load_game():
+				get_tree().change_scene_to_file(
+					"res://scenes/level_selector.tscn"
+				)
 
 		"Load":
 			print("Load")

@@ -1,7 +1,5 @@
 extends Node2D
 
-
-
 @onready var combo_ui = $HUDlayer/HUDcontainer/ComboUI
 @onready var point_counter = $HUDlayer/point_counter
 
@@ -231,7 +229,13 @@ func _ready() -> void:
 	print("Argument 2: ", get_node_or_null("HUDlayer/argument_2"))
 	print("Argument 3: ", get_node_or_null("HUDlayer/argument_3"))
 	
-	_start_debate()
+	if SaveManager.pending_resume != null:
+		var data := SaveManager.pending_resume
+		SaveManager.pending_resume = null
+		combo_ui.reset_silently()
+		_restore_from_save(data)
+	else:
+		_start_debate()
 
 # Mantida para não quebrar ligações antigas.
 # Recomenda-se desligar os sinais antigos no editor
@@ -273,7 +277,7 @@ func _on_submit_button_pressed() -> void:
 
 			$HUDlayer/opponent_card.set_argument(counter)
 			$HUDlayer/opponent_card.show_bubble()
-			await _show_debate_argument(state.opponent.display_name, counter)
+			await _show_debate_argument("opponent", counter)
 
 			state.resolve_round(played, counter)
 			if debate_over:
@@ -481,25 +485,22 @@ func _on_exit_info_pressed() -> void:
 # de preparar completamente a mão
 
 func _deal_hand() -> void:
-	# Obter três argumentos preparados pela queue
-	hand = argument_queue.take_next_hand()
+	_show_hand(argument_queue.take_next_hand())
 
+
+func _show_hand(new_hand: Array[DebateArgument]) -> void:
+	hand = new_hand
 	selected_index = -1
 
 	for i in card_panels.size():
 		var panel := card_panels[i]
-
 		if i < hand.size():
-			# atualizar categoria, textura, cor e texto
 			panel.set_argument(hand[i])
-
 			panel.modulate = Color.WHITE
 			panel.visible = true
-
 		else:
 			panel.visible = false
 
-	# so permitir submissões depois da mão estar pronta
 	submitting = false
 
 
@@ -542,10 +543,76 @@ func _begin_player_counters() -> void:
 	$HUDlayer/opponent_card.show_bubble()
 
 	# O adversario apresenta o argumento antes de mostrar a mao ao jogador.
-	await _show_debate_argument(state.opponent.display_name, opponent_arg)
+	await _show_debate_argument("opponent", opponent_arg)
 	_deal_hand()
 
+########################
+#####Save Functions####
+#######################
 
+func can_save_now() -> bool:
+	return (
+		not submitting
+		and not debate_over
+		and not showing_argument_dialogue
+		and not hand.is_empty()
+		and card_panels[0].visible
+	)
+
+
+func save_manually() -> void:
+	if not can_save_now():
+		return
+	var snap := SaveData.new()
+	snap.level_path = GameState.selected_level.resource_path
+	snap.level_index = GameState.selected_index
+	snap.phase = phase
+	snap.player_points = player_points
+	snap.opponent_points = opponent_points
+	snap.opponent_tick = state.opponent_tick
+	snap.repeat_type = state.repeat_type
+	snap.repeat_count = state.repeat_count
+	# snap.player_combo = state.<your player combo variable>
+	# snap.opponent_combo = state.<your opponent combo variable>
+	snap.hand = hand.duplicate()
+	snap.opponent_arg = opponent_arg
+	SaveManager.save_manual(snap)
+	print("Manual save written")
+
+
+func _restore_from_save(data: SaveData) -> void:
+	player_points = data.player_points
+	opponent_points = data.opponent_points
+	point_counter.update_points(player_points, opponent_points)
+
+	state.opponent_tick = data.opponent_tick
+	state.repeat_type = data.repeat_type
+	state.repeat_count = data.repeat_count
+	# state.<player combo> = data.player_combo
+	# state.<opponent combo> = data.opponent_combo
+	# combo_ui.update_combo(data.player_combo)
+
+	argument_queue.reset()
+	phase = data.phase as Phase
+
+	if phase == Phase.PLAYER_COUNTERS and data.opponent_arg != null:
+		opponent_arg = data.opponent_arg
+		$HUDlayer/opponent_card.set_argument(opponent_arg)
+		$HUDlayer/opponent_card.show_bubble()
+	else:
+		$HUDlayer/opponent_card.hide_bubble()
+
+	_show_hand(data.hand)
+	
+# Até integrar o pause menu
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_F5:
+		save_manually()
+		print("game saved")
+	
+########################
+#####Points & Winning###
+########################
 
 func _on_point_won(by_player: bool) -> void:
 	if by_player:

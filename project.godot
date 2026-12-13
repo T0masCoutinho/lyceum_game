@@ -25,6 +25,7 @@ config/icon="res://icon.svg"
 DialogueManager="*uid://c3rodes2l3gxb"
 GameState="*uid://e34r3eseiqor"
 MusicManager="*uid://cwff3a6pcotr2"
+SaveManager="*uid://crme77uaefcon"
 
 [dialogue_manager]
 

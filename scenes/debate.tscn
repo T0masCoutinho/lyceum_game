@@ -48,9 +48,6 @@ offset_top = 41.0
 offset_right = -54.0
 mouse_filter = 2
 
-[node name="ChartButton" parent="HUDlayer/HUDcontainer" index="1" unique_id=393171748]
-visible = false
-
 [node name="OpponentInfoOverlay" parent="HUDlayer/HUDcontainer" index="4" unique_id=1022733292]
 visible = false
 

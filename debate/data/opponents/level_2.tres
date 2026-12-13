@@ -33,4 +33,5 @@ display_name = "Marcus"
 strategy = 0
 break_threshold = 3
 pool = Array[ExtResource("1_jjgye")]([SubResource("Resource_wan8b"), SubResource("Resource_46egp"), SubResource("Resource_j5d2k"), SubResource("Resource_n6plu"), SubResource("Resource_t043h")])
+pool_order = Array[int]([3, 3, 0, 1, 2])
 metadata/_custom_type_script = "uid://bvngaoflmn4hl"
