@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://dw401n6tgssc6"]
+
+[ext_resource type="Resource" uid="uid://c1jgdxkdq6vo8" path="res://debate/data/opponents/level_3.tres" id="1_rylip"]
+[ext_resource type="Texture2D" uid="uid://b4m2b0u8bww7a" path="res://characters/Character2Shadow.png" id="1_tetlx"]
+[ext_resource type="Script" uid="uid://bdp64s4uqv8tk" path="res://debate/level_data.gd" id="2_rylip"]
+
+[resource]
+script = ExtResource("2_rylip")
+display_name = "Perdix"
+portrait = ExtResource("1_tetlx")
+difficulty = 3
+scene_path = "uid://ctjwt8of6moc8"
+opponent = ExtResource("1_rylip")
+metadata/_custom_type_script = "uid://bdp64s4uqv8tk"

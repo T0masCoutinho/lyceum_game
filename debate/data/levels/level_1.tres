@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("3_w7m5u")
-display_name = "LEVEL 1"
+display_name = "Aphidnos"
 portrait = ExtResource("2_vx3jj")
 scene_path = "uid://blxbs3uu4adtm"
 opponent = ExtResource("1_wi506")

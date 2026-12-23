@@ -28,7 +28,7 @@ metadata/_custom_type_script = "uid://1orvcnj67038"
 
 [resource]
 script = ExtResource("2_5p6yd")
-display_name = "Level1"
+display_name = "Aphidnos"
 strategy = 0
 break_threshold = 3
 pool = Array[ExtResource("1_f2aim")]([SubResource("Resource_bm3jv"), SubResource("Resource_5xnn6"), SubResource("Resource_e7bbr"), SubResource("Resource_c5chs")])

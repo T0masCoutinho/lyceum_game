@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Debater" format=3 uid="uid://c1jgdxkdq6vo8"]
+
+[ext_resource type="Script" uid="uid://1orvcnj67038" path="res://debate/argument.gd" id="1_l4aax"]
+[ext_resource type="Script" uid="uid://bvngaoflmn4hl" path="res://debate/opponent_profile.gd" id="2_w2uvn"]
+
+[sub_resource type="Resource" id="Resource_km0cj"]
+script = ExtResource("1_l4aax")
+arg_type = 1
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_gdevh"]
+script = ExtResource("1_l4aax")
+arg_type = 1
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_aq517"]
+script = ExtResource("1_l4aax")
+arg_type = 2
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_m7jth"]
+script = ExtResource("1_l4aax")
+arg_type = 3
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[resource]
+script = ExtResource("2_w2uvn")
+display_name = "Perdix"
+description = "Perdix is an erratic man, having little to no startegy in his play. However, the man struggles with Logical individuals"
+break_threshold = 3
+pool = Array[ExtResource("1_l4aax")]([SubResource("Resource_km0cj"), SubResource("Resource_gdevh"), SubResource("Resource_aq517"), SubResource("Resource_m7jth")])
+pool_order = Array[int]([1, 1, 2, 3])
+metadata/_custom_type_script = "uid://bvngaoflmn4hl"

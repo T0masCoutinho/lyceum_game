@@ -8,6 +8,7 @@
 script = ExtResource("1_5voma")
 display_name = "Marcus"
 portrait = ExtResource("2_j5d2k")
+difficulty = 2
 scene_path = "uid://ctjwt8of6moc8"
 opponent = ExtResource("1_46egp")
 metadata/_custom_type_script = "uid://bdp64s4uqv8tk"

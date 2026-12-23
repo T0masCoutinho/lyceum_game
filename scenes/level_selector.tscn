@@ -6,7 +6,10 @@
 [ext_resource type="Resource" uid="uid://q2rt3tg1xopo" path="res://debate/data/levels/level_2.tres" id="4_56kad"]
 [ext_resource type="PackedScene" uid="uid://bqh2np0l868vk" path="res://scenes/level_card.tscn" id="4_vj03c"]
 [ext_resource type="VideoStream" uid="uid://bqjv8bag31jxj" path="res://Video/BackgroundOnly.ogv" id="5_hjtau"]
+[ext_resource type="Resource" uid="uid://dw401n6tgssc6" path="res://debate/data/levels/level_3.tres" id="5_v1k4p"]
 [ext_resource type="Texture2D" uid="uid://cdadbvmwt5wtf" path="res://icon.svg" id="6_hjtau"]
+[ext_resource type="Resource" uid="uid://ilfmknybe7f0" path="res://debate/data/levels/level_4.tres" id="6_ljvb0"]
+[ext_resource type="Resource" uid="uid://belw6mbfghvcf" path="res://debate/data/levels/level_5.tres" id="7_f20t4"]
 
 [node name="LevelSelect" type="Control" unique_id=1686390056]
 layout_mode = 3
@@ -16,7 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_aeu7d")
-levels = Array[ExtResource("2_tr5s6")]([ExtResource("3_rqfkl"), ExtResource("4_56kad")])
+levels = Array[ExtResource("2_tr5s6")]([ExtResource("3_rqfkl"), ExtResource("4_56kad"), ExtResource("5_v1k4p"), ExtResource("6_ljvb0"), ExtResource("7_f20t4")])
 card_scene = ExtResource("4_vj03c")
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=729594493]

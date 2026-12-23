@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://belw6mbfghvcf"]
+
+[ext_resource type="Script" uid="uid://bdp64s4uqv8tk" path="res://debate/level_data.gd" id="1_6f63x"]
+[ext_resource type="Resource" uid="uid://cx6c8ah2vq4sh" path="res://debate/data/opponents/level_5.tres" id="1_cy6jw"]
+[ext_resource type="Texture2D" uid="uid://b4m2b0u8bww7a" path="res://characters/Character2Shadow.png" id="2_54yd5"]
+
+[resource]
+script = ExtResource("1_6f63x")
+display_name = "Helicaon"
+portrait = ExtResource("2_54yd5")
+difficulty = 5
+scene_path = "uid://ctjwt8of6moc8"
+opponent = ExtResource("1_cy6jw")
+metadata/_custom_type_script = "uid://bdp64s4uqv8tk"

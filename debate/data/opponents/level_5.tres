@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Debater" format=3 uid="uid://cx6c8ah2vq4sh"]
+
+[ext_resource type="Script" uid="uid://1orvcnj67038" path="res://debate/argument.gd" id="1_qmm65"]
+[ext_resource type="Script" uid="uid://bvngaoflmn4hl" path="res://debate/opponent_profile.gd" id="2_egb4g"]
+
+[sub_resource type="Resource" id="Resource_54yd5"]
+script = ExtResource("1_qmm65")
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_pnna1"]
+script = ExtResource("1_qmm65")
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_2uyts"]
+script = ExtResource("1_qmm65")
+arg_type = 3
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[sub_resource type="Resource" id="Resource_oif73"]
+script = ExtResource("1_qmm65")
+arg_type = 2
+metadata/_custom_type_script = "uid://1orvcnj67038"
+
+[resource]
+script = ExtResource("2_egb4g")
+display_name = "Helicaon"
+strategy = 2
+break_threshold = 3
+pool = Array[ExtResource("1_qmm65")]([SubResource("Resource_54yd5"), SubResource("Resource_pnna1"), SubResource("Resource_2uyts"), SubResource("Resource_oif73")])
+pool_order = Array[int]([0, 0, 2, 3])
+metadata/_custom_type_script = "uid://bvngaoflmn4hl"
