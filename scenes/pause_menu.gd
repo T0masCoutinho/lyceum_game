@@ -74,6 +74,8 @@ const MENU_MARGIN_BOTTOM := -15.0
 const ORNAMENT_POSITION := Vector2(70.0, 20.0)
 const ORNAMENT_SIZE := Vector2(450.0, 90.0)
 
+# Fazer pre-load to menu de saves
+const SLOT_MENU := preload("res://scenes/slot_menu.tscn")
 
 # ==========================================
 # READY
@@ -422,6 +424,7 @@ func resume_game() -> void:
 
 	overlay.hide()
 	get_tree().paused = false
+	get_tree().call_group("slot_menu", "queue_free")
 
 	# Reproduzir efeito ao fechar o menu.
 	sfx_player.stop()
@@ -434,13 +437,20 @@ func resume_game() -> void:
 # SAVE GAME
 # ==========================================
 
+func _open_slot_menu(mode: String) -> Control:
+	var menu := SLOT_MENU.instantiate()
+	menu.mode = mode
+	add_child(menu)
+	return menu
+
+
 func _on_save_pressed() -> void:
 	var scene := get_tree().current_scene
-	if scene != null and scene.has_method("save_manually"):
-		if scene.save_manually():
-			print("Game saved")  # swap for a toast or label later
-			return
-	print("Can't save right now")
+	if scene == null or not scene.has_method("can_save_now") or not scene.can_save_now():
+		print("Can't save right now")
+		return
+	var menu := _open_slot_menu("save")
+	menu.slot_chosen.connect(func(slot: int): scene.save_manually(slot))
 
 
 # ==========================================
@@ -448,19 +458,17 @@ func _on_save_pressed() -> void:
 # ==========================================
 
 func _on_load_pressed() -> void:
-	if not SaveManager.load_manual():
-		print("No manual save to load")
-		return
+	var menu := _open_slot_menu("load")
+	menu.slot_chosen.connect(_on_load_slot_chosen)
 
-	# Sair da pausa antes de mudar de cena.
+
+func _on_load_slot_chosen(slot: int) -> void:
+	if not SaveManager.load_slot(slot):
+		return
 	is_paused = false
 	overlay.hide()
 	get_tree().paused = false
-	
-	var path := GameState.selected_level.scene_path
-	if path == "":
-		path = "res://scenes/debate.tscn"
-	get_tree().change_scene_to_file(path)
+	get_tree().change_scene_to_file(SaveManager.scene_after_load())
 
 
 # ==========================================

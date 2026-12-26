@@ -230,7 +230,7 @@ func _ready() -> void:
 	print("Argument 3: ", get_node_or_null("HUDlayer/argument_3"))
 	
 	if SaveManager.pending_resume != null:
-		var data := SaveManager.pending_resume
+		var data: SaveData = SaveManager.pending_resume
 		SaveManager.pending_resume = null
 		combo_ui.reset_silently()
 		_restore_from_save(data)
@@ -560,9 +560,10 @@ func can_save_now() -> bool:
 	)
 
 
-func save_manually() -> void:
+func save_manually(slot: int) -> bool:
 	if not can_save_now():
-		return
+		return false
+
 	var snap := SaveData.new()
 	snap.level_path = GameState.selected_level.resource_path
 	snap.level_index = GameState.selected_index
@@ -576,8 +577,11 @@ func save_manually() -> void:
 	# snap.opponent_combo = state.<your opponent combo variable>
 	snap.hand = hand.duplicate()
 	snap.opponent_arg = opponent_arg
-	SaveManager.save_manual(snap)
-	print("Manual save written")
+
+	var ok: bool = SaveManager.save_manual(slot, snap)
+	if ok:
+		print("Manual save written to slot ", slot)
+	return ok
 
 
 func _restore_from_save(data: SaveData) -> void:
@@ -604,14 +608,8 @@ func _restore_from_save(data: SaveData) -> void:
 
 	_show_hand(data.hand)
 	
-# Até integrar o pause menu
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and event.keycode == KEY_F5:
-		save_manually()
-		print("game saved")
-	
 ########################
-#####Points & Winning###
+#####Points & Winning###	
 ########################
 
 func _on_point_won(by_player: bool) -> void:

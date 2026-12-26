@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://06aie7rqqwnt"]
+
+[ext_resource type="Script" uid="uid://bmtcom87icffy" path="res://scenes/slot_menu.gd" id="1_irsr7"]
+
+[node name="SlotMenu" type="Control" unique_id=853509603]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_irsr7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1504204911]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1491849235]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=728014330]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=610472301]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=690862412]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Choose a Save slot"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="slot1" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1007800253]
+custom_minimum_size = Vector2(640, 90)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/slot1" unique_id=1385190506]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="slot2" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=378288559]
+custom_minimum_size = Vector2(640, 90)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/slot2" unique_id=1117303969]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="slot3" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=635694816]
+custom_minimum_size = Vector2(640, 90)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/slot3" unique_id=1638850349]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1544590509]
+custom_minimum_size = Vector2(640, 50)
+layout_mode = 2

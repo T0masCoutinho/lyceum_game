@@ -3,6 +3,7 @@ extends Resource
 
 @export var version: int = 1
 @export var levels_unlocked: int = 0
+@export var saved_at: int = 0
 
 # Debate snapshot (manual saves only)
 @export var in_debate: bool = false
