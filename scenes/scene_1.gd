@@ -6,7 +6,16 @@ var dialogue_resource = preload("res://dialogue/scene_1.dialogue")
 
 
 @onready var combo_ui = $HUDlayer/HUDcontainer/ComboUI
-@onready var point_counter = $HUDlayer/point_counter
+@onready var point_counter: Control = get_node_or_null("HUDlayer/point_counter") as Control
+
+# points
+@onready var points_ui: Control = $HUDlayer/HUDcontainer/PointsUI
+@onready var points_bg: TextureRect = $HUDlayer/HUDcontainer/PointsUI/Background
+
+@onready var player_left_label: Label = $HUDlayer/HUDcontainer/PointsUI/PlayerLeft
+@onready var player_right_label: Label = $HUDlayer/HUDcontainer/PointsUI/PlayerRight
+@onready var opponent_left_label: Label = $HUDlayer/HUDcontainer/PointsUI/OpponentLeft
+@onready var opponent_right_label: Label = $HUDlayer/HUDcontainer/PointsUI/OpponentRight
 
 
 # Painel de informacao do adversario (o fundo e criado a partir de UI/Oponent-Info.png).
@@ -198,6 +207,15 @@ func OPPONENT_CARD_POS() -> Vector2:
 # =========================
 
 func _ready() -> void:
+	# Desativar a antiga barra cinzenta, mantendo o respetivo nó e script no projeto.
+	if is_instance_valid(point_counter):
+		point_counter.hide()
+
+	_setup_points_ui_layout()
+	_update_points_ui()
+	if not get_viewport().size_changed.is_connected(_setup_points_ui_layout):
+		get_viewport().size_changed.connect(_setup_points_ui_layout)
+	
 	MusicManager.play_battle()
 	#chart
 	get_viewport().size_changed.connect(_on_chart_viewport_resized)
@@ -679,7 +697,10 @@ func _on_point_won(by_player: bool) -> void:
 		player_points += 1
 	else:
 		opponent_points += 1
-	point_counter.update_points(player_points, opponent_points)
+		
+	_update_points_ui()
+	# O contador antigo está escondido: não é necessário atualizar a UI anterior.
+	# point_counter.update_points(player_points, opponent_points)
 	print(
 		"Point won by ",
 		"player" if by_player else "opponent"
@@ -699,3 +720,91 @@ func _on_tutorial_won() -> void:
 		await DialogueManager.dialogue_ended
 		GameState.levels_unlocked = maxi(GameState.levels_unlocked, 1)
 		get_tree().change_scene_to_file("res://scenes/level_selector.tscn")
+		
+# points
+
+# Os quatro números são os dois dígitos de cada pontuação.
+func _update_points_ui() -> void:
+	var player_text: String = str(player_points).pad_zeros(2)
+	var opponent_text: String = str(opponent_points).pad_zeros(2)
+
+	# A imagem tem dois cartões azuis e dois vermelhos.
+	player_left_label.text = player_text.substr(player_text.length() - 2, 1)
+	player_right_label.text = player_text.substr(player_text.length() - 1, 1)
+	opponent_left_label.text = opponent_text.substr(opponent_text.length() - 2, 1)
+	opponent_right_label.text = opponent_text.substr(opponent_text.length() - 1, 1)
+
+
+# Coloca o placard no topo, centrado, e os dígitos DENTRO dos cartões.
+# Posições proporcionais à textura, para manter o alinhamento ao redimensionar.
+func _setup_points_ui_layout() -> void:
+	if points_ui == null or points_bg == null:
+		return
+
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+
+	# O HUDcontainer pode ter âncoras/offsets próprios: não herdar a sua transformação.
+	points_ui.top_level = true
+	points_ui.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	points_ui.scale = Vector2.ONE
+	points_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	# Dimensão máxima e margem superior do placard (ajustáveis aqui).
+	var target_width: float = minf(340.0, viewport_size.x * 0.50)
+	var top_margin: float = 20.0
+
+	# Mantém a proporção original da imagem e não a estica.
+	var texture_size: Vector2 = Vector2(666.0, 300.0)
+	if points_bg.texture != null:
+		texture_size = points_bg.texture.get_size()
+	if texture_size.x <= 0.0 or texture_size.y <= 0.0:
+		return
+
+	var target_height: float = target_width * texture_size.y / texture_size.x
+	var panel_size := Vector2(target_width, target_height)
+	points_ui.size = panel_size
+	points_ui.position = Vector2(
+		(viewport_size.x - panel_size.x) * 0.5,
+		top_margin
+	)
+
+	points_bg.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	points_bg.position = Vector2.ZERO
+	points_bg.size = panel_size
+	points_bg.scale = Vector2.ONE
+	points_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	points_bg.stretch_mode = TextureRect.STRETCH_SCALE
+	points_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	# Centros aproximados dos quatro cartões na imagem original:
+	# 13.2%, 35.8%, 64.5% e 87.1% da largura.
+	var card_centers: Array[float] = [0.132, 0.358, 0.645, 0.871]
+	var labels: Array[Label] = [
+		player_left_label,
+		player_right_label,
+		opponent_left_label,
+		opponent_right_label
+	]
+	var digit_width: float = panel_size.x * 0.205
+	var digit_height: float = panel_size.y * 0.69
+	var digit_y: float = panel_size.y * 0.26
+	var digit_font_size: int = maxi(20, roundi(panel_size.y * 0.48))
+
+	for i in labels.size():
+		var label: Label = labels[i]
+		if label == null:
+			push_error("PointsUI: falta o Label no índice " + str(i))
+			continue
+		label.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		label.position = Vector2(
+			panel_size.x * card_centers[i] - digit_width * 0.5,
+			digit_y
+		)
+		label.size = Vector2(digit_width, digit_height)
+		label.scale = Vector2.ONE
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.add_theme_font_override("font", OPPONENT_NAME_FONT)
+		label.add_theme_font_size_override("font_size", digit_font_size)
+		label.add_theme_color_override("font_color", Color("#FFF0C8"))

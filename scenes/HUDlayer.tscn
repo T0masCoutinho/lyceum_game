@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://b6fmqo8s0fmin" path="res://UI/Bubbles/icon-etica.png" id="7_yl3lb"]
 [ext_resource type="FontFile" uid="uid://cc3gb7d7neusr" path="res://fonts/uncial-antiqua/UncialAntiqua-Regular.ttf" id="8_4w6g0"]
 [ext_resource type="FontFile" uid="uid://3mmrvxljgbpj" path="res://fonts/diogenes/DIOGENES.ttf" id="9_1fyom"]
+[ext_resource type="Texture2D" uid="uid://5nklrx412sxy" path="res://UI/Points.png" id="9_lu24q"]
 [ext_resource type="Texture2D" uid="uid://c8xe40fc1tw44" path="res://UI/Bubbles/expand-ethics.png" id="10_krni8"]
 [ext_resource type="Texture2D" uid="uid://bqqsphs2h615u" path="res://UI/Bubbles/expand-religion.png" id="13_4w6g0"]
 [ext_resource type="Texture2D" uid="uid://xx8e6acnmenv" path="res://UI/Bubbles/icon-society.png" id="14_1fyom"]
@@ -246,6 +247,39 @@ offset_left = 201.0
 offset_top = 1.0
 offset_right = 239.0
 offset_bottom = 30.0
+
+[node name="PointsUI" type="Control" parent="HUDcontainer" unique_id=1372060145]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" type="TextureRect" parent="HUDcontainer/PointsUI" unique_id=1877399555]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_lu24q")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerLeft" type="Label" parent="HUDcontainer/PointsUI" unique_id=153709797]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="PlayerRight" type="Label" parent="HUDcontainer/PointsUI" unique_id=566392679]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="OpponentLeft" type="Label" parent="HUDcontainer/PointsUI" unique_id=116763310]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="OpponentRight" type="Label" parent="HUDcontainer/PointsUI" unique_id=672001804]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
 
 [node name="argument_1" type="Control" parent="." unique_id=133387580]
 layout_mode = 3
