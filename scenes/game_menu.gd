@@ -58,6 +58,7 @@ const KEYBOARD_GUIDE_GAP := -60.0
 # Dimensao maxima relativa ao ecra.
 const MAX_MENU_WIDTH_RATIO := 0.55
 
+const SLOT_MENU := preload("res://scenes/slot_menu.tscn")
 
 # ==========================================
 # OPCOES
@@ -557,24 +558,18 @@ func activate_button(index: int) -> void:
 
 	match menu_buttons[index].name:
 		"New_Game":
-			SaveManager.delete_all()
-			GameState.levels_unlocked = 0
-			get_tree().change_scene_to_file(
-				"res://scenes/scene_1.tscn"
-			)
+			SaveManager.new_game()
+			get_tree().change_scene_to_file("res://scenes/scene_1.tscn")
 
 		"Continue":
 			if SaveManager.load_autosave():
-				get_tree().change_scene_to_file(
-					"res://scenes/level_selector.tscn"
-				)
+				get_tree().change_scene_to_file(SaveManager.SELECTOR_SCENE)
 
 		"Load":
-			if SaveManager.load_manual():
-				var path := GameState.selected_level.scene_path
-				if path == "":
-					path = "res://scenes/debate.tscn"
-				get_tree().change_scene_to_file(path)
+			var menu := SLOT_MENU.instantiate()
+			menu.mode = "load"
+			add_child(menu)
+			menu.slot_chosen.connect(_on_load_slot_chosen)
 
 		"Options":
 			print("Options")
@@ -587,3 +582,9 @@ func activate_button(index: int) -> void:
 
 		"Exit":
 			get_tree().quit()
+			
+#===============
+
+func _on_load_slot_chosen(slot: int) -> void:
+	if SaveManager.load_slot(slot):
+		get_tree().change_scene_to_file(SaveManager.scene_after_load())
