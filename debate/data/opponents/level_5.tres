@@ -28,4 +28,5 @@ strategy = 2
 break_threshold = 3
 pool = Array[ExtResource("1_qmm65")]([SubResource("Resource_54yd5"), SubResource("Resource_pnna1"), SubResource("Resource_2uyts"), SubResource("Resource_oif73")])
 pool_order = Array[int]([0, 0, 2, 3])
+adapt_order = Array[int]([1])
 metadata/_custom_type_script = "uid://bvngaoflmn4hl"

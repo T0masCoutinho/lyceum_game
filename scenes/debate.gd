@@ -209,7 +209,10 @@ func _ready() -> void:
 	state = DebateState.new(level.opponent.duplicate(true))
 	if not state.opponent.pool_order.is_empty():
 		state.opponent.pool = ArgumentGenerator.create_ordered(state.opponent.pool_order)
-
+		
+	if not state.opponent.adapt_order.is_empty():
+		state.opponent.adapt_pool = ArgumentGenerator.create_ordered(state.opponent.adapt_order)
+		
 	_setup_opponent_info()
 
 	# Confirmar que o adversário tem argumentos.

@@ -16,3 +16,4 @@ enum DebateStrat {PATTERN, RANDOM, REACTIVE}
 @export var adapt_after: int = 3                     # repeats before he starts adapting
 @export_range(0.0, 1.0) var adapt_step: float = 0.25 # chance gained per extra repeat
 @export_range(0.0, 1.0) var adapt_cap: float = 0.9   # never fully guaranteed
+@export var adapt_order: Array[TypeChart.Type] = []
