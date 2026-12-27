@@ -83,6 +83,7 @@ offset_left = 850.0
 offset_right = 890.0
 
 [node name="point_counter" parent="HUDlayer" index="5" unique_id=1560360290]
+visible = false
 offset_left = -106.0
 offset_right = 134.0
 

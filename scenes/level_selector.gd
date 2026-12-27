@@ -55,7 +55,7 @@ func _go_to(i: int, animate: bool = true) -> void:
 	$RightButton.visible = index < cards.size() - 1
 	
 	for j in cards.size():
-		cards[j].set_selected(j == index)
+		cards[j].set_selected(j == index)		
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_left"):
