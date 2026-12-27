@@ -413,7 +413,12 @@ func _show_opponent_name(raw_name: String) -> void:
 		return
 	var actual_name: String = raw_name.strip_edges()
 	if actual_name.to_lower() == "opponent" or actual_name.is_empty():
-		actual_name = opponent_display_name
+		var level: LevelData = GameState.selected_level
+		if level != null and level.opponent != null \
+				and level.opponent.display_name.strip_edges() != "":
+			actual_name = level.opponent.display_name
+		else:
+			actual_name = opponent_display_name
 	# Evitar que caracteres BBCode no nome sejam interpretados como tags.
 	actual_name = actual_name.replace("[", "［").replace("]", "］")
 	opponent_name_text.text = (
@@ -643,10 +648,9 @@ func _update_name_plate_position() -> void:
 	var speaker: String = dialogue_line.character.to_lower()
 
 	match speaker:
-		"atlas":
+		"atlas", "player":
 			name_plate.position.x += atlas_name_offset_x
-
-		"phoenix":
+		"phoenix", "opponent":
 			name_plate.position.x += phoenix_name_offset_x
 
 

@@ -43,7 +43,7 @@ const BLUE_NAME = preload(
 )
 
 const RED_NAME = preload(
-	"res://UI/Dialogues/name_red.png"
+	"res://UI/BlankOpponentNamePlate.png"
 )
 
 const BLACK_NAME = preload(
@@ -143,6 +143,8 @@ var dialogue_line: DialogueLine:
 ## A cooldown timer for delaying the balloon hide when encountering a mutation.
 var mutation_cooldown: Timer = Timer.new()
 
+var name_label: Label
+const NAME_FONT = preload("res://fonts/caesar-dressing/CaesarDressing-Regular.ttf")
 
 # ==========================================
 # READY
@@ -270,6 +272,18 @@ func _configure_dialogue_ui() -> void:
 		balloon.resized.connect(
 			_update_name_plate_position
 	)
+	
+	name_label = Label.new()
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	name_label.clip_text = true
+	name_label.add_theme_font_override("font", NAME_FONT)
+	name_label.add_theme_font_size_override("font_size", 26)
+	name_label.add_theme_color_override("font_color", Color("#f5e9bb"))
+	name_plate.add_child(name_label)
+	name_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	name_label.visible = false
 
 
 # ==========================================
@@ -286,20 +300,30 @@ func _apply_speaker_style() -> void:
 
 	current_speaker = speaker
 
-	# Por defeito, narrador desconhecido.
+		# Por defeito, narrador desconhecido.
 	dialogue_background.texture = BLACK_DIALOGUE
 	name_plate.hide()
+	name_label.visible = false
 
 	match speaker:
 		"atlas", "player":
 			dialogue_background.texture = BLUE_DIALOGUE
 			name_plate.texture = BLUE_NAME
+			print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
 			name_plate.show()
 
 		"phoenix", "opponent":
 			dialogue_background.texture = RED_DIALOGUE
 			name_plate.texture = RED_NAME
 			name_plate.show()
+
+			var level: LevelData = GameState.selected_level
+			print("PLATE -> level: ", level, " | opponent name: ", level.opponent.display_name if level != null and level.opponent != null else "none")
+			if level != null and level.opponent != null:
+				name_label.text = level.opponent.display_name.to_upper()
+			else:
+				name_label.text = "PHOENIX"   # tutorial fallback
+			name_label.visible = true
 
 		"aphidnos":
 			dialogue_background.texture = BLACK_DIALOGUE

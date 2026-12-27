@@ -93,6 +93,8 @@ func _ready() -> void:
 
 	button.mouse_filter = Control.MOUSE_FILTER_STOP
 	expanded_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	
+	add_to_group("argument_cards")
 
 	# O painel pode sair dos limites do cartao,
 	# mas sera mantido dentro do viewport
@@ -534,6 +536,10 @@ func _show_panel() -> void:
 
 	expanded_panel.visible = true
 	expanded_panel.modulate.a = 0.0
+	
+	expanded = true
+	z_index = 10
+	get_tree().call_group("argument_cards", "_force_hide", self)
 
 	# Esperar o Godot atualizar o layout
 	await get_tree().process_frame
@@ -608,7 +614,17 @@ func _hide_panel() -> void:
 				z_index = 0
 	)
 
-
+func _force_hide(except: Node) -> void:
+	if except == self or not expanded:
+		return
+	hover_version += 1          # cancels any pending _schedule_hide
+	expanded = false
+	if active_tween:
+		active_tween.kill()
+	expanded_panel.visible = false
+	expanded_panel.modulate.a = 0.0
+	z_index = 0
+	
 # CLICAR PARA SUBMETER
 
 func _on_panel_input(event: InputEvent) -> void:

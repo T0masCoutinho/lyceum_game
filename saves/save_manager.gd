@@ -45,6 +45,7 @@ func load_autosave() -> bool:
 
 func new_game() -> void:
 	GameState.levels_unlocked = 0
+	GameState.selected_level = null
 	pending_resume = null
 	autosave()
 
