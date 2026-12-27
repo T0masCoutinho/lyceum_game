@@ -4,6 +4,13 @@ extends CanvasLayer
 @export var atlas_name_offset_x: float = 60.0
 @export var phoenix_name_offset_x: float = -60.0
 
+@export_group("Opponent Nameplate")
+# Confirma o nome exato do ficheiro blank na pasta UI.
+@export_file("*.png") var opponent_blank_nameplate_path: String = "res://UI/BlankOpponentNamePlate.png"
+@export var opponent_display_name: String = "Phoenix"
+@export var opponent_name_font_size: int = 26
+@export var opponent_name_text_offset: Vector2 = Vector2(15.0, 9.0)
+
 ## The dialogue resource
 @export var dialogue_resource: DialogueResource
 
@@ -52,6 +59,11 @@ const RED_NAME = preload(
 	"res://UI/Dialogues/name_red.png"
 )
 
+# Fonte usada no nome dinamico do adversario.
+const OPPONENT_PLATE_FONT = preload(
+	"res://fonts/caesar-dressing/CaesarDressing-Regular.ttf"
+)
+
 const BLACK_NAME = preload(
 	"res://UI/Dialogues/name_black.png"
 )
@@ -92,6 +104,7 @@ const BLACK_NAME = preload(
 var balloon: Control
 var dialogue_background: TextureRect
 var name_plate: TextureRect
+var opponent_name_text: RichTextLabel
 var text_container: MarginContainer
 var pillar_indicator: TextureRect
 var pillar_blink_tween: Tween
@@ -343,9 +356,12 @@ func _configure_dialogue_ui() -> void:
 		name_plate_height
 	)
 
-	# Esconder o label antigo porque o nome ja esta no PNG.
+	# O CharacterLabel antigo fica escondido: o nome dinamico vive
+	# dentro do proprio name_plate, garantindo o alinhamento.
 	if character_label != null:
 		character_label.hide()
+
+	_setup_opponent_name_text()
 
 	# Estado inicial: narrador sem nome.
 	dialogue_background.texture = BLACK_DIALOGUE
@@ -358,6 +374,55 @@ func _configure_dialogue_ui() -> void:
 		balloon.resized.connect(
 			_update_name_plate_position
 	)
+
+
+# ==========================================
+# NOME DINAMICO DO ADVERSARIO
+# ==========================================
+
+func _setup_opponent_name_text() -> void:
+	if opponent_name_text != null:
+		return
+	opponent_name_text = RichTextLabel.new()
+	opponent_name_text.name = "DynamicOpponentName"
+	opponent_name_text.bbcode_enabled = true
+	opponent_name_text.scroll_active = false
+	opponent_name_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	opponent_name_text.fit_content = false
+	opponent_name_text.add_theme_font_override("normal_font", OPPONENT_PLATE_FONT)
+	opponent_name_text.add_theme_font_size_override("normal_font_size", opponent_name_font_size)
+	name_plate.add_child(opponent_name_text)
+	_position_opponent_name_text()
+	opponent_name_text.hide()
+
+
+func _position_opponent_name_text() -> void:
+	if not is_instance_valid(opponent_name_text) or not is_instance_valid(name_plate):
+		return
+	opponent_name_text.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	opponent_name_text.position = opponent_name_text_offset
+	opponent_name_text.size = Vector2(
+		name_plate.size.x,
+		maxf(1.0, name_plate.size.y - opponent_name_text_offset.y)
+	)
+	opponent_name_text.add_theme_font_size_override("normal_font_size", opponent_name_font_size)
+
+
+func _show_opponent_name(raw_name: String) -> void:
+	if opponent_name_text == null:
+		return
+	var actual_name: String = raw_name.strip_edges()
+	if actual_name.to_lower() == "opponent" or actual_name.is_empty():
+		actual_name = opponent_display_name
+	# Evitar que caracteres BBCode no nome sejam interpretados como tags.
+	actual_name = actual_name.replace("[", "［").replace("]", "］")
+	opponent_name_text.text = (
+		"[center][color=#E3B568]•[/color]  "
+		+ "[color=#F5E9BB]" + actual_name.to_upper() + "[/color]"
+		+ "  [color=#E3B568]•[/color][/center]"
+	)
+	_position_opponent_name_text()
+	opponent_name_text.show()
 
 
 # ==========================================
@@ -501,6 +566,8 @@ func _apply_speaker_style() -> void:
 	# Por defeito, narrador desconhecido.
 	dialogue_background.texture = BLACK_DIALOGUE
 	name_plate.hide()
+	if opponent_name_text != null:
+		opponent_name_text.hide()
 
 	match speaker:
 		"atlas", "player":
@@ -510,8 +577,15 @@ func _apply_speaker_style() -> void:
 
 		"phoenix", "opponent":
 			dialogue_background.texture = RED_DIALOGUE
-			name_plate.texture = RED_NAME
+			# Nome dinamico sobre a imagem blank da pasta UI.
+			var blank_texture: Texture2D = load(opponent_blank_nameplate_path) as Texture2D
+			if blank_texture == null:
+				push_warning("Nameplate blank nao encontrado: " + opponent_blank_nameplate_path)
+				name_plate.texture = RED_NAME
+			else:
+				name_plate.texture = blank_texture
 			name_plate.show()
+			_show_opponent_name(dialogue_line.character)
 
 		"aphidnos":
 			dialogue_background.texture = BLACK_DIALOGUE
@@ -564,6 +638,7 @@ func _update_name_plate_position() -> void:
 		x,
 		-name_plate_top_offset
 	)
+	_position_opponent_name_text()
 	
 	var speaker: String = dialogue_line.character.to_lower()
 
