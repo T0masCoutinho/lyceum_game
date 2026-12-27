@@ -1,10 +1,16 @@
+
 extends Control
 
 @export var levels: Array[LevelData] = []
 @export var card_scene: PackedScene
 
+@export var arrow_side_margin: float = 100.0
+@export var arrow_size: Vector2 = Vector2(100, 100)
+
 @onready var view: Control = $Viewport
 @onready var track: Control = $Viewport/Track
+@onready var left_button: TextureButton = $LeftButton
+@onready var right_button: TextureButton = $RightButton
 
 var cards: Array[Control] = []
 var index: int = 0
@@ -24,9 +30,35 @@ func _ready() -> void:
 	view.resized.connect(_layout)
 	$LeftButton.pressed.connect(func() -> void: _go_to(index - 1))
 	$RightButton.pressed.connect(func() -> void: _go_to(index + 1))
+
+	call_deferred("_position_arrows")
+	get_viewport().size_changed.connect(_position_arrows)
+
 	_layout()
 
 const CARD_SIZE := Vector2(480, 560)
+
+func _position_arrows() -> void:
+	var screen_size: Vector2 = get_viewport_rect().size
+
+	left_button.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	right_button.set_anchors_preset(Control.PRESET_TOP_LEFT)
+
+	left_button.custom_minimum_size = Vector2.ZERO
+	right_button.custom_minimum_size = Vector2.ZERO
+
+	left_button.size = arrow_size
+	right_button.size = arrow_size
+
+	left_button.position = Vector2(
+		arrow_side_margin,
+		(screen_size.y - arrow_size.y) / 2.0
+	)
+
+	right_button.position = Vector2(
+		screen_size.x - arrow_side_margin - arrow_size.x,
+		(screen_size.y - arrow_size.y) / 2.0
+	)
 
 func _layout() -> void:
 	for i in cards.size():

@@ -7,9 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://bqh2np0l868vk" path="res://scenes/level_card.tscn" id="4_vj03c"]
 [ext_resource type="VideoStream" uid="uid://bqjv8bag31jxj" path="res://Video/BackgroundOnly.ogv" id="5_hjtau"]
 [ext_resource type="Resource" uid="uid://dw401n6tgssc6" path="res://debate/data/levels/level_3.tres" id="5_v1k4p"]
-[ext_resource type="Texture2D" uid="uid://cdadbvmwt5wtf" path="res://icon.svg" id="6_hjtau"]
 [ext_resource type="Resource" uid="uid://ilfmknybe7f0" path="res://debate/data/levels/level_4.tres" id="6_ljvb0"]
 [ext_resource type="Resource" uid="uid://belw6mbfghvcf" path="res://debate/data/levels/level_5.tres" id="7_f20t4"]
+[ext_resource type="Texture2D" uid="uid://dn5g2qj5w7yli" path="res://UI/Arrow.png" id="10_v1k4p"]
 
 [node name="LevelSelect" type="Control" unique_id=1686390056]
 layout_mode = 3
@@ -54,10 +54,13 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_top = -20.0
-offset_right = 40.0
-offset_bottom = 20.0
+offset_right = 100.0
+offset_bottom = 80.0
 grow_vertical = 2
-texture_normal = ExtResource("6_hjtau")
+texture_normal = ExtResource("10_v1k4p")
+ignore_texture_size = true
+stretch_mode = 5
+flip_h = true
 
 [node name="RightButton" type="TextureButton" parent="." unique_id=1074975738]
 layout_mode = 1
@@ -68,10 +71,13 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -40.0
 offset_top = -20.0
-offset_bottom = 20.0
+offset_right = 60.0
+offset_bottom = 80.0
 grow_horizontal = 0
 grow_vertical = 2
-texture_normal = ExtResource("6_hjtau")
+texture_normal = ExtResource("10_v1k4p")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="Dots" type="HBoxContainer" parent="." unique_id=1600760845]
 layout_mode = 0
