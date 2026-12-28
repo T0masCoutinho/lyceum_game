@@ -1,12 +1,12 @@
 ~ start
 if GameState.first_time
-	Welcome my friend to the world of debating, the best way of amassing massive ammounts of followers adn popularity in all of Greece!
-	I am [color=#FF822D]Aphidnos[/color], your friendly tutor in this complicated world of reason and eloquence., your friendly tutor in this complicated world of reason and eloquence. Here to teach you the ways of the Debate.
+	Welcome my friend to the world of debating, the best way of amassing massive ammounts of followers and popularity in all of Greece!
+	I am [color=#FF822D]Aphidnos[/color], your friendly tutor in this complicated world of reason and eloquence, your friendly tutor in this complicated world of reason and eloquence. Here to teach you the ways of the Debate.
 	They say experience is the best teacher, so let us be thrusted right into the action!
 	$> GameState.first_time = false
 	$> GameState.introduction = true
 elif GameState.introduction
-	The Debate is a battle of wits and intelligence, where you (on the right) face an intelectual opponent (on the left) for glory and a fans.
+	The Debate is a battle of wits and intelligence, where you (on the left) face an intelectual opponent (on the right) for glory and fans.
 	The Debate is divided into turns, each having two phases, Argument and Counter-Argument. Let's focus on the former.
 	In the Argument phase you choose one of the many ideas floating inside your mind, when you are certain of what to say select it and then submit it.
 	$> GameState.introduction = false

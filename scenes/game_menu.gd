@@ -29,7 +29,6 @@ const TEXTURE_PATH := "res://UI/TitleMenu/"
 const PILLAR_PATH := TEXTURE_PATH + "Pillar-accent.png"
 const KEYBOARD_GUIDE_PATH := TEXTURE_PATH + "Keyboard-guide.png"
 
-
 # ==========================================
 # CONFIGURACAO DO LAYOUT
 # ==========================================
@@ -70,6 +69,8 @@ const MAX_MENU_WIDTH_RATIO := 0.55
 
 const SLOT_MENU := preload("res://scenes/slot_menu.tscn")
 const OPTIONS_MENU := preload("res://scenes/options_menu.tscn")
+const CREDITS_MENU := preload("res://scenes/credits.tscn")
+var _credits_menu: Control
 
 # ==========================================
 # OPCOES
@@ -691,7 +692,12 @@ func activate_button(index: int) -> void:
 			print("Album")
 
 		"Credits":
-			print("Credits")
+			if is_instance_valid(_credits_menu) or is_instance_valid(_options_menu) or is_instance_valid(_slot_menu):
+				return
+			main_menu.hide()
+			_credits_menu = CREDITS_MENU.instantiate()
+			add_child(_credits_menu)
+			_credits_menu.closed.connect(_on_credits_menu_closed)
 
 		"Exit":
 			get_tree().quit()
@@ -713,3 +719,6 @@ func _on_load_menu_closed() -> void:
 	_slot_menu = null
 	main_menu.show()
 	select_button(selected_index)
+	
+func _on_credits_menu_closed() -> void:
+	main_menu.show()

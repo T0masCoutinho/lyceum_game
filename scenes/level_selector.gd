@@ -17,7 +17,7 @@ var index: int = 0
 var tween: Tween
 
 # Debug const para selecionar qualquer nivel
-const UNLOCK_ALL := true   
+const UNLOCK_ALL := false   
 
 func _ready() -> void:
 	for i in levels.size():
