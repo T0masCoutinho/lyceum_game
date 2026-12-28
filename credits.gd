@@ -9,13 +9,14 @@ const MAIN_FONT := preload("res://fonts/caesar-dressing/CaesarDressing-Regular.t
 
 # Edit this list only. Each entry becomes a gold heading plus its lines.
 const CREDITS := [
-	{"title": "CREATED BY", "lines": ["Tomas Coutinho", "Ana Rita Santos"]},
-	{"title": "PROJECT LEAD", "lines": ["Tomás Coutinho"]},
-	{"title": "LEAD PROGRAMER", "lines": ["Tomás Coutinho"]},
-	{"title": "ART LEAD", "lines": ["Ana Rita Santos"]},
-	{"title": "MUSIC", "lines": ["Game Dev Bundle bought by Ana Rita on Humble Bundle"]},
+	{"title": "CREATED BY", "lines": ["TheTomTom", "Duosky"]},
+	{"title": "PROJECT LEAD", "lines": ["TheTomTom"]},
+	{"title": "LEAD PROGRAMER", "lines": ["TheTomTom"]},
+	{"title": "ART LEAD", "lines": ["Duosky"]},
+	{"title": "MUSIC", "lines": ["From a Game Dev Bundle bought by Duosky on Humble Bundle"]},
 	{"title": "SFX", "lines": ["Extracted from Universfield and SoundReality on Pixabay"]},
 	{"title": "BUILT WITH", "lines": ["Godot Engine", "Dialogue Manager"]},
+	{"title": "CHECK OUT DUOSKY", "lines": ["https://duosky.pt"]},
 ]
 
 func _ready() -> void:
