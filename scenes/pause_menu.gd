@@ -77,6 +77,8 @@ const ORNAMENT_SIZE := Vector2(450.0, 90.0)
 # Fazer pre-load to menu de saves
 const SLOT_MENU := preload("res://scenes/slot_menu.tscn")
 const OPTIONS_MENU := preload("res://scenes/options_menu.tscn")
+const TUTORIALS_MENU := preload("res://scenes/tutorials_menu.tscn")
+var _tutorials_menu: Control
 
 # ==========================================
 # READY
@@ -385,6 +387,8 @@ func _on_button_unhovered(button: TextureButton) -> void:
 # ==========================================
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(_tutorials_menu):
+		return
 	if get_tree().get_nodes_in_group("options_menu").size() > 0:
 		return
 	if event is InputEventKey:
@@ -481,14 +485,10 @@ func _on_load_slot_chosen(slot: int) -> void:
 func _on_options_pressed() -> void:
 	if get_tree().get_nodes_in_group("options_menu").size() > 0:
 		return
-
 	overlay.hide()
-
 	var menu := OPTIONS_MENU.instantiate()
 	add_child(menu)
-
 	menu.closed.connect(_on_options_closed)
-
 
 func _on_options_closed() -> void:
 	if is_paused:
@@ -501,7 +501,17 @@ func _on_options_closed() -> void:
 # ==========================================
 
 func _on_tutorials_pressed() -> void:
-	print("Tutorials selecionado")
+	if is_instance_valid(_tutorials_menu):
+		return
+	overlay.hide()
+	_tutorials_menu = TUTORIALS_MENU.instantiate()
+	add_child(_tutorials_menu)
+	_tutorials_menu.closed.connect(_on_tutorials_closed)
+
+func _on_tutorials_closed() -> void:
+	if is_paused:
+		_setup_layout()
+		overlay.show()
 
 
 # ==========================================
