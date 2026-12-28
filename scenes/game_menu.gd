@@ -59,6 +59,7 @@ const KEYBOARD_GUIDE_GAP := -60.0
 const MAX_MENU_WIDTH_RATIO := 0.55
 
 const SLOT_MENU := preload("res://scenes/slot_menu.tscn")
+const OPTIONS_MENU := preload("res://scenes/options_menu.tscn")
 
 # ==========================================
 # OPCOES
@@ -439,6 +440,8 @@ func configure_menu_layout() -> void:
 # ==========================================
 
 func _input(event: InputEvent) -> void:
+	if get_tree().get_nodes_in_group("options_menu").size() > 0:
+		return
 	if not menu_open:
 		if event is InputEventKey:
 			if event.pressed and not event.echo:
@@ -572,7 +575,8 @@ func activate_button(index: int) -> void:
 			menu.slot_chosen.connect(_on_load_slot_chosen)
 
 		"Options":
-			print("Options")
+			if get_tree().get_nodes_in_group("options_menu").size() == 0:
+				add_child(OPTIONS_MENU.instantiate())
 
 		"Album":
 			print("Album")

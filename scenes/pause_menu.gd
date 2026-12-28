@@ -76,6 +76,7 @@ const ORNAMENT_SIZE := Vector2(450.0, 90.0)
 
 # Fazer pre-load to menu de saves
 const SLOT_MENU := preload("res://scenes/slot_menu.tscn")
+const OPTIONS_MENU := preload("res://scenes/options_menu.tscn")
 
 # ==========================================
 # READY
@@ -384,6 +385,8 @@ func _on_button_unhovered(button: TextureButton) -> void:
 # ==========================================
 
 func _input(event: InputEvent) -> void:
+	if get_tree().get_nodes_in_group("options_menu").size() > 0:
+		return
 	if event is InputEventKey:
 		if event.pressed and not event.echo:
 			if event.keycode == KEY_ESCAPE:
@@ -476,7 +479,21 @@ func _on_load_slot_chosen(slot: int) -> void:
 # ==========================================
 
 func _on_options_pressed() -> void:
-	print("Options selecionado")
+	if get_tree().get_nodes_in_group("options_menu").size() > 0:
+		return
+
+	overlay.hide()
+
+	var menu := OPTIONS_MENU.instantiate()
+	add_child(menu)
+
+	menu.closed.connect(_on_options_closed)
+
+
+func _on_options_closed() -> void:
+	if is_paused:
+		_setup_layout()
+		overlay.show()
 
 
 # ==========================================

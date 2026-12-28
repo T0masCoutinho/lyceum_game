@@ -26,6 +26,7 @@ DialogueManager="*uid://c3rodes2l3gxb"
 GameState="*uid://e34r3eseiqor"
 MusicManager="*uid://cwff3a6pcotr2"
 SaveManager="*uid://crme77uaefcon"
+GameSettings="*uid://c2so0dtplfab3"
 
 [dialogue_manager]
 

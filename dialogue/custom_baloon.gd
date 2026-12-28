@@ -293,6 +293,8 @@ func _ready() -> void:
 		)
 
 	_configure_dialogue_ui()
+	if not GameSettings.settings_changed.is_connected(_refresh_dialogue_font):
+		GameSettings.settings_changed.connect(_refresh_dialogue_font)
 	_position_dialogue_balloon()
 	if not get_viewport().size_changed.is_connected(_position_dialogue_balloon):
 		get_viewport().size_changed.connect(_position_dialogue_balloon)
@@ -451,6 +453,13 @@ func _configure_text_layout() -> void:
 	dialogue_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dialogue_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dialogue_label.add_theme_font_size_override("normal_font_size", dialogue_font_size)
+	_refresh_dialogue_font()
+
+
+func _refresh_dialogue_font() -> void:
+	if not is_instance_valid(dialogue_label):
+		return
+	dialogue_label.add_theme_font_override("normal_font", GameSettings.get_dialogue_font())
 
 
 # ==========================================
