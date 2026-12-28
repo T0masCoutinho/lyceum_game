@@ -1,7 +1,7 @@
 
 extends CanvasLayer
 
-@export_file("*.tscn") var main_menu_scene: String
+@export_file("*.tscn") var main_menu_scene: String = "res://scenes/game.tscn"
 
 # ==========================================
 # PAUSE MENU SFX
@@ -79,6 +79,8 @@ const SLOT_MENU := preload("res://scenes/slot_menu.tscn")
 const OPTIONS_MENU := preload("res://scenes/options_menu.tscn")
 const TUTORIALS_MENU := preload("res://scenes/tutorials_menu.tscn")
 var _tutorials_menu: Control
+var _slot_menu: Control
+var _options_menu: Control
 
 # ==========================================
 # READY
@@ -382,14 +384,16 @@ func _on_button_unhovered(button: TextureButton) -> void:
 		button.z_index = index
 
 
+func _submenu_is_open() -> bool:
+	return is_instance_valid(_slot_menu) or is_instance_valid(_options_menu) or is_instance_valid(_tutorials_menu)
+
+
 # ==========================================
 # INPUT
 # ==========================================
 
 func _input(event: InputEvent) -> void:
-	if is_instance_valid(_tutorials_menu):
-		return
-	if get_tree().get_nodes_in_group("options_menu").size() > 0:
+	if _submenu_is_open():
 		return
 	if event is InputEventKey:
 		if event.pressed and not event.echo:
@@ -445,19 +449,37 @@ func resume_game() -> void:
 # ==========================================
 
 func _open_slot_menu(mode: String) -> Control:
-	var menu := SLOT_MENU.instantiate()
-	menu.mode = mode
-	add_child(menu)
-	return menu
+	if _submenu_is_open():
+		return null
+	overlay.hide()
+	_slot_menu = SLOT_MENU.instantiate()
+	_slot_menu.mode = mode
+	add_child(_slot_menu)
+	_slot_menu.cancelled.connect(_on_slot_menu_closed)
+	return _slot_menu
+
+
+func _on_slot_menu_closed() -> void:
+	_slot_menu = null
+	if is_paused:
+		_setup_layout()
+		overlay.show()
 
 
 func _on_save_pressed() -> void:
 	var scene := get_tree().current_scene
-	if scene == null or not scene.has_method("can_save_now") or not scene.can_save_now():
-		print("Can't save right now")
+	if scene == null:
 		return
 	var menu := _open_slot_menu("save")
-	menu.slot_chosen.connect(func(slot: int): scene.save_manually(slot))
+	if menu == null:
+		return
+	menu.slot_chosen.connect(func(slot: int) -> void:
+		if scene.has_method("save_manually") and (not scene.has_method("can_save_now") or scene.can_save_now()):
+			scene.save_manually(slot)
+		else:
+			SaveManager.save_progress(slot)
+		_on_slot_menu_closed()
+	)
 
 
 # ==========================================
@@ -466,11 +488,13 @@ func _on_save_pressed() -> void:
 
 func _on_load_pressed() -> void:
 	var menu := _open_slot_menu("load")
-	menu.slot_chosen.connect(_on_load_slot_chosen)
+	if menu != null:
+		menu.slot_chosen.connect(_on_load_slot_chosen)
 
 
 func _on_load_slot_chosen(slot: int) -> void:
 	if not SaveManager.load_slot(slot):
+		_on_slot_menu_closed()
 		return
 	is_paused = false
 	overlay.hide()
@@ -483,14 +507,16 @@ func _on_load_slot_chosen(slot: int) -> void:
 # ==========================================
 
 func _on_options_pressed() -> void:
-	if get_tree().get_nodes_in_group("options_menu").size() > 0:
+	if _submenu_is_open():
 		return
 	overlay.hide()
-	var menu := OPTIONS_MENU.instantiate()
-	add_child(menu)
-	menu.closed.connect(_on_options_closed)
+	_options_menu = OPTIONS_MENU.instantiate()
+	add_child(_options_menu)
+	_options_menu.closed.connect(_on_options_closed)
+
 
 func _on_options_closed() -> void:
+	_options_menu = null
 	if is_paused:
 		_setup_layout()
 		overlay.show()
@@ -501,7 +527,7 @@ func _on_options_closed() -> void:
 # ==========================================
 
 func _on_tutorials_pressed() -> void:
-	if is_instance_valid(_tutorials_menu):
+	if _submenu_is_open():
 		return
 	overlay.hide()
 	_tutorials_menu = TUTORIALS_MENU.instantiate()
@@ -509,6 +535,7 @@ func _on_tutorials_pressed() -> void:
 	_tutorials_menu.closed.connect(_on_tutorials_closed)
 
 func _on_tutorials_closed() -> void:
+	_tutorials_menu = null
 	if is_paused:
 		_setup_layout()
 		overlay.show()
@@ -519,7 +546,7 @@ func _on_tutorials_closed() -> void:
 # ==========================================
 
 func _on_main_menu_pressed() -> void:
-	if main_menu_scene.is_empty():
+	if main_menu_scene.is_empty() or not ResourceLoader.exists(main_menu_scene):
 		push_warning(
 			"Configura Main Menu Scene no Inspector."
 		)

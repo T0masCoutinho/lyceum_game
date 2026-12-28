@@ -57,6 +57,13 @@ func save_manual(slot: int, snapshot: SaveData) -> bool:
 	snapshot.in_debate = true
 	return _write(snapshot, slot_path(slot))
 
+func save_progress(slot: int) -> bool:
+	var data := SaveData.new()
+	data.levels_unlocked = GameState.levels_unlocked
+	data.in_debate = false
+	return _write(data, slot_path(slot))
+
+
 func load_slot(slot: int) -> bool:
 	var data := read_slot(slot)
 	if data == null:

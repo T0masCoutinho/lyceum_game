@@ -89,6 +89,8 @@ var menu_open: bool = false
 
 var pillar_accent: TextureRect
 var keyboard_guide: TextureRect
+var _options_menu: Control
+var _slot_menu: Control
 
 
 # ==========================================
@@ -440,7 +442,7 @@ func configure_menu_layout() -> void:
 # ==========================================
 
 func _input(event: InputEvent) -> void:
-	if get_tree().get_nodes_in_group("options_menu").size() > 0:
+	if is_instance_valid(_options_menu) or is_instance_valid(_slot_menu):
 		return
 	if not menu_open:
 		if event is InputEventKey:
@@ -569,14 +571,22 @@ func activate_button(index: int) -> void:
 				get_tree().change_scene_to_file(SaveManager.SELECTOR_SCENE)
 
 		"Load":
-			var menu := SLOT_MENU.instantiate()
-			menu.mode = "load"
-			add_child(menu)
-			menu.slot_chosen.connect(_on_load_slot_chosen)
+			if is_instance_valid(_slot_menu) or is_instance_valid(_options_menu):
+				return
+			main_menu.hide()
+			_slot_menu = SLOT_MENU.instantiate()
+			_slot_menu.mode = "load"
+			add_child(_slot_menu)
+			_slot_menu.cancelled.connect(_on_load_menu_closed)
+			_slot_menu.slot_chosen.connect(_on_load_slot_chosen)
 
 		"Options":
-			if get_tree().get_nodes_in_group("options_menu").size() == 0:
-				add_child(OPTIONS_MENU.instantiate())
+			if is_instance_valid(_options_menu) or is_instance_valid(_slot_menu):
+				return
+			main_menu.hide()
+			_options_menu = OPTIONS_MENU.instantiate()
+			add_child(_options_menu)
+			_options_menu.closed.connect(_on_options_menu_closed)
 
 		"Album":
 			print("Album")
@@ -592,3 +602,15 @@ func activate_button(index: int) -> void:
 func _on_load_slot_chosen(slot: int) -> void:
 	if SaveManager.load_slot(slot):
 		get_tree().change_scene_to_file(SaveManager.scene_after_load())
+
+
+func _on_options_menu_closed() -> void:
+	_options_menu = null
+	main_menu.show()
+	select_button(selected_index)
+
+
+func _on_load_menu_closed() -> void:
+	_slot_menu = null
+	main_menu.show()
+	select_button(selected_index)
