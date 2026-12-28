@@ -7,6 +7,16 @@ extends Control
 @onready var main_menu: Control = $MainMenu
 @onready var menu_video: VideoStreamPlayer = $MainMenu/VideoStreamPlayer
 
+const BACKGROUND_VIDEO: VideoStream = preload("res://Video/BackgroundOnly.ogv")
+const VIDEO_SOURCE_SIZE := Vector2(1280.0, 832.0)
+const TITLE_VIDEO_LYCEUM: VideoStream = preload("res://Video/MainTitle1_Lyceum.ogv")
+const MENU_VIDEO_LYCEUM: VideoStream = preload("res://Video/MainMenu2_Lyceum.ogv")
+const TURN_SFX_BASE := "res://sounds/sfx/universfield-swoosh-014-383768"
+
+
+var main_background_video: VideoStreamPlayer
+var title_background_video: VideoStreamPlayer
+
 const MENU_CLICK_SOUND: AudioStream = preload(
 	"res://sounds/sfx/creatorshome-select-003-menu.mp3"
 )
@@ -91,6 +101,7 @@ var pillar_accent: TextureRect
 var keyboard_guide: TextureRect
 var _options_menu: Control
 var _slot_menu: Control
+var _turn_sfx_player: AudioStreamPlayer
 
 
 # ==========================================
@@ -98,6 +109,10 @@ var _slot_menu: Control
 # ==========================================
 
 func _ready() -> void:
+	get_window().title = "Lyceum"
+	title_video.stream = TITLE_VIDEO_LYCEUM
+	menu_video.stream = MENU_VIDEO_LYCEUM
+	_setup_turn_sound()
 	MusicManager.play_main_menu()
 
 	main_menu.hide()
@@ -105,7 +120,9 @@ func _ready() -> void:
 	title_video.play()
 
 	# Manter o video atras da UI.
-	main_menu.move_child(menu_video, 0)
+	_create_background_videos()
+	_layout_menu_videos()
+	get_viewport().size_changed.connect(_layout_menu_videos)
 
 	# Configurar botoes existentes.
 	for option in OPTIONS:
@@ -215,6 +232,66 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(
 		configure_menu_layout
 	)
+
+
+func _create_background_videos() -> void:
+	main_background_video = main_menu.get_node_or_null("BackgroundVideo") as VideoStreamPlayer
+	if main_background_video == null:
+		main_background_video = VideoStreamPlayer.new()
+		main_background_video.name = "BackgroundVideo"
+		main_menu.add_child(main_background_video)
+
+	main_background_video.stream = BACKGROUND_VIDEO
+	main_background_video.loop = true
+	main_background_video.expand = true
+	main_background_video.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	main_menu.move_child(main_background_video, 0)
+	main_menu.move_child(menu_video, 1)
+
+	title_background_video = first_screen.get_node_or_null("BackgroundVideo") as VideoStreamPlayer
+	if title_background_video == null:
+		title_background_video = VideoStreamPlayer.new()
+		title_background_video.name = "BackgroundVideo"
+		first_screen.add_child(title_background_video)
+
+	title_background_video.stream = BACKGROUND_VIDEO
+	title_background_video.loop = true
+	title_background_video.expand = true
+	title_background_video.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	first_screen.move_child(title_background_video, 0)
+	first_screen.move_child(title_video, 1)
+
+	main_background_video.play()
+	title_background_video.play()
+
+
+func _layout_menu_videos() -> void:
+	var viewport_size: Vector2 = get_viewport_rect().size
+
+	# Os videos do Atlas mantem a proporcao original.
+	var fit_scale: float = minf(
+		viewport_size.x / VIDEO_SOURCE_SIZE.x,
+		viewport_size.y / VIDEO_SOURCE_SIZE.y
+	)
+	var fit_size: Vector2 = VIDEO_SOURCE_SIZE * fit_scale
+
+	# BackgroundOnly cobre todo o ecra, sem deformacao.
+	var cover_scale: float = maxf(
+		viewport_size.x / VIDEO_SOURCE_SIZE.x,
+		viewport_size.y / VIDEO_SOURCE_SIZE.y
+	)
+	var cover_size: Vector2 = VIDEO_SOURCE_SIZE * cover_scale
+
+	for foreground in [menu_video, title_video]:
+		foreground.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		foreground.expand = true
+		foreground.size = fit_size
+		foreground.position = (viewport_size - fit_size) * 0.5
+
+	for background in [main_background_video, title_background_video]:
+		background.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		background.size = cover_size
+		background.position = (viewport_size - cover_size) * 0.5
 
 
 # ==========================================
@@ -494,8 +571,30 @@ func _input(event: InputEvent) -> void:
 # ABRIR MENU PRINCIPAL
 # ==========================================
 
+func _setup_turn_sound() -> void:
+	_turn_sfx_player = AudioStreamPlayer.new()
+	_turn_sfx_player.name = "TurnSwoosh"
+	_turn_sfx_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	_turn_sfx_player.volume_db = -6.0
+	add_child(_turn_sfx_player)
+
+	for extension in [".mp3", ".ogg", ".wav"]:
+		var path: String = TURN_SFX_BASE + extension
+		if ResourceLoader.exists(path):
+			_turn_sfx_player.stream = load(path) as AudioStream
+			break
+
+	if _turn_sfx_player.stream == null:
+		push_warning("Swoosh nao encontrado em " + TURN_SFX_BASE)
+
+
 func open_main_menu() -> void:
+	if menu_open:
+		return
+
 	menu_open = true
+	if _turn_sfx_player.stream != null:
+		_turn_sfx_player.play()
 
 	title_video.stop()
 	first_screen.hide()

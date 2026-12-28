@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ct5eoo465svre"
+path="res://.godot/imported/Waltz Of Resplendent Wind.ogg-85f903470541be252d8cdb0c22c0b0ec.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/music/Waltz Of Resplendent Wind.ogg"
+dest_files=["res://.godot/imported/Waltz Of Resplendent Wind.ogg-85f903470541be252d8cdb0c22c0b0ec.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

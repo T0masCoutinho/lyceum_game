@@ -5,7 +5,7 @@ extends Node
 # MUSIC TRACKS
 # ==========================================
 
-const MAIN_MENU_MUSIC := "res://sounds/music/Waltz Of Resplendent Wind.wav"
+const MAIN_MENU_MUSIC := "res://sounds/music/Waltz Of Resplendent Wind.ogg"
 
 const BATTLE_TRACKS: Array[String] = [
 	"res://sounds/music/Falsus Decretum-tension.mp3",
